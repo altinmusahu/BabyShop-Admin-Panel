@@ -1,0 +1,327 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "close": "Close",
+    "cancel": "Cancel",
+    "sampleData": "Sample data",
+    "pagination": "Pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageNumber": "Page {page}",
+    "breadcrumbs": "Breadcrumbs",
+    "notifications": "Notifications",
+    "logoAlt": "babyin"
+  },
+  "errors": {
+    "generic": "That didn’t work. Please try again in a moment.",
+    "network": "No connection. Check your network, then try again.",
+    "unauthorized": "Your session has expired. Please sign in again.",
+    "retry": "Try again",
+    "backToDashboard": "Back to the dashboard",
+    "forbiddenTitle": "Administrators only",
+    "forbiddenBody": "This page is for administrator accounts. Ask an administrator if you need it.",
+    "notFoundTitle": "This page doesn’t exist",
+    "notFoundBody": "The link may be out of date. Find your way from the menu."
+  },
+  "forms": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "amount": "Enter an amount, for example 24.90.",
+    "slug": "Start with / followed by lower-case letters, digits and dashes.",
+    "sku": "Capitals, digits and dashes, for example BB-BODY-LC-50.",
+    "tooLong": "This text is too long."
+  },
+  "languages": {
+    "fr": "French",
+    "de": "German",
+    "en": "English",
+    "it": "Italian"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "babyin admin, dashboard",
+    "admin": "Admin",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open the menu",
+    "menuTitle": "Menu",
+    "dashboard": "Dashboard",
+    "orders": "Orders",
+    "products": "Products",
+    "stock": "Stock",
+    "customers": "Customers",
+    "birthLists": "Birth lists",
+    "promoCodes": "Promo codes",
+    "returns": "Returns",
+    "journal": "Journal",
+    "settings": "Settings",
+    "badge": {
+      "dashboard": "{count}",
+      "orders": "{count, plural, one {# order to prepare} other {# orders to prepare}}",
+      "products": "{count}",
+      "stock": "{count, plural, one {# stock alert} other {# stock alerts}}",
+      "customers": "{count}",
+      "birthLists": "{count}",
+      "promoCodes": "{count}",
+      "returns": "{count, plural, one {# return to handle} other {# returns to handle}}",
+      "journal": "{count}",
+      "settings": "{count}"
+    }
+  },
+  "user": {
+    "label": "Your account",
+    "language": "Language",
+    "logout": "Sign out",
+    "role": {
+      "Staff": "Team",
+      "Admin": "Administrator"
+    }
+  },
+  "auth": {
+    "admin": "Admin",
+    "title": "Sign in",
+    "intro": "The babyin back office is for the shop team.",
+    "sampleMode": "Demo mode: any email and password sign you in, and the screens show sample data.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "noAccess": "This is a customer account. The back office is for the babyin team: sign in with your team account."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "greeting": "Hello {name}",
+    "viewShop": "View the shop",
+    "opensInNewTab": "(opens in a new tab)",
+    "search": {
+      "label": "Search for an order, a customer or a product",
+      "placeholder": "Order, customer, product…"
+    },
+    "stats": {
+      "salesToday": "Sales today",
+      "trend": "{trend} vs last {weekday}",
+      "orders": "Orders",
+      "toPrepare": "{count} to prepare",
+      "averageBasket": "Average basket",
+      "overDays": "over {days} days",
+      "activeLists": "Active lists",
+      "newLists": "{count} new this week"
+    },
+    "chart": {
+      "title": "Sales over the last 7 days",
+      "today": "today",
+      "todayLong": "today",
+      "bar": "{day}: {amount}"
+    },
+    "lowStock": {
+      "title": "Low stock",
+      "none": "No size is running out. Everything is in stock.",
+      "restock": "Restock →"
+    }
+  },
+  "stock": {
+    "remaining": "{count} left",
+    "soldOut": "Sold out · {alerts, plural, one {# alert} other {# alerts}}",
+    "noneWithAlerts": "0 · {alerts, plural, one {# alert} other {# alerts}}"
+  },
+  "orders": {
+    "title": "Orders",
+    "tabs": {
+      "label": "Filter orders",
+      "withCount": "{label} ({count})",
+      "a-preparer": "To prepare",
+      "expediees": "Shipped",
+      "livrees": "Delivered",
+      "retours": "Returns",
+      "toutes": "All"
+    },
+    "list": {
+      "caption": "Orders: {tab}",
+      "selectAll": "Select every order on this page",
+      "selectRow": "Select {order}",
+      "order": "Order",
+      "date": "Date",
+      "customer": "Customer",
+      "shipping": "Delivery",
+      "payment": "Payment",
+      "total": "Total",
+      "items": "Items",
+      "status": "Status"
+    },
+    "shipping": {
+      "Priority": "Priority",
+      "Economy": "Economy",
+      "Maternity": "Maternity ward",
+      "PickupPoint": "Pick-up point"
+    },
+    "payment": {
+      "Twint": "TWINT",
+      "Card": "Card",
+      "Invoice": "Invoice"
+    },
+    "tags": {
+      "Gift": "Gift",
+      "BirthList": "List"
+    },
+    "badge": {
+      "gift": "Gift",
+      "invoice": "Invoice",
+      "paid": "Paid"
+    },
+    "bulk": {
+      "selected": "{count, plural, =0 {Nothing selected} other {# selected}}",
+      "printLabels": "Print La Poste labels",
+      "deliveryNotes": "Delivery notes",
+      "labelsReady": "{count, plural, one {# La Poste label ready} other {# La Poste labels ready}}",
+      "deliveryNotesReady": "{count, plural, one {# delivery note ready} other {# delivery notes ready}}"
+    },
+    "preview": {
+      "eyebrow": "Preview",
+      "item": "{quantity} × {product} · {variant}",
+      "coupon": "Code {code}",
+      "freeShipping": "Free delivery",
+      "paidWith": "Paid with {method}",
+      "markShipped": "Mark as shipped",
+      "shipped": "{order} is marked as shipped."
+    },
+    "note": {
+      "add": "Add an internal note",
+      "title": "Internal note · {order}",
+      "description": "Only the team sees it, never the customer.",
+      "label": "Note",
+      "submit": "Save the note",
+      "saved": "Note added to {order}.",
+      "listTitle": "Internal notes"
+    },
+    "toPrepare": {
+      "title": "To prepare today",
+      "all": "All orders →"
+    },
+    "empty": {
+      "a-preparer": {
+        "title": "Nothing to prepare",
+        "body": "Every paid order has left. New ones will appear here."
+      },
+      "expediees": {
+        "title": "No order on its way",
+        "body": "Orders marked as shipped appear here until they are delivered."
+      },
+      "livrees": {
+        "title": "No delivered order",
+        "body": "Orders arrive here once La Poste confirms delivery."
+      },
+      "retours": {
+        "title": "No returns",
+        "body": "Customers’ return requests appear here."
+      },
+      "toutes": {
+        "title": "No orders",
+        "body": "The shop’s orders will appear here."
+      }
+    }
+  },
+  "products": {
+    "title": "Products",
+    "untitled": "Untitled product",
+    "status": {
+      "Active": "Online",
+      "Draft": "Draft",
+      "Archived": "Archived"
+    },
+    "list": {
+      "caption": "Products",
+      "product": "Product",
+      "category": "Category",
+      "status": "Status",
+      "fromPrice": "From",
+      "variants": "Variants",
+      "stock": "Stock",
+      "empty": "No products yet",
+      "noResults": "No product found",
+      "noResultsBody": "Try another word, or clear the search.",
+      "searchLabel": "Search for a product",
+      "searchPlaceholder": "Product name…"
+    },
+    "editor": {
+      "name": "Name",
+      "description": "Description",
+      "translationHint": "{language} translation. Leave it empty until it is ready.",
+      "languages": "Languages:",
+      "toTranslate": "{language} · to translate",
+      "preview": "Preview",
+      "opensInNewTab": "(opens in a new tab)",
+      "save": "Save",
+      "saved": "Product saved.",
+      "imagesTitle": "Images",
+      "primaryPhoto": "Photo {index}, main photo",
+      "makePrimary": "Photo {index}: make it the main photo",
+      "addPhoto": "+ Add a photo",
+      "uploading": "Uploading…",
+      "photoAdded": "Photo added.",
+      "priceTitle": "Price",
+      "price": "Price CHF",
+      "compareAtPrice": "Compare-at price",
+      "vatNote": "VAT {rate} (reduced rate) · to confirm with your accountant",
+      "classificationTitle": "Classification",
+      "category": "Category",
+      "ages": "Ages",
+      "tags": "Tags",
+      "removeTag": "Remove the tag {tag}",
+      "addTag": "Add a tag",
+      "addTagPlaceholder": "Add a tag, then Enter",
+      "seoTitle": "Search engines",
+      "slug": "URL",
+      "slugHint": "The product’s address in the shop.",
+      "metaTitle": "Google title"
+    },
+    "variants": {
+      "title": "Variants",
+      "size": "Size",
+      "color": "Colour",
+      "sku": "SKU",
+      "price": "Price",
+      "priceChf": "Price CHF",
+      "stock": "Stock",
+      "empty": "No sizes yet. Add the first one.",
+      "add": "+ Add a size",
+      "dialogTitle": "Add a size",
+      "submit": "Add the size",
+      "added": "Size {size} added."
+    }
+  },
+  "customers": {
+    "title": "Customers",
+    "caption": "Customers",
+    "searchLabel": "Search for a customer",
+    "searchPlaceholder": "Name, email, postcode…",
+    "noList": "No birth list",
+    "footnote": "The stage (pregnancy or baby’s age) lets us send the right tips and the right sizes at the right time.",
+    "empty": "No customers yet",
+    "noResults": "No customer found",
+    "noResultsBody": "Try another name, email address or postcode.",
+    "segments": {
+      "label": "Filter customers",
+      "tous": "All",
+      "attendent": "Expecting a baby",
+      "liste": "With a birth list",
+      "newsletter": "Newsletter subscribers"
+    },
+    "columns": {
+      "customer": "Customer",
+      "locality": "Town",
+      "stage": "Stage",
+      "orders": "Orders",
+      "spent": "Total spent",
+      "list": "List",
+      "language": "Language"
+    },
+    "stage": {
+      "due": "Due {date}",
+      "baby": "{months, plural, one {Baby # month} other {Baby # months}}",
+      "gift": "Gift"
+    }
+  },
+  "comingSoon": {
+    "title": "This screen is coming soon",
+    "body": "It will be built with the next designs. Meanwhile, the rest of the back office is ready.",
+    "back": "Back to the dashboard"
+  }
+}

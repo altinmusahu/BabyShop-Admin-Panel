@@ -1,0 +1,327 @@
+{
+  "common": {
+    "loading": "Chargement…",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "sampleData": "Données d’exemple",
+    "pagination": "Pages",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "pageNumber": "Page {page}",
+    "breadcrumbs": "Fil d’Ariane",
+    "notifications": "Notifications",
+    "logoAlt": "babyin"
+  },
+  "errors": {
+    "generic": "Cela n’a pas fonctionné. Réessayez dans un instant.",
+    "network": "Pas de connexion. Vérifiez votre réseau, puis réessayez.",
+    "unauthorized": "Votre session a expiré. Reconnectez-vous.",
+    "retry": "Réessayer",
+    "backToDashboard": "Retour au tableau de bord",
+    "forbiddenTitle": "Réservé aux administrateurs",
+    "forbiddenBody": "Cette page est accessible aux comptes administrateur. Demandez à un administrateur si vous en avez besoin.",
+    "notFoundTitle": "Cette page n’existe pas",
+    "notFoundBody": "Le lien est peut-être ancien. Retrouvez votre chemin depuis le menu."
+  },
+  "forms": {
+    "required": "Ce champ est obligatoire.",
+    "email": "Saisissez une adresse e-mail valide.",
+    "amount": "Saisissez un montant, par exemple 24.90.",
+    "slug": "Commencez par / puis des minuscules, chiffres et tirets.",
+    "sku": "Majuscules, chiffres et tirets, par exemple BB-BODY-LC-50.",
+    "tooLong": "Ce texte est trop long."
+  },
+  "languages": {
+    "fr": "Français",
+    "de": "Allemand",
+    "en": "Anglais",
+    "it": "Italien"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "home": "babyin admin, tableau de bord",
+    "admin": "Admin",
+    "skipToContent": "Aller au contenu",
+    "openMenu": "Ouvrir le menu",
+    "menuTitle": "Menu",
+    "dashboard": "Tableau de bord",
+    "orders": "Commandes",
+    "products": "Produits",
+    "stock": "Stock",
+    "customers": "Clients",
+    "birthLists": "Listes de naissance",
+    "promoCodes": "Codes promo",
+    "returns": "Retours",
+    "journal": "Journal",
+    "settings": "Paramètres",
+    "badge": {
+      "dashboard": "{count}",
+      "orders": "{count, plural, one {# commande à préparer} other {# commandes à préparer}}",
+      "products": "{count}",
+      "stock": "{count, plural, one {# alerte de stock} other {# alertes de stock}}",
+      "customers": "{count}",
+      "birthLists": "{count}",
+      "promoCodes": "{count}",
+      "returns": "{count, plural, one {# retour à traiter} other {# retours à traiter}}",
+      "journal": "{count}",
+      "settings": "{count}"
+    }
+  },
+  "user": {
+    "label": "Votre compte",
+    "language": "Langue",
+    "logout": "Se déconnecter",
+    "role": {
+      "Staff": "Équipe",
+      "Admin": "Administrateur"
+    }
+  },
+  "auth": {
+    "admin": "Admin",
+    "title": "Connexion",
+    "intro": "Le back-office babyin est réservé à l’équipe de la boutique.",
+    "sampleMode": "Mode démonstration : n’importe quelle adresse et n’importe quel mot de passe vous connectent, et les écrans affichent des données d’exemple.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "noAccess": "Ce compte est un compte client. Le back-office est réservé à l’équipe babyin : connectez-vous avec votre compte d’équipe."
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "greeting": "Bonjour {name}",
+    "viewShop": "Voir la boutique",
+    "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
+    "search": {
+      "label": "Rechercher une commande, un client ou un produit",
+      "placeholder": "Commande, client, produit…"
+    },
+    "stats": {
+      "salesToday": "Ventes aujourd’hui",
+      "trend": "{trend} vs {weekday} dernier",
+      "orders": "Commandes",
+      "toPrepare": "{count} à préparer",
+      "averageBasket": "Panier moyen",
+      "overDays": "sur {days} jours",
+      "activeLists": "Listes actives",
+      "newLists": "{count, plural, one {# nouvelle cette semaine} other {# nouvelles cette semaine}}"
+    },
+    "chart": {
+      "title": "Ventes des 7 derniers jours",
+      "today": "auj.",
+      "todayLong": "aujourd’hui",
+      "bar": "{day} : {amount}"
+    },
+    "lowStock": {
+      "title": "Stock bas",
+      "none": "Aucune taille ne manque. Tout est en stock.",
+      "restock": "Réapprovisionner →"
+    }
+  },
+  "stock": {
+    "remaining": "{count, plural, one {# restant} other {# restants}}",
+    "soldOut": "Épuisé · {alerts, plural, one {# alerte} other {# alertes}}",
+    "noneWithAlerts": "0 · {alerts, plural, one {# alerte} other {# alertes}}"
+  },
+  "orders": {
+    "title": "Commandes",
+    "tabs": {
+      "label": "Filtrer les commandes",
+      "withCount": "{label} ({count})",
+      "a-preparer": "À préparer",
+      "expediees": "Expédiées",
+      "livrees": "Livrées",
+      "retours": "Retours",
+      "toutes": "Toutes"
+    },
+    "list": {
+      "caption": "Commandes : {tab}",
+      "selectAll": "Sélectionner toutes les commandes de la page",
+      "selectRow": "Sélectionner {order}",
+      "order": "Commande",
+      "date": "Date",
+      "customer": "Client",
+      "shipping": "Livraison",
+      "payment": "Paiement",
+      "total": "Total",
+      "items": "Articles",
+      "status": "Statut"
+    },
+    "shipping": {
+      "Priority": "Priority",
+      "Economy": "Economy",
+      "Maternity": "Maternité",
+      "PickupPoint": "Point retrait"
+    },
+    "payment": {
+      "Twint": "TWINT",
+      "Card": "Carte",
+      "Invoice": "Facture"
+    },
+    "tags": {
+      "Gift": "Cadeau",
+      "BirthList": "Liste"
+    },
+    "badge": {
+      "gift": "Cadeau",
+      "invoice": "Facture",
+      "paid": "Payée"
+    },
+    "bulk": {
+      "selected": "{count, plural, =0 {Aucune sélection} one {# sélectionnée} other {# sélectionnées}}",
+      "printLabels": "Imprimer les étiquettes La Poste",
+      "deliveryNotes": "Bons de livraison",
+      "labelsReady": "{count, plural, one {# étiquette La Poste prête} other {# étiquettes La Poste prêtes}}",
+      "deliveryNotesReady": "{count, plural, one {# bon de livraison prêt} other {# bons de livraison prêts}}"
+    },
+    "preview": {
+      "eyebrow": "Aperçu",
+      "item": "{quantity} × {product} · {variant}",
+      "coupon": "Code {code}",
+      "freeShipping": "Livraison offerte",
+      "paidWith": "Payé {method}",
+      "markShipped": "Marquer comme expédiée",
+      "shipped": "{order} est marquée comme expédiée."
+    },
+    "note": {
+      "add": "Ajouter une note interne",
+      "title": "Note interne · {order}",
+      "description": "Visible uniquement par l’équipe, jamais par le client.",
+      "label": "Note",
+      "submit": "Enregistrer la note",
+      "saved": "Note ajoutée à {order}.",
+      "listTitle": "Notes internes"
+    },
+    "toPrepare": {
+      "title": "À préparer aujourd’hui",
+      "all": "Toutes les commandes →"
+    },
+    "empty": {
+      "a-preparer": {
+        "title": "Rien à préparer",
+        "body": "Toutes les commandes payées sont parties. Les nouvelles arriveront ici."
+      },
+      "expediees": {
+        "title": "Aucune commande en route",
+        "body": "Les commandes marquées comme expédiées apparaissent ici jusqu’à leur livraison."
+      },
+      "livrees": {
+        "title": "Aucune commande livrée",
+        "body": "Les commandes arrivent ici une fois que La Poste confirme la livraison."
+      },
+      "retours": {
+        "title": "Aucun retour",
+        "body": "Les demandes de retour des clients apparaissent ici."
+      },
+      "toutes": {
+        "title": "Aucune commande",
+        "body": "Les commandes de la boutique apparaîtront ici."
+      }
+    }
+  },
+  "products": {
+    "title": "Produits",
+    "untitled": "Produit sans nom",
+    "status": {
+      "Active": "En ligne",
+      "Draft": "Brouillon",
+      "Archived": "Archivé"
+    },
+    "list": {
+      "caption": "Produits",
+      "product": "Produit",
+      "category": "Catégorie",
+      "status": "Statut",
+      "fromPrice": "Prix dès",
+      "variants": "Variantes",
+      "stock": "Stock",
+      "empty": "Aucun produit pour l’instant",
+      "noResults": "Aucun produit trouvé",
+      "noResultsBody": "Essayez un autre mot, ou effacez la recherche.",
+      "searchLabel": "Rechercher un produit",
+      "searchPlaceholder": "Nom du produit…"
+    },
+    "editor": {
+      "name": "Nom",
+      "description": "Description",
+      "translationHint": "Traduction en {language}. Laissez vide tant qu’elle n’est pas prête.",
+      "languages": "Langues :",
+      "toTranslate": "{language} · à traduire",
+      "preview": "Aperçu",
+      "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
+      "save": "Enregistrer",
+      "saved": "Produit enregistré.",
+      "imagesTitle": "Images",
+      "primaryPhoto": "Photo {index}, photo principale",
+      "makePrimary": "Photo {index} : en faire la photo principale",
+      "addPhoto": "+ Ajouter une photo",
+      "uploading": "Envoi…",
+      "photoAdded": "Photo ajoutée.",
+      "priceTitle": "Prix",
+      "price": "Prix CHF",
+      "compareAtPrice": "Prix barré",
+      "vatNote": "TVA {rate} (taux réduit) · à confirmer avec votre fiduciaire",
+      "classificationTitle": "Classement",
+      "category": "Catégorie",
+      "ages": "Âges",
+      "tags": "Étiquettes",
+      "removeTag": "Retirer l’étiquette {tag}",
+      "addTag": "Ajouter une étiquette",
+      "addTagPlaceholder": "Ajouter une étiquette, puis Entrée",
+      "seoTitle": "Référencement",
+      "slug": "URL",
+      "slugHint": "L’adresse du produit dans la boutique.",
+      "metaTitle": "Titre Google"
+    },
+    "variants": {
+      "title": "Variantes",
+      "size": "Taille",
+      "color": "Couleur",
+      "sku": "SKU",
+      "price": "Prix",
+      "priceChf": "Prix CHF",
+      "stock": "Stock",
+      "empty": "Aucune taille pour l’instant. Ajoutez la première.",
+      "add": "+ Ajouter une taille",
+      "dialogTitle": "Ajouter une taille",
+      "submit": "Ajouter la taille",
+      "added": "Taille {size} ajoutée."
+    }
+  },
+  "customers": {
+    "title": "Clients",
+    "caption": "Clients",
+    "searchLabel": "Rechercher un client",
+    "searchPlaceholder": "Nom, e-mail, NPA…",
+    "noList": "Pas de liste de naissance",
+    "footnote": "L’étape (grossesse ou âge de bébé) permet d’envoyer les bons conseils et les bonnes tailles au bon moment.",
+    "empty": "Aucun client pour l’instant",
+    "noResults": "Aucun client trouvé",
+    "noResultsBody": "Essayez un autre nom, une autre adresse ou un autre NPA.",
+    "segments": {
+      "label": "Filtrer les clients",
+      "tous": "Tous",
+      "attendent": "Attendent un bébé",
+      "liste": "Avec liste de naissance",
+      "newsletter": "Abonnés newsletter"
+    },
+    "columns": {
+      "customer": "Client",
+      "locality": "Localité",
+      "stage": "Étape",
+      "orders": "Commandes",
+      "spent": "Total dépensé",
+      "list": "Liste",
+      "language": "Langue"
+    },
+    "stage": {
+      "due": "Terme {date}",
+      "baby": "Bébé {months} mois",
+      "gift": "Cadeau"
+    }
+  },
+  "comingSoon": {
+    "title": "Cet écran arrive bientôt",
+    "body": "Il sera construit avec les prochaines maquettes. En attendant, le reste du back-office est prêt.",
+    "back": "Retour au tableau de bord"
+  }
+}

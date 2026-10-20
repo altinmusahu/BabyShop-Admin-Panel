@@ -1,0 +1,77 @@
+import { createBrowserRouter } from 'react-router';
+import { AdminLayout } from './layouts/AdminLayout';
+import { AppCrash, AppLoading } from './layouts/AppShellStates';
+import { guestsOnly, requireAdmin, requireStaff } from './layouts/guards';
+import { RootLayout } from './layouts/RootLayout';
+import { rootLoader, rootShouldRevalidate } from './layouts/rootLoader';
+import { comingSoonRoutes } from './routes/comingSoonRoutes';
+import { NotFoundPage } from './routes/NotFoundPage';
+import { RouteError } from './routes/RouteError';
+
+export const router = createBrowserRouter([
+  {
+    // The interface language and its messages, toasts. Shown while messages load the first time.
+    loader: rootLoader,
+    shouldRevalidate: rootShouldRevalidate,
+    Component: RootLayout,
+    ErrorBoundary: AppCrash,
+    HydrateFallback: AppLoading,
+    children: [
+      {
+        path: 'connexion',
+        loader: guestsOnly,
+        ErrorBoundary: RouteError,
+        lazy: { Component: async () => (await import('./routes/login/LoginPage')).LoginPage },
+      },
+      {
+        // Sidebar and session check around every signed-in page.
+        loader: requireStaff,
+        Component: AdminLayout,
+        children: [
+          {
+            // Pathless, so page errors render inside the layout.
+            ErrorBoundary: RouteError,
+            children: [
+              {
+                index: true,
+                lazy: {
+                  Component: async () =>
+                    (await import('./routes/dashboard/DashboardPage')).DashboardPage,
+                },
+              },
+              {
+                path: 'commandes',
+                lazy: { Component: async () => (await import('./routes/OrdersPage')).OrdersPage },
+              },
+              {
+                path: 'produits',
+                lazy: {
+                  Component: async () =>
+                    (await import('./routes/products/ProductsPage')).ProductsPage,
+                },
+              },
+              {
+                path: 'produits/:productId',
+                lazy: {
+                  loader: async () =>
+                    (await import('./routes/products/productEditLoader')).productEditLoader,
+                  Component: async () =>
+                    (await import('./routes/products/ProductEditPage')).ProductEditPage,
+                },
+              },
+              {
+                path: 'clients',
+                lazy: {
+                  Component: async () => (await import('./routes/CustomersPage')).CustomersPage,
+                },
+              },
+              ...comingSoonRoutes.staff,
+              { loader: requireAdmin, children: comingSoonRoutes.admin },
+              { path: '*', Component: NotFoundPage },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+]);

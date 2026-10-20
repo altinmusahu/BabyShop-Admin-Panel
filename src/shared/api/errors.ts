@@ -1,0 +1,40 @@
+/**
+ * The .NET API answers errors with RFC 9457 ProblemDetails. For business rules (400) the
+ * customer-facing sentence is in `detail`; `title` is a generic label ("Request not allowed").
+ */
+export class ApiError extends Error {
+  readonly status: number;
+  readonly detail: string | undefined;
+
+  constructor(status: number, detail: string | undefined) {
+    super(detail ?? `API request failed with status ${String(status)}`);
+    this.name = 'ApiError';
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+export function toApiError(status: number, body: unknown): ApiError {
+  const detail =
+    typeof body === 'object' && body !== null && 'detail' in body && typeof body.detail === 'string'
+      ? body.detail
+      : undefined;
+  return new ApiError(status, detail);
+}
+
+type ErrorMessageKey = 'generic' | 'network' | 'unauthorized';
+
+/**
+ * The one place that turns any failure into a sentence for staff. Never shows a status
+ * code. `t` is `useTranslations('errors')`.
+ */
+export function userMessage(error: unknown, t: (key: ErrorMessageKey) => string): string {
+  if (error instanceof ApiError) {
+    if (error.status === 400 && error.detail) return error.detail;
+    if (error.status === 401) return t('unauthorized');
+    return t('generic');
+  }
+  // fetch() rejects with a TypeError when the network is down.
+  if (error instanceof TypeError) return t('network');
+  return t('generic');
+}

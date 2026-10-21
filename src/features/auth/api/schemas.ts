@@ -1,9 +1,7 @@
 import { z } from 'zod';
 
-/** LoginResponseDto. Enums travel as text ("Admin"). */
+/** `/api/auth/login_admin`: the token itself is in the cookie. Enums travel as text ("Admin"). */
 export const loginResponseSchema = z.object({
-  accessToken: z.string().min(1),
-  expiresAt: z.string(),
   userId: z.string(),
   role: z.enum(['Customer', 'Staff', 'Admin']),
 });

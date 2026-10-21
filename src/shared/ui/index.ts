@@ -24,7 +24,6 @@ export { Input } from './Input';
 export { Logo } from './Logo';
 export { PageHeader } from './PageHeader';
 export { Pagination } from './Pagination';
-export { SampleBadge } from './SampleBadge';
 export { SearchField } from './SearchField';
 export { Select } from './Select';
 export { SelectCheckbox } from './SelectCheckbox';

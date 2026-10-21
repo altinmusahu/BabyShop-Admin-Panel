@@ -5,7 +5,7 @@ import { DashboardFigures } from '@/features/dashboard';
 import { ToPrepareCard } from '@/features/orders';
 import { env } from '@/shared/config/env';
 import { capitalize, formatWeekdayDate } from '@/shared/lib/dates';
-import { buttonVariants, PageHeader, SampleBadge } from '@/shared/ui';
+import { buttonVariants, PageHeader } from '@/shared/ui';
 import { GlobalSearch } from './GlobalSearch';
 
 /** "Bonjour Altin": today's figures, the week, low stock and what to prepare. */
@@ -23,7 +23,6 @@ export function DashboardPage() {
             <span className="text-encre/80">
               {capitalize(formatWeekdayDate(new Date().toISOString(), locale))}
             </span>
-            <SampleBadge />
           </>
         }
         actions={

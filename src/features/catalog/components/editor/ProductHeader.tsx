@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'use-intl';
 import { env } from '@/shared/config/env';
-import { Breadcrumbs, Button, buttonVariants, PageHeader, SampleBadge } from '@/shared/ui';
+import { Breadcrumbs, Button, buttonVariants, PageHeader } from '@/shared/ui';
 import { catalogQueries } from '@/features/catalog/api/queries';
 import type { ProductDetail } from '@/features/catalog/api/schemas';
 import { ProductStatusPill } from '../ProductStatusPill';
@@ -29,7 +29,6 @@ export function ProductHeader({ product, formId, saving }: ProductHeaderProps) {
       }
       actions={
         <>
-          <SampleBadge />
           <ProductStatusPill status={product.status} />
           <a
             href={new URL(product.slug, env.VITE_SHOP_URL).href}

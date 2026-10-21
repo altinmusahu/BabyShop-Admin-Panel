@@ -8,23 +8,24 @@ import { sessionStore } from './session';
 
 const options: ClientOptions = {
   baseUrl: env.VITE_API_BASE_URL || window.location.origin,
+  // The JWT travels as the API's HttpOnly `access_token` cookie, also when the API is on another
+  // origin (production).
+  credentials: 'include',
 };
 
 /**
- * Sends the staff member's token and interface language with every call, so ProblemDetails come
- * back in their language. A 401 means the token is no longer valid: forget it, the guard redirects.
+ * Sends the interface language with every call, so ProblemDetails come back in it. A 401 means the
+ * cookie is missing or expired: end the session, the guard redirects.
  */
 const session: Middleware = {
   onRequest({ request }) {
-    const current = sessionStore.get();
-    if (current) request.headers.set('Authorization', `Bearer ${current.accessToken}`);
     if (document.documentElement.lang) {
       request.headers.set('Accept-Language', document.documentElement.lang);
     }
     return request;
   },
-  onResponse({ request, response }) {
-    if (response.status === 401 && request.headers.has('Authorization')) sessionStore.set(null);
+  onResponse({ response }) {
+    if (response.status === 401) sessionStore.set(null);
     return response;
   },
 };

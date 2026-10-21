@@ -7,6 +7,9 @@ import { Button, Field, Input } from '@/shared/ui';
 import { useLogin } from '../api/mutations';
 import { loginSchema, type LoginValues } from '../schemas/loginSchema';
 
+/** On sign-in a 401 is a wrong e-mail or password, not an expired session. */
+const LOGIN_ERRORS = { 401: 'invalidCredentials', 403: 'suspended' } as const;
+
 type LoginFormProps = {
   /** Where to go once signed in (the page that sent the person here). */
   onSignedIn: () => void;
@@ -66,7 +69,7 @@ export function LoginForm({ onSignedIn }: LoginFormProps) {
         )}
         {login.isError && (
           <p role="alert" className="rounded-field bg-tint-rouge px-4 py-3 font-bold text-rouge">
-            {userMessage(login.error, tErrors)}
+            {userMessage(login.error, tErrors, LOGIN_ERRORS)}
           </p>
         )}
       </div>

@@ -10,7 +10,7 @@ const toneClass = {
 
 type ProductPhotoProps = { image: ProductImage; alt: string; className?: string };
 
-/** A product photo on its tint; the sample images (no URL) are a drawn bodysuit. */
+/** A product photo on its tint; an image without a URL is a drawn bodysuit. */
 export function ProductPhoto({ image, alt, className }: ProductPhotoProps) {
   return (
     <span

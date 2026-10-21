@@ -22,14 +22,23 @@ export function toApiError(status: number, body: unknown): ApiError {
   return new ApiError(status, detail);
 }
 
-type ErrorMessageKey = 'generic' | 'network' | 'unauthorized';
+type ErrorMessageKey = 'generic' | 'network' | 'unauthorized' | 'invalidCredentials' | 'suspended';
+
+/** A sentence for a status where the screen knows better, e.g. a 401 on sign-in. */
+type StatusMessages = Partial<Record<number, ErrorMessageKey>>;
 
 /**
  * The one place that turns any failure into a sentence for staff. Never shows a status
  * code. `t` is `useTranslations('errors')`.
  */
-export function userMessage(error: unknown, t: (key: ErrorMessageKey) => string): string {
+export function userMessage(
+  error: unknown,
+  t: (key: ErrorMessageKey) => string,
+  byStatus: StatusMessages = {},
+): string {
   if (error instanceof ApiError) {
+    const key = byStatus[error.status];
+    if (key) return t(key);
     if (error.status === 400 && error.detail) return error.detail;
     if (error.status === 401) return t('unauthorized');
     return t('generic');

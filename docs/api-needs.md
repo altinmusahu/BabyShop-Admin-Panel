@@ -1,10 +1,43 @@
 # What the back office needs from the API
 
-The screens run on built-in sample data while `VITE_SAMPLE_DATA=true`. With `false` they call the
-routes below, typed in `src/shared/api/pending.ts`. Response shapes are the Zod schemas in each
+The screens call the routes below, typed in `src/shared/api/pending.ts`. Response shapes are the Zod schemas in each
 feature's `api/schemas.ts`. All routes are for Staff or Admin (`Policies.Staff`), all amounts are
 CHF, VAT included, and computed by the API. Remove a line, and its entry in `pending.ts`, once the
 backend ships the route.
+
+## Sign-in (HttpOnly cookie)
+
+The back office signs in with `POST /api/auth/login_admin` `{ email, password }` → `{ userId, role }`
+plus the HttpOnly `access_token` cookie. It sends no `Authorization` header: every call relies on
+the cookie (`credentials: 'include'`). For that to work the API needs:
+
+- **Read the JWT from the cookie.** `AddJwtBearer` only reads the `Authorization` header today, so
+  every call after sign-in answers 401. In `Ordermanagement.CommonApi/Configuration/AuthenticationSetup.cs`:
+
+  ```csharp
+  options.Events = new JwtBearerEvents
+  {
+      // The admin panel sends the token as the HttpOnly cookie set at sign-in.
+      OnMessageReceived = context =>
+      {
+          if (!context.Request.Headers.ContainsKey("Authorization")
+              && context.Request.Cookies.TryGetValue("access_token", out var token))
+              context.Token = token;
+          return Task.CompletedTask;
+      }
+  };
+  ```
+
+- `POST /api/auth/logout` → 204, calling `IAuthTokenService.ClearAccessToken`. Scripts cannot
+  delete an HttpOnly cookie, so without it signing out leaves the cookie valid until it expires.
+  `Cookies.Delete` has to repeat the `Secure`, `SameSite` and `Path` used in `SetAccessToken`, or
+  browsers keep the cookie.
+- `LoginByAdminPanel` lets in `UserRole.Admin` only; the back office is for Staff too.
+- Optional: drop `Expires` from the admin cookie so it ends with the browser session, like the
+  back office's own session (sessionStorage). Today it outlives a closed tab.
+- The storefront's `/api/auth/login` sets a cookie with the same name on the same API: signing in
+  to the shop as a customer in the same browser replaces the admin's cookie. A separate name
+  (`admin_access_token`) avoids it.
 
 ## Navigation and dashboard
 
@@ -39,7 +72,9 @@ backend ships the route.
 
 ## CORS
 
-Production calls the API from another origin, so the backend has to allow the admin's domain. In
+In development Vite proxies `/api` to `API_URL`, so the cookie is first-party on `localhost` and no
+CORS is involved. Production calls the API from another origin with the cookie, so the backend has
+to allow the admin's domain **with credentials**. In
 `../BabyShop-Backend/Ordermanagement.Api/Program.cs`:
 
 ```csharp
@@ -47,8 +82,9 @@ Production calls the API from another origin, so the backend has to allow the ad
 const string AdminCors = "Admin";
 builder.Services.AddCors(options => options.AddPolicy(AdminCors, policy => policy
     .WithOrigins(builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [])
-    .WithHeaders("Authorization", "Content-Type", "Accept-Language")
-    .WithMethods("GET", "POST", "PUT", "PATCH", "DELETE")));
+    .WithHeaders("Content-Type", "Accept-Language")
+    .WithMethods("GET", "POST", "PUT", "PATCH", "DELETE")
+    .AllowCredentials()));
 
 // in the pipeline, after app.UseHttpsRedirection() and before app.UseAuthentication()
 app.UseCors(AdminCors);
@@ -56,3 +92,8 @@ app.UseCors(AdminCors);
 
 Then on the API's Railway service: `Cors__AllowedOrigins__0=https://<admin>.up.railway.app` and
 `Cors__AllowedOrigins__1=https://admin.babyin.ch`.
+
+`SameSite=Lax` cookies are not sent on cross-site `fetch`. `*.up.railway.app` is a public suffix,
+so two Railway services are different sites: there the cookie needs `SameSite=None` (it is already
+`Secure`). Serving both under `babyin.ch` (`admin.babyin.ch` and `api.babyin.ch`) makes them the
+same site, and `Lax` works.

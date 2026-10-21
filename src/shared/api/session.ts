@@ -2,8 +2,12 @@ const STORAGE_KEY = 'babyin.admin.session';
 
 export type StaffRole = 'Staff' | 'Admin';
 
-/** LoginResponseDto of a member of staff. Customers never get a session here. */
-export type Session = { accessToken: string; expiresAt: string; userId: string; role: StaffRole };
+/**
+ * Who is signed in, as `/api/auth/login_admin` answers it. Not a credential: the JWT is an
+ * HttpOnly `access_token` cookie set by the API, which scripts cannot read. Customers never get a
+ * session here.
+ */
+export type Session = { userId: string; role: StaffRole };
 
 export function isStaffRole(value: unknown): value is StaffRole {
   return value === 'Staff' || value === 'Admin';
@@ -13,12 +17,8 @@ function isSession(value: unknown): value is Session {
   return (
     typeof value === 'object' &&
     value !== null &&
-    'accessToken' in value &&
-    'expiresAt' in value &&
     'userId' in value &&
     'role' in value &&
-    typeof value.accessToken === 'string' &&
-    typeof value.expiresAt === 'string' &&
     typeof value.userId === 'string' &&
     isStaffRole(value.role)
   );
@@ -42,21 +42,16 @@ function read(): Session | null {
   }, null);
 }
 
-const isExpired = (session: Session) => Date.parse(session.expiresAt) <= Date.now();
-
 let current = read();
 const listeners = new Set<() => void>();
 
 /**
- * The signed-in staff member's access token (JWT). Kept in sessionStorage: it ends with the tab,
- * so a shared shop computer is not left signed in. The API client sends it as
- * `Authorization: Bearer …` and forgets it on a 401 or once it has expired.
+ * The signed-in staff member, for the guards and the navigation. Kept in sessionStorage: it ends
+ * with the tab, so a shared shop computer is not left signed in. The cookie decides what the API
+ * accepts; a 401 from the API ends this session too.
  */
 export const sessionStore = {
-  get: (): Session | null => {
-    if (current && isExpired(current)) sessionStore.set(null);
-    return current;
-  },
+  get: (): Session | null => current,
 
   set: (session: Session | null) => {
     if (session === current) return;

@@ -18,7 +18,7 @@ openapi-fetch, use-intl. pnpm. No test setup yet.
 src/
   main.tsx
   app/        router, layouts, guards, route pages (thin: compose features)
-  features/x/ api/ (queries, mutations, schemas.ts, sample.ts) components/ hooks/ schemas/ lib/ index.ts
+  features/x/ api/ (queries, mutations, schemas.ts) components/ hooks/ schemas/ lib/ index.ts
   shared/     ui/ api/ lib/ i18n/ config/env.ts (Zod-parsed env)
   styles/globals.css
 ```
@@ -30,8 +30,8 @@ src/
 
 ## Data
 
-- Every request goes through `read()` / `write()` in `shared/api/source.ts`: the feature's
-  `api/sample.ts` while `VITE_SAMPLE_DATA=true`, the API otherwise. Both pass the Zod schema.
+- Every request goes through `read()` / `write()` in `shared/api/source.ts`; `read()` passes the
+  Zod schema. No mock or sample data: screens always call the API.
 - Swagger has no response schemas: validate every response with Zod.
 - Routes the API lacks are typed in `shared/api/pending.ts`, called through `pendingApi`, and listed
   in `docs/api-needs.md`. Move them to `api` when `pnpm api:gen` picks them up.
@@ -44,7 +44,7 @@ src/
 
 ## Behaviour
 
-- Staff and Admin only. A customer token is refused and not stored. Session in sessionStorage. 401 →
+- Staff and Admin only. A customer token is refused and not stored. The JWT is the API's HttpOnly `access_token` cookie (`credentials: 'include'`); `{ userId, role }` in sessionStorage. 401 →
   signed out. `requireStaff` on the layout (`/connexion?retour=`), `requireAdmin` on admin screens;
   hide navigation the role cannot use.
 - Lists keep tab, search, sort and page in the URL (`useSearchState`); the data source sorts

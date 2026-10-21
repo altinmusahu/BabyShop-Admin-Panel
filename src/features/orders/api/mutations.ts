@@ -2,13 +2,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { pendingApi } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
 import { write } from '@/shared/api/source';
-import { sampleOrders } from './sample';
-
-function sampleOrder(orderId: string) {
-  const order = sampleOrders.find((item) => item.id === orderId);
-  if (!order) throw new Error(`Unknown sample order ${orderId}`);
-  return order;
-}
 
 /**
  * "Marquer comme expédiée": the order leaves "À préparer". Changes the lists, the tab counts, the
@@ -19,12 +12,8 @@ export function useMarkShipped() {
 
   return useMutation({
     mutationFn: (orderId: string) =>
-      write(
-        () => {
-          sampleOrder(orderId).fulfillment = 'Shipped';
-        },
-        () =>
-          pendingApi.POST('/api/admin/orders/{id}/shipped', { params: { path: { id: orderId } } }),
+      write(() =>
+        pendingApi.POST('/api/admin/orders/{id}/shipped', { params: { path: { id: orderId } } }),
       ),
     onSuccess: (_, orderId) =>
       Promise.all([
@@ -42,19 +31,11 @@ export function useAddInternalNote(orderId: string) {
 
   return useMutation({
     mutationFn: (text: string) =>
-      write(
-        () => {
-          sampleOrder(orderId).notes.push({
-            id: `note-${String(Date.now())}`,
-            text,
-            createdAt: new Date().toISOString(),
-          });
-        },
-        () =>
-          pendingApi.POST('/api/admin/orders/{id}/notes', {
-            params: { path: { id: orderId } },
-            body: { text },
-          }),
+      write(() =>
+        pendingApi.POST('/api/admin/orders/{id}/notes', {
+          params: { path: { id: orderId } },
+          body: { text },
+        }),
       ),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.orderDetail(orderId) }),
   });
@@ -69,13 +50,11 @@ type Document = 'labels' | 'delivery-notes';
 export function usePrintDocuments(document: Document) {
   return useMutation({
     mutationFn: (orderIds: string[]) =>
-      write(
-        () => undefined,
-        () =>
-          pendingApi.POST(`/api/admin/orders/${document}`, {
-            body: { orderIds },
-            parseAs: 'blob',
-          }),
+      write(() =>
+        pendingApi.POST(`/api/admin/orders/${document}`, {
+          body: { orderIds },
+          parseAs: 'blob',
+        }),
       ),
   });
 }

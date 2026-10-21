@@ -44,9 +44,9 @@ export function UserMenu() {
       <Button
         variant="ghost"
         size="sm"
+        loading={logout.isPending}
         onClick={() => {
-          logout();
-          void navigate('/connexion', { replace: true });
+          void logout.mutateAsync().then(() => navigate('/connexion', { replace: true }));
         }}
       >
         {t('logout')}

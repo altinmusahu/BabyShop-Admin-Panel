@@ -4,7 +4,7 @@ import { locales } from '@/shared/i18n/config';
 export const productStatusSchema = z.enum(['Active', 'Draft', 'Archived']);
 export type ProductStatus = z.output<typeof productStatusSchema>;
 
-/** Background of a photo slot while the picture loads (and of the sample illustrations). */
+/** Background of a photo slot while the picture loads (and of the drawn placeholder). */
 export const imageToneSchema = z.enum(['peche', 'soleil', 'menthe', 'ciel']);
 export type ImageTone = z.output<typeof imageToneSchema>;
 

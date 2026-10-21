@@ -7,7 +7,7 @@ type PageHeaderProps = {
   eyebrow?: ReactNode;
   /** Under the title: the date, a badge. */
   meta?: ReactNode;
-  /** Right-hand side: search, buttons, the sample badge. */
+  /** Right-hand side: search, buttons, status. */
   actions?: ReactNode;
   className?: string;
 };

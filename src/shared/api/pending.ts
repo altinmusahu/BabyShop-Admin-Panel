@@ -1,7 +1,7 @@
 /**
  * The back office's API contract: routes the screens call that the .NET API does not offer yet,
  * in the shape `openapi-typescript` generates. Response shapes are the Zod schemas in each
- * feature's `api/schemas.ts`. While `VITE_SAMPLE_DATA=true` none of these are called.
+ * feature's `api/schemas.ts`.
  * Each route is listed in docs/api-needs.md; delete it here once `pnpm api:gen` picks it up.
  */
 type Json<T> = { content: { 'application/json': T } };
@@ -44,6 +44,11 @@ export type ProductInput = {
 export type VariantInput = { size: string; color: string; sku: string; price: number };
 
 export type PendingPaths = {
+  /** Sign-in for the back office: sets the HttpOnly `access_token` cookie, answers `{ userId, role }`. */
+  '/api/auth/login_admin': Send<'post', { email: string; password: string }, undefined, Ok>;
+  /** Clears the `access_token` cookie. */
+  '/api/auth/logout': Send<'post', undefined>;
+
   /** Badges of the navigation: orders to prepare, stock alerts, returns to handle. */
   '/api/admin/counts': Get;
   /** Today's sales, orders, average basket, active birth lists, the last 7 days. */

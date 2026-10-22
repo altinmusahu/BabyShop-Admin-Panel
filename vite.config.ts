@@ -20,8 +20,8 @@ export default defineConfig(({ mode }) => {
     server: {
       // 5173 is the storefront: both can run side by side.
       port: 5174,
-      // Same-origin /api in development: no CORS needed.
-      proxy: { '/api': { target: apiOrigin(env.API_URL), changeOrigin: true } },
+      // Same-origin /api in development: no CORS needed. `secure: false` accepts the .NET dev certificate.
+      proxy: { '/api': { target: apiOrigin(env.API_URL), changeOrigin: true, secure: false } },
     },
   };
 });

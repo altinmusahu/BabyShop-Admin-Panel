@@ -19,7 +19,11 @@ export default defineConfig(({ mode }) => {
       alias: { '@': fromRoot('./src') },
     },
     server: {
+      // 5173 is the storefront: both can run side by side.
       port: 5174,
+      // Same-origin /api in development: the SameSite=Lax cookie is first-party and no CORS is
+      // needed. `secure: false` accepts the .NET dev certificate.
+      proxy: { '/api': { target: apiOrigin(env.API_URL), changeOrigin: true, secure: false } },
     },
   };
 });

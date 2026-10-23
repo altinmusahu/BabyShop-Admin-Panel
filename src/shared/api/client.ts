@@ -7,7 +7,9 @@ import type { paths } from './schema';
 import { sessionStore } from './session';
 
 const options: ClientOptions = {
-  baseUrl: env.API_URL,
+  // In development `/api` goes through the Vite proxy (to `API_URL`): a cross-site call from
+  // http://localhost:5174 to https://localhost:7268 would leave the SameSite=Lax cookie behind.
+  baseUrl: import.meta.env.DEV ? '' : env.API_URL,
   // The JWT travels as the API's HttpOnly `access_token` cookie, also when the API is on another
   // origin (production).
   credentials: 'include',

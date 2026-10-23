@@ -42,7 +42,7 @@ lists the root package.
 
 Service variables (read at **build** time, Vite inlines them):
 
-- `VITE_API_BASE_URL=https://babyshop-backend-production.up.railway.app`
+- `API_URL=https://babyshop-backend-production.up.railway.app`
 - `VITE_SHOP_URL=https://shop.babyin.ch`
 
 Calling the API from the admin's domain needs CORS on the backend: the exact change is at the end

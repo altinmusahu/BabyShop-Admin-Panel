@@ -15,9 +15,6 @@ export const customersQueries = {
           pendingApi.GET('/api/admin/customers', {
             params: {
               query: {
-                segment: query.segment,
-                q: query.q || undefined,
-                sort: query.sort || undefined,
                 page: query.page,
                 pageSize: CUSTOMERS_PAGE_SIZE,
               },

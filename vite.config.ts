@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
+    envPrefix: ['VITE_', 'API_URL'],
     resolve: {
       alias: { '@': fromRoot('./src') },
     },

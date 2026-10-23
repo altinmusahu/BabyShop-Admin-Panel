@@ -3,7 +3,8 @@ import { z } from 'zod/mini';
 
 const schema = z.object({
   /** Origin of the .NET API. Empty means same origin (`/api`, proxied in development). */
-  VITE_API_BASE_URL: z._default(z.union([z.literal(''), z.httpUrl()]), ''),
+  // Not z.httpUrl(): its hostname rule needs a dot, so it refuses `https://localhost:7268`.
+  API_URL: z._default(z.union([z.literal(''), z.url({ protocol: /^https?$/ })]), ''),
   /** The storefront, for "Voir la boutique" and product previews. */
   VITE_SHOP_URL: z._default(z.httpUrl(), 'https://shop.babyin.ch'),
 });

@@ -77,6 +77,6 @@ export type PendingPaths = {
 
   /** Customers with their stage, orders, total spent, birth list progress and language. */
   '/api/admin/customers': Get<
-    Paging & { segment?: string | undefined; q?: string | undefined; sort?: string | undefined }
+    Paging
   >;
 };

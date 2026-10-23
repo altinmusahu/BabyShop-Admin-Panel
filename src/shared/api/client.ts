@@ -2,6 +2,7 @@ import createClient, { type ClientOptions, type Middleware } from 'openapi-fetch
 import type { z } from 'zod';
 import { env } from '@/shared/config/env';
 import { toApiError } from './errors';
+import { mockMiddleware } from './mocks';
 import type { PendingPaths } from './pending';
 import type { paths } from './schema';
 import { sessionStore } from './session';
@@ -42,6 +43,8 @@ api.use(session);
  */
 export const pendingApi = createClient<PendingPaths>(options);
 pendingApi.use(session);
+// TEMPORARY: in development, answer the pending routes with mock data (see `mocks/index.ts`).
+if (import.meta.env.DEV) pendingApi.use(mockMiddleware);
 
 type FetchResult = { data?: unknown; error?: unknown; response: Response };
 

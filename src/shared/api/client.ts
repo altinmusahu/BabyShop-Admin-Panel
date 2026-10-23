@@ -7,7 +7,7 @@ import type { paths } from './schema';
 import { sessionStore } from './session';
 
 const options: ClientOptions = {
-  baseUrl: (import.meta.env.PROD && env.API_URL) || window.location.origin,
+  baseUrl: env.API_URL,
   // The JWT travels as the API's HttpOnly `access_token` cookie, also when the API is on another
   // origin (production).
   credentials: 'include',

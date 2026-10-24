@@ -7,6 +7,8 @@ export type NavKey =
   | 'dashboard'
   | 'orders'
   | 'products'
+  | 'categories'
+  | 'brands'
   | 'stock'
   | 'customers'
   | 'birthLists'
@@ -15,7 +17,14 @@ export type NavKey =
   | 'journal'
   | 'settings';
 
-export type NavItem = { key: NavKey; to: string; badge: number; end?: boolean };
+/** `children`: sub-pages listed under their section ("Produits › Catégories"). */
+export type NavItem = {
+  key: NavKey;
+  to: string;
+  badge: number;
+  end?: boolean;
+  children?: NavItem[];
+};
 
 /** The sidebar, in the design's order, with live badges. Admin-only entries are left out for staff. */
 export function useNavItems(): NavItem[] {
@@ -27,7 +36,15 @@ export function useNavItems(): NavItem[] {
   const items: (NavItem & { adminOnly?: boolean })[] = [
     { key: 'dashboard', to: '/', badge: 0, end: true },
     { key: 'orders', to: '/commandes', badge: toPrepare },
-    { key: 'products', to: '/produits', badge: 0 },
+    {
+      key: 'products',
+      to: '/produits',
+      badge: 0,
+      children: [
+        { key: 'categories', to: '/produits/categories', badge: 0 },
+        { key: 'brands', to: '/produits/marques', badge: 0 },
+      ],
+    },
     { key: 'stock', to: '/stock', badge: counts.data?.stockAlerts ?? 0 },
     { key: 'customers', to: '/clients', badge: 0 },
     { key: 'birthLists', to: '/listes-de-naissance', badge: 0 },

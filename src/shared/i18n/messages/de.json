@@ -30,7 +30,9 @@
     "amount": "Geben Sie einen Betrag ein, zum Beispiel 24.90.",
     "slug": "Beginnen Sie mit / gefolgt von Kleinbuchstaben, Ziffern und Bindestrichen.",
     "sku": "Grossbuchstaben, Ziffern und Bindestriche, zum Beispiel BB-BODY-LC-50.",
-    "tooLong": "Dieser Text ist zu lang."
+    "tooLong": "Dieser Text ist zu lang.",
+    "handle": "Kleinbuchstaben, Ziffern und Bindestriche, z. B. pure-baby.",
+    "url": "Geben Sie eine Adresse ein, die mit https:// beginnt."
   },
   "languages": {
     "fr": "Französisch",
@@ -45,9 +47,13 @@
     "skipToContent": "Zum Inhalt springen",
     "openMenu": "Menü öffnen",
     "menuTitle": "Menü",
+    "collapseSidebar": "Menü einklappen",
+    "expandSidebar": "Menü ausklappen",
     "dashboard": "Übersicht",
     "orders": "Bestellungen",
     "products": "Produkte",
+    "categories": "Kategorien",
+    "brands": "Marken",
     "stock": "Lager",
     "customers": "Kundschaft",
     "birthLists": "Geburtslisten",
@@ -65,7 +71,9 @@
       "promoCodes": "{count}",
       "returns": "{count, plural, one {# offene Retoure} other {# offene Retouren}}",
       "journal": "{count}",
-      "settings": "{count}"
+      "settings": "{count}",
+      "categories": "{count}",
+      "brands": "{count}"
     }
   },
   "user": {
@@ -216,6 +224,47 @@
         "title": "Keine Bestellungen",
         "body": "Die Bestellungen des Shops erscheinen hier."
       }
+    },
+    "all": {
+      "statusLabel": "Bestellungen nach Status filtern",
+      "period": "Zeitraum",
+      "from": "Von",
+      "to": "Bis",
+      "caption": "Bestellungen vom {start} bis {end}",
+      "statusTabs": {
+        "toutes": "Alle",
+        "en-attente": "Ausstehend",
+        "passees": "Aufgegeben",
+        "en-cours": "In Bearbeitung",
+        "terminees": "Abgeschlossen",
+        "annulees": "Storniert"
+      },
+      "status": {
+        "Pending": "Ausstehend",
+        "Placed": "Aufgegeben",
+        "Processing": "In Bearbeitung",
+        "Completed": "Abgeschlossen",
+        "Cancelled": "Storniert"
+      },
+      "paymentStatus": {
+        "Unpaid": "Unbezahlt",
+        "Authorized": "Autorisiert",
+        "Paid": "Bezahlt",
+        "PartiallyRefunded": "Teilerstattet",
+        "Refunded": "Erstattet",
+        "Failed": "Fehlgeschlagen"
+      },
+      "fulfillment": {
+        "Unfulfilled": "Vorzubereiten",
+        "PartiallyShipped": "Teilweise versandt",
+        "Shipped": "Versandt",
+        "Delivered": "Zugestellt",
+        "Returned": "Retourniert"
+      },
+      "empty": {
+        "title": "Keine Bestellungen",
+        "body": "Keine Bestellung entspricht diesem Status im gewählten Zeitraum."
+      }
     }
   },
   "products": {
@@ -285,6 +334,77 @@
       "dialogTitle": "Grösse hinzufügen",
       "submit": "Grösse hinzufügen",
       "added": "Grösse {size} hinzugefügt."
+    },
+    "categories": {
+      "title": "Kategorien",
+      "languageFilter": "Sprache der Kategorien",
+      "new": "+ Neue Kategorie",
+      "newTitle": "Neue Kategorie",
+      "newDescription": "Der französische Name ist Pflicht. Die anderen Sprachen können jetzt oder später ergänzt werden.",
+      "create": "Kategorie erstellen",
+      "created": "Kategorie «{name}» erstellt.",
+      "list": {
+        "caption": "Kategorien auf {language}",
+        "name": "Name",
+        "description": "Beschreibung",
+        "metaTitle": "SEO-Titel",
+        "metaDescription": "SEO-Beschreibung",
+        "actions": "Aktionen"
+      },
+      "empty": {
+        "title": "Keine Kategorie in dieser Sprache",
+        "body": "Erstellen Sie eine Kategorie oder ergänzen Sie ihre Übersetzung."
+      },
+      "form": {
+        "languages": "Sprache des Textes",
+        "name": "Name",
+        "description": "Beschreibung",
+        "metaTitle": "SEO-Titel",
+        "metaTitleHint": "Höchstens 70 Zeichen, erscheint bei Google.",
+        "metaDescription": "SEO-Beschreibung",
+        "metaDescriptionHint": "Höchstens 160 Zeichen.",
+        "optionalHint": "Übersetzung auf {language}. Leer lassen, solange sie nicht bereit ist."
+      },
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "editLabel": "{name} bearbeiten",
+      "deleteLabel": "{name} löschen",
+      "editTitle": "«{name}» bearbeiten",
+      "editDescription": "Nur die Fassung auf {language} wird geändert. Die anderen Sprachen bleiben unverändert.",
+      "save": "Speichern",
+      "updated": "Kategorie «{name}» gespeichert.",
+      "deleteTitle": "«{name}» löschen?",
+      "deleteWarning": "Die Kategorie wird in allen vier Sprachen gelöscht: Französisch, Deutsch, Englisch und Italienisch. Dies kann nicht rückgängig gemacht werden.",
+      "deleteConfirm": "In allen 4 Sprachen löschen",
+      "deleted": "Kategorie «{name}» in allen 4 Sprachen gelöscht."
+    },
+    "brands": {
+      "title": "Marken",
+      "new": "+ Neue Marke",
+      "newTitle": "Neue Marke",
+      "newDescription": "Name und Kurzadresse sind Pflicht; das Logo kann später ergänzt werden.",
+      "create": "Marke erstellen",
+      "created": "Marke «{name}» erstellt.",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "list": {
+        "caption": "Marken",
+        "logo": "Logo",
+        "name": "Name",
+        "slug": "Kurzadresse",
+        "status": "Status"
+      },
+      "empty": {
+        "title": "Keine Marken",
+        "body": "Erstellen Sie die erste Marke, um sie Produkten zuzuordnen."
+      },
+      "form": {
+        "name": "Name",
+        "slug": "Kurzadresse (Slug)",
+        "slugHint": "Wird aus dem Namen vorgeschlagen. Eindeutig, z. B. pure-baby.",
+        "logoUrl": "Logo-Adresse",
+        "logoUrlHint": "Optional. Ein Bild im Netz, z. B. https://…/logo.png."
+      }
     }
   },
   "customers": {

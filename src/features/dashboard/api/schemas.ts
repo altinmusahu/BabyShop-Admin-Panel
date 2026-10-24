@@ -15,6 +15,15 @@ export const dashboardSchema = z.object({
   lastSevenDays: z.array(z.object({ date: z.string(), sales: z.number() })),
 });
 
+/**
+ * `/api/orders/get-total-by-day`: CHF of the paid orders that day, VAT included. `null` (or an
+ * empty body) when nothing was sold.
+ */
+export const salesByDaySchema = z
+  .number()
+  .nullish()
+  .transform((total) => total ?? null);
+
 export const lowStockSchema = z.array(
   z.object({
     variantId: z.string(),

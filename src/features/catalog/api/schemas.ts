@@ -77,5 +77,31 @@ export const categoriesSchema = z.array(
 );
 export const ageRangesSchema = z.array(z.object({ id: z.string(), label: z.string() }));
 
+/** `/api/categories?language=` (`CategoryTanslationsResponseDto`): one row per category. */
+export const categoryTranslationsSchema = z.array(
+  z.object({
+    categoryTranslationId: z.string(),
+    categoryId: z.string(),
+    language: z.string(),
+    name: z.string(),
+    description: z.string().nullable(),
+    metaTitle: z.string().nullable(),
+    metaDescription: z.string().nullable(),
+  }),
+);
+
+/** `/api/brands` (`BrandResponseDto`), sorted by name. */
+export const brandsSchema = z.array(
+  z.object({
+    id: z.string(),
+    name: z.string(),
+    slug: z.string(),
+    logoUrl: z.string().nullable(),
+    isActive: z.boolean(),
+  }),
+);
+
+export type Brand = z.output<typeof brandsSchema>[number];
 export type Category = z.output<typeof categoriesSchema>[number];
+export type CategoryTranslation = z.output<typeof categoryTranslationsSchema>[number];
 export type AgeRange = z.output<typeof ageRangesSchema>[number];

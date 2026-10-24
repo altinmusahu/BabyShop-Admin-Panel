@@ -1,11 +1,13 @@
 import { queryOptions } from '@tanstack/react-query';
-import { pendingApi } from '@/shared/api/client';
+import { api, pendingApi } from '@/shared/api/client';
 import { queryKeys, type ProductsQuery } from '@/shared/api/keys';
 import { read } from '@/shared/api/source';
 import type { Locale } from '@/shared/i18n/config';
 import {
   ageRangesSchema,
+  brandsSchema,
   categoriesSchema,
+  categoryTranslationsSchema,
   productDetailSchema,
   productPageSchema,
 } from './schemas';
@@ -55,6 +57,23 @@ export const catalogQueries = {
           }),
         ),
       staleTime: Infinity,
+    }),
+
+  /** GET /api/categories: the categories as written in one language. */
+  categoryTranslations: (locale: Locale) =>
+    queryOptions({
+      queryKey: queryKeys.categoryTranslations(locale),
+      queryFn: ({ signal }) =>
+        read(categoryTranslationsSchema, () =>
+          api.GET('/api/categories', { params: { query: { language: locale } }, signal }),
+        ),
+    }),
+
+  /** GET /api/brands: every brand, by name. */
+  brands: () =>
+    queryOptions({
+      queryKey: queryKeys.brands(),
+      queryFn: ({ signal }) => read(brandsSchema, () => api.GET('/api/brands', { signal })),
     }),
 
   ageRanges: (locale: Locale) =>

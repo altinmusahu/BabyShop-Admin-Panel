@@ -30,7 +30,9 @@
     "amount": "Enter an amount, for example 24.90.",
     "slug": "Start with / followed by lower-case letters, digits and dashes.",
     "sku": "Capitals, digits and dashes, for example BB-BODY-LC-50.",
-    "tooLong": "This text is too long."
+    "tooLong": "This text is too long.",
+    "handle": "Lower case, digits and dashes, for example pure-baby.",
+    "url": "Enter an address starting with https://."
   },
   "languages": {
     "fr": "French",
@@ -45,9 +47,13 @@
     "skipToContent": "Skip to content",
     "openMenu": "Open the menu",
     "menuTitle": "Menu",
+    "collapseSidebar": "Collapse menu",
+    "expandSidebar": "Expand menu",
     "dashboard": "Dashboard",
     "orders": "Orders",
     "products": "Products",
+    "categories": "Categories",
+    "brands": "Brands",
     "stock": "Stock",
     "customers": "Customers",
     "birthLists": "Birth lists",
@@ -65,7 +71,9 @@
       "promoCodes": "{count}",
       "returns": "{count, plural, one {# return to handle} other {# returns to handle}}",
       "journal": "{count}",
-      "settings": "{count}"
+      "settings": "{count}",
+      "categories": "{count}",
+      "brands": "{count}"
     }
   },
   "user": {
@@ -216,6 +224,47 @@
         "title": "No orders",
         "body": "The shop’s orders will appear here."
       }
+    },
+    "all": {
+      "statusLabel": "Filter orders by status",
+      "period": "Period",
+      "from": "From",
+      "to": "To",
+      "caption": "Orders from {start} to {end}",
+      "statusTabs": {
+        "toutes": "All",
+        "en-attente": "Pending",
+        "passees": "Placed",
+        "en-cours": "Processing",
+        "terminees": "Completed",
+        "annulees": "Cancelled"
+      },
+      "status": {
+        "Pending": "Pending",
+        "Placed": "Placed",
+        "Processing": "Processing",
+        "Completed": "Completed",
+        "Cancelled": "Cancelled"
+      },
+      "paymentStatus": {
+        "Unpaid": "Unpaid",
+        "Authorized": "Authorised",
+        "Paid": "Paid",
+        "PartiallyRefunded": "Part. refunded",
+        "Refunded": "Refunded",
+        "Failed": "Failed"
+      },
+      "fulfillment": {
+        "Unfulfilled": "To prepare",
+        "PartiallyShipped": "Partly shipped",
+        "Shipped": "Shipped",
+        "Delivered": "Delivered",
+        "Returned": "Returned"
+      },
+      "empty": {
+        "title": "No orders",
+        "body": "No order matches this status in this period."
+      }
     }
   },
   "products": {
@@ -285,6 +334,77 @@
       "dialogTitle": "Add a size",
       "submit": "Add the size",
       "added": "Size {size} added."
+    },
+    "categories": {
+      "title": "Categories",
+      "languageFilter": "Language of the categories",
+      "new": "+ New category",
+      "newTitle": "New category",
+      "newDescription": "The French name is required. The other languages can be added now or later.",
+      "create": "Create category",
+      "created": "Category “{name}” created.",
+      "list": {
+        "caption": "Categories in {language}",
+        "name": "Name",
+        "description": "Description",
+        "metaTitle": "SEO title",
+        "metaDescription": "SEO description",
+        "actions": "Actions"
+      },
+      "empty": {
+        "title": "No category in this language",
+        "body": "Create a category or add its translation."
+      },
+      "form": {
+        "languages": "Language of the text",
+        "name": "Name",
+        "description": "Description",
+        "metaTitle": "SEO title",
+        "metaTitleHint": "At most 70 characters, shown on Google.",
+        "metaDescription": "SEO description",
+        "metaDescriptionHint": "At most 160 characters.",
+        "optionalHint": "Translation in {language}. Leave empty until it is ready."
+      },
+      "edit": "Edit",
+      "delete": "Delete",
+      "editLabel": "Edit {name}",
+      "deleteLabel": "Delete {name}",
+      "editTitle": "Edit “{name}”",
+      "editDescription": "Only the {language} version changes. The other languages stay as they are.",
+      "save": "Save",
+      "updated": "Category “{name}” saved.",
+      "deleteTitle": "Delete “{name}”?",
+      "deleteWarning": "The category will be deleted in all four languages: French, German, English and Italian. This cannot be undone.",
+      "deleteConfirm": "Delete in all 4 languages",
+      "deleted": "Category “{name}” deleted in all 4 languages."
+    },
+    "brands": {
+      "title": "Brands",
+      "new": "+ New brand",
+      "newTitle": "New brand",
+      "newDescription": "Name and short address are required; the logo can be added later.",
+      "create": "Create brand",
+      "created": "Brand “{name}” created.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "list": {
+        "caption": "Brands",
+        "logo": "Logo",
+        "name": "Name",
+        "slug": "Short address",
+        "status": "Status"
+      },
+      "empty": {
+        "title": "No brands",
+        "body": "Create the first brand to link it to products."
+      },
+      "form": {
+        "name": "Name",
+        "slug": "Short address (slug)",
+        "slugHint": "Suggested from the name. Unique, for example pure-baby.",
+        "logoUrl": "Logo address",
+        "logoUrlHint": "Optional. An image online, for example https://…/logo.png."
+      }
     }
   },
   "customers": {

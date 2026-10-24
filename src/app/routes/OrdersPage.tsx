@@ -1,5 +1,5 @@
 import { useTranslations } from 'use-intl';
-import { OrdersBoard } from '@/features/orders';
+import { AllOrders } from '@/features/orders';
 import { PageHeader } from '@/shared/ui';
 
 export function OrdersPage() {
@@ -8,7 +8,7 @@ export function OrdersPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={t('title')} />
-      <OrdersBoard />
+      <AllOrders />
     </div>
   );
 }

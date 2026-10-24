@@ -41,6 +41,21 @@ export function toSwissDate(isoDay: string): string {
   return `${day}.${month}.${year}`;
 }
 
+/** Today in the shop's time zone, as the API's `2026-10-24` (not the UTC date, wrong after 22:00). */
+export function shopToday(): string {
+  // en-CA writes dates as YYYY-MM-DD.
+  return new Intl.DateTimeFormat('en-CA', { timeZone: SHOP_TIME_ZONE }).format(new Date());
+}
+
+/** First and last day of the shop's current month: `{ start: '2026-10-01', end: '2026-10-31' }`. */
+export function shopMonth(): { start: string; end: string } {
+  const [year = 0, month = 0] = shopToday().split('-').map(Number);
+  // Day 0 of the next month is the last day of this one.
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const prefix = shopToday().slice(0, 8);
+  return { start: `${prefix}01`, end: `${prefix}${String(lastDay)}` };
+}
+
 /** `lundi`, `Montag`: in "vs lundi dernier". */
 export function formatWeekday(isoDate: string, locale: string): string {
   return format(isoDate, locale, { weekday: 'long' });

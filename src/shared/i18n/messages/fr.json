@@ -30,7 +30,9 @@
     "amount": "Saisissez un montant, par exemple 24.90.",
     "slug": "Commencez par / puis des minuscules, chiffres et tirets.",
     "sku": "Majuscules, chiffres et tirets, par exemple BB-BODY-LC-50.",
-    "tooLong": "Ce texte est trop long."
+    "tooLong": "Ce texte est trop long.",
+    "handle": "Minuscules, chiffres et tirets, par exemple pure-baby.",
+    "url": "Saisissez une adresse qui commence par https://."
   },
   "languages": {
     "fr": "Français",
@@ -45,9 +47,13 @@
     "skipToContent": "Aller au contenu",
     "openMenu": "Ouvrir le menu",
     "menuTitle": "Menu",
+    "collapseSidebar": "Réduire le menu",
+    "expandSidebar": "Afficher le menu",
     "dashboard": "Tableau de bord",
     "orders": "Commandes",
     "products": "Produits",
+    "categories": "Catégories",
+    "brands": "Marques",
     "stock": "Stock",
     "customers": "Clients",
     "birthLists": "Listes de naissance",
@@ -65,7 +71,9 @@
       "promoCodes": "{count}",
       "returns": "{count, plural, one {# retour à traiter} other {# retours à traiter}}",
       "journal": "{count}",
-      "settings": "{count}"
+      "settings": "{count}",
+      "categories": "{count}",
+      "brands": "{count}"
     }
   },
   "user": {
@@ -216,6 +224,47 @@
         "title": "Aucune commande",
         "body": "Les commandes de la boutique apparaîtront ici."
       }
+    },
+    "all": {
+      "statusLabel": "Filtrer les commandes par statut",
+      "period": "Période",
+      "from": "Du",
+      "to": "Au",
+      "caption": "Commandes du {start} au {end}",
+      "statusTabs": {
+        "toutes": "Toutes",
+        "en-attente": "En attente",
+        "passees": "Passées",
+        "en-cours": "En cours",
+        "terminees": "Terminées",
+        "annulees": "Annulées"
+      },
+      "status": {
+        "Pending": "En attente",
+        "Placed": "Passée",
+        "Processing": "En cours",
+        "Completed": "Terminée",
+        "Cancelled": "Annulée"
+      },
+      "paymentStatus": {
+        "Unpaid": "Non payée",
+        "Authorized": "Autorisée",
+        "Paid": "Payée",
+        "PartiallyRefunded": "Remb. partiel",
+        "Refunded": "Remboursée",
+        "Failed": "Échec"
+      },
+      "fulfillment": {
+        "Unfulfilled": "À préparer",
+        "PartiallyShipped": "Expédiée en partie",
+        "Shipped": "Expédiée",
+        "Delivered": "Livrée",
+        "Returned": "Retournée"
+      },
+      "empty": {
+        "title": "Aucune commande",
+        "body": "Aucune commande ne correspond à ce statut sur cette période."
+      }
     }
   },
   "products": {
@@ -285,6 +334,77 @@
       "dialogTitle": "Ajouter une taille",
       "submit": "Ajouter la taille",
       "added": "Taille {size} ajoutée."
+    },
+    "categories": {
+      "title": "Catégories",
+      "languageFilter": "Langue des catégories",
+      "new": "+ Nouvelle catégorie",
+      "newTitle": "Nouvelle catégorie",
+      "newDescription": "Le nom en français est obligatoire. Les autres langues peuvent être ajoutées maintenant ou plus tard.",
+      "create": "Créer la catégorie",
+      "created": "Catégorie « {name} » créée.",
+      "list": {
+        "caption": "Catégories en {language}",
+        "name": "Nom",
+        "description": "Description",
+        "metaTitle": "Titre SEO",
+        "metaDescription": "Description SEO",
+        "actions": "Actions"
+      },
+      "empty": {
+        "title": "Aucune catégorie dans cette langue",
+        "body": "Créez une catégorie ou ajoutez sa traduction."
+      },
+      "form": {
+        "languages": "Langue du texte",
+        "name": "Nom",
+        "description": "Description",
+        "metaTitle": "Titre SEO",
+        "metaTitleHint": "70 caractères au plus, affiché dans Google.",
+        "metaDescription": "Description SEO",
+        "metaDescriptionHint": "160 caractères au plus.",
+        "optionalHint": "Traduction en {language}. Laissez vide si elle n’est pas prête."
+      },
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "editLabel": "Modifier {name}",
+      "deleteLabel": "Supprimer {name}",
+      "editTitle": "Modifier « {name} »",
+      "editDescription": "Seule la version en {language} est modifiée. Les autres langues restent inchangées.",
+      "save": "Enregistrer",
+      "updated": "Catégorie « {name} » enregistrée.",
+      "deleteTitle": "Supprimer « {name} » ?",
+      "deleteWarning": "La catégorie sera supprimée dans les quatre langues : français, allemand, anglais et italien. Cette action est irréversible.",
+      "deleteConfirm": "Supprimer dans les 4 langues",
+      "deleted": "Catégorie « {name} » supprimée dans les 4 langues."
+    },
+    "brands": {
+      "title": "Marques",
+      "new": "+ Nouvelle marque",
+      "newTitle": "Nouvelle marque",
+      "newDescription": "Le nom et l’adresse courte sont obligatoires ; le logo peut être ajouté plus tard.",
+      "create": "Créer la marque",
+      "created": "Marque « {name} » créée.",
+      "active": "Active",
+      "inactive": "Inactive",
+      "list": {
+        "caption": "Marques",
+        "logo": "Logo",
+        "name": "Nom",
+        "slug": "Adresse courte",
+        "status": "Statut"
+      },
+      "empty": {
+        "title": "Aucune marque",
+        "body": "Créez la première marque pour la rattacher aux produits."
+      },
+      "form": {
+        "name": "Nom",
+        "slug": "Adresse courte (slug)",
+        "slugHint": "Proposée à partir du nom. Unique, par exemple pure-baby.",
+        "logoUrl": "Adresse du logo",
+        "logoUrlHint": "Facultatif. Une image en ligne, par exemple https://…/logo.png."
+      }
     }
   },
   "customers": {

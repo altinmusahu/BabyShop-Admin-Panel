@@ -22,6 +22,11 @@ type Send<Method extends 'post' | 'put', B, P = undefined, R = NoContent> = Reco
     : { parameters: Params<undefined, P>; requestBody: Json<B>; responses: R }
 >;
 
+/** A DELETE with query `Q`, answered 204. */
+type Delete<Q> = {
+  delete: { parameters: { query: Q }; requestBody?: never; responses: NoContent };
+};
+
 type Language = { language: string };
 type Paging = { page?: number | undefined; pageSize?: number | undefined };
 type Id = { id: string };
@@ -41,6 +46,15 @@ export type ProductInput = {
   primaryImageId: string | null;
 };
 
+/** One language of a category (`UpdateCategoryTranslationRequestDto`): every text is a string. */
+export type CategoryTranslationInput = {
+  categoryTranslationId: string;
+  name: string;
+  description: string;
+  metaTitle: string;
+  metaDescription: string;
+};
+
 export type VariantInput = { size: string; color: string; sku: string; price: number };
 
 export type PendingPaths = {
@@ -53,9 +67,18 @@ export type PendingPaths = {
   '/api/admin/counts': Get;
   /** Today's sales, orders, average basket, active birth lists, the last 7 days. */
   '/api/admin/dashboard': Get<Language>;
+  /** Total of the paid orders placed on `day` (`2026-10-24`); `null` when there are none. */
+  '/api/orders/get-total-by-day': Get<{ day: string }>;
   /** Variants at or under their reorder level, with the customers waiting for them. */
   '/api/admin/stock/low': Get<Language>;
 
+  /**
+   * Every order, newest first, filtered by status and by the creation day (`2026-10-01`, both days
+   * included). Shipped in the backend; the back office never sends its `userId` filter.
+   */
+  '/api/orders/all_orders': Get<
+    Paging & { status?: string | undefined; startTime?: string; endTime?: string }
+  >;
   /** Orders of one tab (a-preparer, expediees, livrees, retours, toutes), with customer and delivery. */
   '/api/admin/orders': Get<Language & Paging & { view: string }>;
   /** How many orders each tab holds. */
@@ -74,9 +97,11 @@ export type PendingPaths = {
   '/api/admin/products/{id}/images': Send<'post', { file: string }, Id, Ok>;
   '/api/admin/categories': Get<Language>;
   '/api/admin/age-ranges': Get<Language>;
+  /** Deletes the category in every language (all its translations). Shipped in the backend. */
+  '/api/categories/delete-category': Delete<{ categoryId: string }>;
+  /** Changes one language of a category. Shipped in the backend. */
+  '/api/categories/edit-category': Send<'put', CategoryTranslationInput>;
 
   /** Customers with their stage, orders, total spent, birth list progress and language. */
-  '/api/admin/customers': Get<
-    Paging
-  >;
+  '/api/admin/customers': Get<Paging>;
 };

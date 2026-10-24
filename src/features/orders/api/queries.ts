@@ -1,9 +1,15 @@
 import { queryOptions } from '@tanstack/react-query';
 import { pendingApi } from '@/shared/api/client';
-import { queryKeys } from '@/shared/api/keys';
+import { queryKeys, type AllOrdersQuery } from '@/shared/api/keys';
 import { read } from '@/shared/api/source';
 import type { Locale } from '@/shared/i18n/config';
-import { orderDetailSchema, orderPageSchema, orderTabsSchema, type OrderView } from './schemas';
+import {
+  allOrdersPageSchema,
+  orderDetailSchema,
+  orderPageSchema,
+  orderTabsSchema,
+  type OrderView,
+} from './schemas';
 
 export const ORDERS_PAGE_SIZE = 20;
 
@@ -18,6 +24,27 @@ export const ordersQueries = {
         read(orderPageSchema, () =>
           pendingApi.GET('/api/admin/orders', {
             params: { query: { view, page, pageSize, language: locale } },
+            signal,
+          }),
+        ),
+    }),
+
+  /** Every order between two creation days (both included); `status` empty for all of them. */
+  all: (query: AllOrdersQuery) =>
+    queryOptions({
+      queryKey: queryKeys.allOrders(query),
+      queryFn: ({ signal }) =>
+        read(allOrdersPageSchema, () =>
+          pendingApi.GET('/api/orders/all_orders', {
+            params: {
+              query: {
+                status: query.status || undefined,
+                startTime: query.start,
+                endTime: query.end,
+                page: query.page,
+                pageSize: ORDERS_PAGE_SIZE,
+              },
+            },
             signal,
           }),
         ),

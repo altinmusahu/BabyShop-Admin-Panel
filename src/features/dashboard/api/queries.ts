@@ -3,7 +3,7 @@ import { pendingApi } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
 import { read } from '@/shared/api/source';
 import type { Locale } from '@/shared/i18n/config';
-import { countsSchema, dashboardSchema, lowStockSchema } from './schemas';
+import { countsSchema, dashboardSchema, lowStockSchema, salesByDaySchema } from './schemas';
 
 const MINUTE_MS = 60_000;
 
@@ -19,6 +19,20 @@ export const dashboardQueries = {
           }),
         ),
       // Sales come in all day: refresh while the dashboard stays open.
+      refetchInterval: 5 * MINUTE_MS,
+    }),
+
+  /** Sales of one day (`2026-10-24`), for "Ventes aujourd’hui". */
+  salesByDay: (day: string) =>
+    queryOptions({
+      queryKey: queryKeys.salesByDay(day),
+      queryFn: ({ signal }) =>
+        read(salesByDaySchema, () =>
+          pendingApi.GET('/api/orders/get-total-by-day', {
+            params: { query: { day } },
+            signal,
+          }),
+        ),
       refetchInterval: 5 * MINUTE_MS,
     }),
 

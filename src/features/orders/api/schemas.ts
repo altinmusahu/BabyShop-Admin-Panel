@@ -58,6 +58,44 @@ export const orderDetailSchema = orderListItemSchema.extend({
   notes: z.array(z.object({ id: z.string(), text: z.string(), createdAt: z.string() })),
 });
 
+/** `OrderStatus` of the API, in its order. */
+export const orderStatuses = ['Pending', 'Placed', 'Processing', 'Completed', 'Cancelled'] as const;
+export type OrderStatus = (typeof orderStatuses)[number];
+
+/** One row of `/api/orders/all_orders` (`OrderListItemResponseDto`). Enums travel as text. */
+export const allOrderSchema = z.object({
+  id: z.string(),
+  orderNumber: z.number().int(),
+  status: z.enum(orderStatuses),
+  paymentStatus: z.enum([
+    'Unpaid',
+    'Authorized',
+    'Paid',
+    'PartiallyRefunded',
+    'Refunded',
+    'Failed',
+  ]),
+  fulfillmentStatus: z.enum([
+    'Unfulfilled',
+    'PartiallyShipped',
+    'Shipped',
+    'Delivered',
+    'Returned',
+  ]),
+  currency: z.string(),
+  grandTotal: z.number(),
+  placedAt: z.string().nullable(),
+  createdAt: z.string(),
+});
+
+export const allOrdersPageSchema = z.object({
+  items: z.array(allOrderSchema),
+  page: z.number().int(),
+  pageSize: z.number().int(),
+  totalCount: z.number().int(),
+});
+
+export type AllOrder = z.output<typeof allOrderSchema>;
 export type OrderListItem = z.output<typeof orderListItemSchema>;
 export type OrderPage = z.output<typeof orderPageSchema>;
 export type OrderDetail = z.output<typeof orderDetailSchema>;

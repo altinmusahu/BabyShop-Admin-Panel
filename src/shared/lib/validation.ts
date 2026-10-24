@@ -31,5 +31,14 @@ export const optionalChfAmount = () =>
 /** The product's address in the shop: `/body-croise-coton-bio`. */
 export const slug = () => requiredText().regex(/^\/[a-z0-9]+(?:-[a-z0-9]+)*$/, message('slug'));
 
+/** `pure-baby`: lower case, digits and dashes, no slash (a brand's address part). */
+export const handle = () => requiredText().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, message('handle'));
+
+/** An http(s) address that may stay empty (→ null). */
+export const optionalUrl = () =>
+  optionalText()
+    .refine((value) => value === '' || /^https?:\/\/\S+$/.test(value), message('url'))
+    .transform((value) => (value === '' ? null : value));
+
 /** `BB-BODY-LC-50`: capitals, digits and dashes. */
 export const sku = () => requiredText().regex(/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/, message('sku'));

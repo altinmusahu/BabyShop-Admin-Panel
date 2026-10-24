@@ -51,6 +51,19 @@ export const router = createBrowserRouter([
                 },
               },
               {
+                path: 'produits/categories',
+                lazy: {
+                  Component: async () =>
+                    (await import('./routes/products/CategoriesPage')).CategoriesPage,
+                },
+              },
+              {
+                path: 'produits/marques',
+                lazy: {
+                  Component: async () => (await import('./routes/products/BrandsPage')).BrandsPage,
+                },
+              },
+              {
                 path: 'produits/:productId',
                 lazy: {
                   loader: async () =>

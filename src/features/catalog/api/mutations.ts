@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { pendingApi } from '@/shared/api/client';
+import { api, pendingApi } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
-import type { ProductInput, VariantInput } from '@/shared/api/pending';
+import type { CategoryTranslationInput, ProductInput, VariantInput } from '@/shared/api/pending';
 import { write } from '@/shared/api/source';
 
 /** PUT the editor's content. Changes the product and the lists that show its name and price. */
@@ -60,5 +60,65 @@ export function useAddImage(productId: string) {
         });
       }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.product(productId) }),
+  });
+}
+
+export type NewCategoryTranslation = {
+  language: string;
+  name: string;
+  description: string | null;
+  metaTitle: string | null;
+  metaDescription: string | null;
+};
+
+/**
+ * POST /api/categories: one new category, with a translation per language given. Changes every
+ * category list (this screen and the product editor's choice), nothing else.
+ */
+export function useCreateCategory() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (translations: NewCategoryTranslation[]) =>
+      write(() => api.POST('/api/categories', { body: translations })),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.allCategories() }),
+  });
+}
+
+/** PUT one language of a category. Changes the category lists only. */
+export function useUpdateCategory() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: CategoryTranslationInput) =>
+      write(() => pendingApi.PUT('/api/categories/edit-category', { body: input })),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.allCategories() }),
+  });
+}
+
+/** DELETE the category: the API removes it in every language. Changes the category lists only. */
+export function useDeleteCategory() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (categoryId: string) =>
+      write(() =>
+        pendingApi.DELETE('/api/categories/delete-category', {
+          params: { query: { categoryId } },
+        }),
+      ),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.allCategories() }),
+  });
+}
+
+export type NewBrand = { name: string; slug: string; logoUrl: string | null };
+
+/** POST /api/brands: the API lower-cases the slug and refuses one already taken (400). */
+export function useCreateBrand() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (brand: NewBrand) => write(() => api.POST('/api/brands', { body: brand })),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.brands() }),
   });
 }

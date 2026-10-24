@@ -1,9 +1,17 @@
 import type { Locale } from '@/shared/i18n/config';
+import type { components } from './schema';
 
 export type OrdersQuery = { view: string; page: number; pageSize: number; locale: Locale };
-export type AllOrdersQuery = { status: string; start: string; end: string; page: number };
+/** `status` empty for every status. */
+export type AllOrdersQuery = {
+  status: components['schemas']['OrderStatus'] | '';
+  start: string;
+  end: string;
+  page: number;
+};
 export type CustomersQuery = { segment: string; q: string; sort: string; page: number };
-export type ProductsQuery = { q: string; page: number; locale: Locale };
+/** `categoryId` empty for every category. */
+export type ProductsQuery = { categoryId: string; page: number; locale: Locale };
 
 /**
  * Every TanStack Query key in one place, so invalidations match what queries use. Anything that
@@ -34,14 +42,16 @@ export const queryKeys = {
   /** Prefix: every products list. */
   productLists: () => ['products', 'list'] as const,
   products: (query: ProductsQuery) => ['products', 'list', query] as const,
-  product: (productId: string) => ['products', 'detail', productId] as const,
-  /** Prefix: every category list, for the editor and the categories screen, in every language. */
+  /** Prefix: the product in every language. */
+  productDetail: (productId: string) => ['products', 'detail', productId] as const,
+  product: (productId: string, locale: Locale) =>
+    ['products', 'detail', productId, locale] as const,
+  /** Prefix: every category list, in every language. */
   allCategories: () => ['categories'] as const,
-  categories: (locale: Locale) => ['categories', locale] as const,
   /** `/api/categories?language=`: one language's translations, for the categories screen. */
   categoryTranslations: (locale: Locale) => ['categories', 'translations', locale] as const,
   brands: () => ['brands'] as const,
-  ageRanges: (locale: Locale) => ['age-ranges', locale] as const,
+  ageRanges: () => ['age-ranges'] as const,
 
   customers: (query: CustomersQuery) => ['customers', 'list', query] as const,
 };

@@ -64,12 +64,17 @@ export const router = createBrowserRouter([
                 },
               },
               {
+                path: 'produits/nouveau',
+                lazy: {
+                  Component: async () =>
+                    (await import('./routes/products/NewProductPage')).NewProductPage,
+                },
+              },
+              {
                 path: 'produits/:productId',
                 lazy: {
-                  loader: async () =>
-                    (await import('./routes/products/productEditLoader')).productEditLoader,
                   Component: async () =>
-                    (await import('./routes/products/ProductEditPage')).ProductEditPage,
+                    (await import('./routes/products/ProductPage')).ProductPage,
                 },
               },
               {

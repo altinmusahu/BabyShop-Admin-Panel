@@ -22,7 +22,14 @@ export function toApiError(status: number, body: unknown): ApiError {
   return new ApiError(status, detail);
 }
 
-type ErrorMessageKey = 'generic' | 'network' | 'unauthorized' | 'invalidCredentials' | 'suspended';
+type ErrorMessageKey =
+  | 'generic'
+  | 'network'
+  | 'unauthorized'
+  | 'forbidden'
+  | 'notFound'
+  | 'invalidCredentials'
+  | 'suspended';
 
 /** A sentence for a status where the screen knows better, e.g. a 401 on sign-in. */
 type StatusMessages = Partial<Record<number, ErrorMessageKey>>;
@@ -41,6 +48,8 @@ export function userMessage(
     if (key) return t(key);
     if (error.status === 400 && error.detail) return error.detail;
     if (error.status === 401) return t('unauthorized');
+    if (error.status === 403) return t('forbidden');
+    if (error.status === 404) return t('notFound');
     return t('generic');
   }
   // fetch() rejects with a TypeError when the network is down.

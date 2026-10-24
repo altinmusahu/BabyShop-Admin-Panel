@@ -1,65 +1,75 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, pendingApi } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
-import type { CategoryTranslationInput, ProductInput, VariantInput } from '@/shared/api/pending';
-import { write } from '@/shared/api/source';
+import type { components } from '@/shared/api/schema';
+import { read, write } from '@/shared/api/source';
+import { createdSchema } from './schemas';
 
-/** PUT the editor's content. Changes the product and the lists that show its name and price. */
-export function useSaveProduct(productId: string) {
+type Schemas = components['schemas'];
+export type NewProduct = Schemas['CreateProductRequestDto'];
+export type NewVariant = Schemas['CreateProductVariantRequestDto'];
+
+/**
+ * POST /api/products: the product and its translations; answers its id, for the page that adds
+ * variants and images next. Changes the product lists.
+ */
+export function useCreateProduct() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: ProductInput) =>
-      write(() =>
-        pendingApi.PUT('/api/admin/products/{id}', {
-          params: { path: { id: productId } },
-          body: input,
-        }),
-      ),
-    onSuccess: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: queryKeys.product(productId) }),
-        queryClient.invalidateQueries({ queryKey: queryKeys.productLists() }),
-      ]),
+    mutationFn: (product: NewProduct) =>
+      read(createdSchema, () => api.POST('/api/products', { body: product })),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.productLists() }),
   });
 }
 
-/** "+ Ajouter une taille": a new variant, which the lists count. */
+/** POST /api/products/{id}/variants. Changes the product (every language) and the lists' price. */
 export function useAddVariant(productId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (input: VariantInput) =>
+    mutationFn: (variant: NewVariant) =>
       write(() =>
-        pendingApi.POST('/api/admin/products/{id}/variants', {
+        api.POST('/api/products/{id}/variants', {
           params: { path: { id: productId } },
-          body: input,
+          body: variant,
         }),
       ),
     onSuccess: () =>
       Promise.all([
-        queryClient.invalidateQueries({ queryKey: queryKeys.product(productId) }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.productDetail(productId) }),
         queryClient.invalidateQueries({ queryKey: queryKeys.productLists() }),
       ]),
   });
 }
 
-/** "+ Ajouter une photo": uploads the file (multipart). Only the product shows photos. */
+export type NewImage = { productVariantId: string; isPrimary: boolean; image: File };
+
+/**
+ * POST /api/products/{id}/images as multipart/form-data (ProductVariantId, IsPrimary, Image): the
+ * API stores the file and the image, like brand logos. Changes the product and the lists' photo.
+ */
 export function useAddImage(productId: string) {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (file: File) =>
+    mutationFn: ({ productVariantId, isPrimary, image }: NewImage) =>
       write(() => {
         const form = new FormData();
-        form.append('file', file);
-        return pendingApi.POST('/api/admin/products/{id}/images', {
+        form.append('ProductVariantId', productVariantId);
+        form.append('IsPrimary', String(isPrimary));
+        form.append('Image', image);
+        return pendingApi.POST('/api/products/{id}/images', {
           params: { path: { id: productId } },
-          body: { file: file.name },
+          body: { productVariantId, isPrimary },
           bodySerializer: () => form,
         });
       }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.product(productId) }),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.productDetail(productId) }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.productLists() }),
+      ]),
   });
 }
 
@@ -85,13 +95,16 @@ export function useCreateCategory() {
   });
 }
 
+/** One language of a category (`UpdateCategoryTranslationRequestDto`). */
+export type CategoryTranslationInput = components['schemas']['UpdateCategoryTranslationRequestDto'];
+
 /** PUT one language of a category. Changes the category lists only. */
 export function useUpdateCategory() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (input: CategoryTranslationInput) =>
-      write(() => pendingApi.PUT('/api/categories/edit-category', { body: input })),
+      write(() => api.PUT('/api/categories/edit-category', { body: input })),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.allCategories() }),
   });
 }
@@ -103,7 +116,7 @@ export function useDeleteCategory() {
   return useMutation({
     mutationFn: (categoryId: string) =>
       write(() =>
-        pendingApi.DELETE('/api/categories/delete-category', {
+        api.DELETE('/api/categories/delete-category', {
           params: { query: { categoryId } },
         }),
       ),
@@ -111,24 +124,81 @@ export function useDeleteCategory() {
   });
 }
 
+/** Text fields and an optional logo as multipart/form-data. The browser sets the boundary. */
+function brandForm(fields: Record<string, string>, logo: File | null): FormData {
+  const form = new FormData();
+  for (const [name, value] of Object.entries(fields)) form.append(name, value);
+  if (logo) form.append('Logo', logo);
+  return form;
+}
+
 export type NewBrand = { name: string; slug: string; logo: File | null };
 
 /**
- * POST /api/brands as multipart/form-data (Name, Slug, logo). The API stores the logo, lower-cases
- * the slug and refuses one already taken (400).
+ * POST /api/brands (Name, Slug, Logo). The API stores the logo, lower-cases the slug and refuses
+ * one already taken (400). Changes the brand list only.
  */
 export function useCreateBrand() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({ name, slug, logo }: NewBrand) =>
-      write(() => {
-        const form = new FormData();
-        form.append('Name', name);
-        form.append('Slug', slug);
-        if (logo) form.append('logo', logo);
-        return api.POST('/api/brands', { body: { name, slug }, bodySerializer: () => form });
-      }),
+      write(() =>
+        api.POST('/api/brands', {
+          body: { name, slug },
+          bodySerializer: () => brandForm({ Name: name, Slug: slug }, logo),
+        }),
+      ),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.brands() }),
+  });
+}
+
+/** `logo` replaces the current one; `removeLogo` drops it. Never both: a new file wins. */
+export type BrandChanges = {
+  id: string;
+  name: string;
+  slug: string;
+  isActive: boolean;
+  removeLogo: boolean;
+  logo: File | null;
+};
+
+/** PUT /api/brands/{id}: name, slug, active, and the logo kept, replaced or removed. */
+export function useUpdateBrand() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, name, slug, isActive, removeLogo, logo }: BrandChanges) =>
+      write(() =>
+        api.PUT('/api/brands/{id}', {
+          params: { path: { id } },
+          body: { name, slug, isActive, removeLogo: removeLogo && !logo },
+          bodySerializer: () =>
+            brandForm(
+              {
+                Name: name,
+                Slug: slug,
+                IsActive: String(isActive),
+                RemoveLogo: String(removeLogo && !logo),
+              },
+              logo,
+            ),
+        }),
+      ),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.brands() }),
+  });
+}
+
+/**
+ * DELETE /api/brands/{id}. The API refuses (400) while products still use the brand; the screen
+ * then offers to deactivate it instead. Changes the brand list only.
+ */
+export function useDeleteBrand() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) =>
+      write(() => api.DELETE('/api/brands/{id}', { params: { path: { id } } })),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.brands() }),
   });
 }

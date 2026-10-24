@@ -12,7 +12,7 @@ import {
   editCategorySchema,
   type CategoryFormInput,
 } from '@/features/catalog/schemas/categorySchema';
-import { CategoryFields } from './CategoryFields';
+import { TranslationFields } from '../TranslationFields';
 
 type EditCategoryDialogProps = {
   category: CategoryTranslation;
@@ -43,7 +43,14 @@ export function EditCategoryDialog({
   const submit = form.handleSubmit((values) => {
     const texts = values.translations[locale];
     update.mutate(
-      { categoryTranslationId: category.categoryTranslationId, ...texts },
+      {
+        categoryTranslationId: category.categoryTranslationId,
+        name: texts.name,
+        // Empty texts are stored as null, as when the category was created.
+        description: texts.description || null,
+        metaTitle: texts.metaTitle || null,
+        metaDescription: texts.metaDescription || null,
+      },
       {
         onSuccess: () => {
           toast(t('updated', { name: texts.name }));
@@ -61,7 +68,7 @@ export function EditCategoryDialog({
       >
         <FormProvider {...form}>
           <form noValidate onSubmit={(event) => void submit(event)} className="flex flex-col gap-5">
-            <CategoryFields locale={locale} />
+            <TranslationFields locale={locale} />
             {update.isError && (
               <p
                 role="alert"

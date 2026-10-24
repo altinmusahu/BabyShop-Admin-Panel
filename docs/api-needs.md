@@ -43,13 +43,13 @@ the cookie (`credentials: 'include'`). For that to work the API needs:
 
 - `GET /api/admin/counts` → `{ stockAlerts, returnsToHandle }` (the sidebar badges; the orders badge comes from the tab counts).
 - `GET /api/admin/dashboard?language=` → today's sales, the trend against the same weekday last week, orders today and to prepare, average basket over N days, active birth lists and new ones this week, sales for the last 7 days (`features/dashboard/api/schemas.ts`).
-- `GET /api/orders/get-total-by-day?day=2026-10-24` → total of the paid orders that day, `null` when there are none. Shipped in the backend, waiting for `pnpm api:gen`. Today's sales on the dashboard use it (the day is the shop's date, Europe/Zurich). It has no `Policies.Staff` yet: any signed-in customer can read the shop's daily revenue. It compares `CreatedAt.Date` with the day, so if `CreatedAt` is stored in UTC, orders placed between midnight and 01:00/02:00 Swiss time count for the day before.
+- `GET /api/orders/get-total-by-day` (shipped, used by today's sales): add `Policies.Staff`, any signed-in customer can read the shop's daily revenue. It compares `CreatedAt.Date` with the day, so with UTC timestamps orders placed between midnight and 01:00/02:00 Swiss time count for the day before.
 - `GET /api/admin/stock/low?language=` → variants at or under their reorder level, with the number of customers waiting for a stock alert.
 - `GET /api/admin/search?q=` → orders, customers and products in one search (the dashboard search box only jumps to an order number or searches customers until then).
 
 ## Orders
 
-- `GET /api/orders/all_orders?status=&startTime=&endTime=&page=&pageSize=` → every order, newest first (`PagedResponse<OrderListItemResponseDto>`). Shipped in the backend, waiting for `pnpm api:gen`. The orders screen uses it, the current month by default; it never sends `userId`. It has no `Policies.Staff` yet: any signed-in customer can list every order of the shop. The days are compared with `CreatedAt`, so with UTC timestamps an order placed just after midnight Swiss time counts for the day before.
+- `GET /api/orders/all_orders` (shipped, used by the orders screen): add `Policies.Staff`, any signed-in customer can list every order of the shop, and other customers' orders with `userId`. Same UTC caveat on the period as above.
 
 - `GET /api/admin/orders?view=a-preparer|expediees|livrees|retours|toutes&page&pageSize&language` → a page of orders with the customer's first and last name, city, item count, delivery method, payment method, fulfilment and tags (`Gift`, `BirthList`). The existing `GET /api/orders` has none of these fields and no fulfilment filter.
 - `GET /api/admin/orders/tabs` → the count of each tab (`null` where none is shown).
@@ -61,14 +61,12 @@ the cookie (`credentials: 'include'`). For that to work the API needs:
 
 ## Products
 
-- `PUT /api/categories/edit-category` `{ categoryTranslationId, name, description, metaTitle, metaDescription }` and `DELETE /api/categories/delete-category?categoryId=` → 204. Shipped in the backend, waiting for `pnpm api:gen`. Edit changes one language; empty texts are sent as `""` because the DTO's strings are not nullable (`string?` would store `null` like creation does). Delete removes the category's translations in every language, but not the `Category` row itself, and does not check whether products still use it.
-- `GET /api/admin/products?language&q&page&pageSize` → name in the language, category label, status, starting price, variant count, units available. Drafts included.
-- `GET /api/admin/products/{id}` → every translation (`fr`, `de`, `en`, `it`; `null` when missing), price, compare-at price, VAT rate, age ranges, tags, slug, images (with `isPrimary`), variants with SKU, price, available and stock-alert count. Today's `GET /api/products/{id}` returns one language at a time.
-- `PUT /api/admin/products/{id}` → 204. Saves the editor (`ProductInput` in `pending.ts`). The API has no product update today.
-- `POST /api/admin/products/{id}/variants` `{ size, color, sku, price }`.
-- `POST /api/admin/products/{id}/images`: a photo as `multipart/form-data` (`file`). Today the API takes only a URL.
-- `GET /api/admin/categories?language=` → `{ id, label, parent }`.
-- `GET /api/admin/age-ranges?language=` → `{ id, label }` with translated labels.
+The product screens use the shipped `/api/products`, `/api/products/{id}`, `/api/products/{id}/variants`, `/api/brands`, `/api/categories` and `/api/age-ranges`. Still needed:
+
+- `POST /api/products/{id}/images` as `multipart/form-data`: `ProductVariantId`, `IsPrimary` (`"true"`/`"false"`) and the `Image` file. The API uploads it to the `ProductImages` folder (FileService checks type, 5 MB and content) and answers the image with an absolute `FileUrl`. Today the route takes a `FileUrl` as JSON; typed in `pending.ts` until then.
+- `FileUrl` / `PrimaryImageUrl` as absolute URLs in `GET /api/products` and `GET /api/products/{id}` (`request.ToAbsoluteUrl`, as brands do), so `<img src>` works from the admin's origin.
+- No route edits or deletes a product, a variant or an image yet; the screens only create and add.
+- `DELETE /api/categories/delete-category` (shipped): it removes the translations but not the `Category` row, and does not check whether products still use the category.
 
 ## Customers
 

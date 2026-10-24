@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query';
-import { pendingApi } from '@/shared/api/client';
+import { api, pendingApi } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
 import { read } from '@/shared/api/source';
 import type { Locale } from '@/shared/i18n/config';
@@ -28,7 +28,7 @@ export const dashboardQueries = {
       queryKey: queryKeys.salesByDay(day),
       queryFn: ({ signal }) =>
         read(salesByDaySchema, () =>
-          pendingApi.GET('/api/orders/get-total-by-day', {
+          api.GET('/api/orders/get-total-by-day', {
             params: { query: { day } },
             signal,
           }),

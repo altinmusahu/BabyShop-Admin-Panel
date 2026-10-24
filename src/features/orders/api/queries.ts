@@ -1,5 +1,5 @@
 import { queryOptions } from '@tanstack/react-query';
-import { pendingApi } from '@/shared/api/client';
+import { api, pendingApi } from '@/shared/api/client';
 import { queryKeys, type AllOrdersQuery } from '@/shared/api/keys';
 import { read } from '@/shared/api/source';
 import type { Locale } from '@/shared/i18n/config';
@@ -35,10 +35,10 @@ export const ordersQueries = {
       queryKey: queryKeys.allOrders(query),
       queryFn: ({ signal }) =>
         read(allOrdersPageSchema, () =>
-          pendingApi.GET('/api/orders/all_orders', {
+          api.GET('/api/orders/all_orders', {
             params: {
               query: {
-                status: query.status || undefined,
+                ...(query.status ? { status: query.status } : {}),
                 startTime: query.start,
                 endTime: query.end,
                 page: query.page,

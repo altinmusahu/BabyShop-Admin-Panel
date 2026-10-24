@@ -1,12 +1,11 @@
 import { queryOptions } from '@tanstack/react-query';
-import { api, pendingApi } from '@/shared/api/client';
+import { api } from '@/shared/api/client';
 import { queryKeys, type ProductsQuery } from '@/shared/api/keys';
 import { read } from '@/shared/api/source';
 import type { Locale } from '@/shared/i18n/config';
 import {
   ageRangesSchema,
   brandsSchema,
-  categoriesSchema,
   categoryTranslationsSchema,
   productDetailSchema,
   productPageSchema,
@@ -15,16 +14,17 @@ import {
 export const PRODUCTS_PAGE_SIZE = 20;
 
 export const catalogQueries = {
+  /** GET /api/products: every product (drafts included), featured first, names in `locale`. */
   products: (query: ProductsQuery) =>
     queryOptions({
       queryKey: queryKeys.products(query),
       queryFn: ({ signal }) =>
         read(productPageSchema, () =>
-          pendingApi.GET('/api/admin/products', {
+          api.GET('/api/products', {
             params: {
               query: {
                 language: query.locale,
-                q: query.q || undefined,
+                ...(query.categoryId ? { categoryId: query.categoryId } : {}),
                 page: query.page,
                 pageSize: PRODUCTS_PAGE_SIZE,
               },
@@ -34,29 +34,17 @@ export const catalogQueries = {
         ),
     }),
 
-  product: (productId: string) =>
+  /** GET /api/products/{id}: the product, its variants and images, texts in `locale`. */
+  product: (productId: string, locale: Locale) =>
     queryOptions({
-      queryKey: queryKeys.product(productId),
+      queryKey: queryKeys.product(productId, locale),
       queryFn: ({ signal }) =>
         read(productDetailSchema, () =>
-          pendingApi.GET('/api/admin/products/{id}', {
-            params: { path: { id: productId } },
+          api.GET('/api/products/{id}', {
+            params: { path: { id: productId }, query: { language: locale } },
             signal,
           }),
         ),
-    }),
-
-  categories: (locale: Locale) =>
-    queryOptions({
-      queryKey: queryKeys.categories(locale),
-      queryFn: ({ signal }) =>
-        read(categoriesSchema, () =>
-          pendingApi.GET('/api/admin/categories', {
-            params: { query: { language: locale } },
-            signal,
-          }),
-        ),
-      staleTime: Infinity,
     }),
 
   /** GET /api/categories: the categories as written in one language. */
@@ -76,16 +64,11 @@ export const catalogQueries = {
       queryFn: ({ signal }) => read(brandsSchema, () => api.GET('/api/brands', { signal })),
     }),
 
-  ageRanges: (locale: Locale) =>
+  /** GET /api/age-ranges: for a variant's age. Rarely changes. */
+  ageRanges: () =>
     queryOptions({
-      queryKey: queryKeys.ageRanges(locale),
-      queryFn: ({ signal }) =>
-        read(ageRangesSchema, () =>
-          pendingApi.GET('/api/admin/age-ranges', {
-            params: { query: { language: locale } },
-            signal,
-          }),
-        ),
+      queryKey: queryKeys.ageRanges(),
+      queryFn: ({ signal }) => read(ageRangesSchema, () => api.GET('/api/age-ranges', { signal })),
       staleTime: Infinity,
     }),
 };

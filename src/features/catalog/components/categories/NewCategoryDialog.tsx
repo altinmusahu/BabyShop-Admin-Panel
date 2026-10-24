@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom';
 import { FormProvider, useForm, type FieldErrors } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
 import { userMessage } from '@/shared/api/errors';
-import { locales, type Locale } from '@/shared/i18n/config';
+import type { Locale } from '@/shared/i18n/config';
 import { Button, Dialog, DialogClose, DialogContent, DialogTrigger, useToast } from '@/shared/ui';
 import { useCreateCategory } from '@/features/catalog/api/mutations';
 import {
@@ -14,10 +14,9 @@ import {
   type CategoryFormInput,
   type CategoryValues,
 } from '@/features/catalog/schemas/categorySchema';
-import { ToggleChip } from '../ToggleChip';
-import { CategoryFields } from './CategoryFields';
-
-const FIELDS = ['name', 'description', 'metaTitle', 'metaDescription'] as const;
+import { firstTranslationError } from '@/features/catalog/schemas/translationsSchema';
+import { LanguageChips } from '../LanguageChips';
+import { TranslationFields } from '../TranslationFields';
 
 /** "+ Nouvelle catégorie": one category, written in French and the other languages. */
 export function NewCategoryDialog() {
@@ -43,13 +42,12 @@ export function NewCategoryDialog() {
 
   // Only one language is on screen: show the first one with an error, then focus its field.
   const onInvalid = (errors: FieldErrors<CategoryFormInput>) => {
-    const failing = locales.find((code) => errors.translations?.[code]);
-    if (!failing) return;
-    const field = FIELDS.find((name) => errors.translations?.[failing]?.[name]) ?? 'name';
+    const first = firstTranslationError(errors);
+    if (!first) return;
     flushSync(() => {
-      setLocale(failing);
+      setLocale(first.locale);
     });
-    form.setFocus(`translations.${failing}.${field}`);
+    form.setFocus(`translations.${first.locale}.${first.field}`);
   };
 
   const submit = form.handleSubmit((values) => {
@@ -76,7 +74,7 @@ export function NewCategoryDialog() {
         <FormProvider {...form}>
           <form noValidate onSubmit={(event) => void submit(event)} className="flex flex-col gap-5">
             <LanguageChips current={locale} onChange={setLocale} />
-            <CategoryFields key={locale} locale={locale} />
+            <TranslationFields key={locale} locale={locale} />
             {create.isError && (
               <p
                 role="alert"
@@ -97,27 +95,5 @@ export function NewCategoryDialog() {
         </FormProvider>
       </DialogContent>
     </Dialog>
-  );
-}
-
-function LanguageChips({ current, onChange }: { current: Locale; onChange: (l: Locale) => void }) {
-  const t = useTranslations('products.categories.form');
-  const tLanguages = useTranslations('languages');
-
-  return (
-    <div role="group" aria-label={t('languages')} className="flex flex-wrap gap-2">
-      {locales.map((code) => (
-        <ToggleChip
-          key={code}
-          pressed={code === current}
-          title={tLanguages(code)}
-          onClick={() => {
-            onChange(code);
-          }}
-        >
-          {code.toUpperCase()}
-        </ToggleChip>
-      ))}
-    </div>
   );
 }

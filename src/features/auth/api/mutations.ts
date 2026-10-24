@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { pendingApi } from '@/shared/api/client';
+import { api, pendingApi } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
 import { isStaffRole, sessionStore } from '@/shared/api/session';
 import { read, write } from '@/shared/api/source';
@@ -19,7 +19,7 @@ export function useLogin() {
   return useMutation({
     mutationFn: async (values: LoginValues): Promise<LoginOutcome> => {
       const result = await read(loginResponseSchema, () =>
-        pendingApi.POST('/api/auth/login_admin', { body: values }),
+        api.POST('/api/auth/login_admin', { body: values }),
       );
 
       if (!isStaffRole(result.role)) return 'noAccess';

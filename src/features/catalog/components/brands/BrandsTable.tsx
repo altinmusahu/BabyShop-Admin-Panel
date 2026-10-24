@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useTranslations } from 'use-intl';
 import { columnHelper, DataTable, EmptyState, StatusPill, useDataTable } from '@/shared/ui';
 import type { Brand } from '@/features/catalog/api/schemas';
+import { BrandRowActions } from './BrandRowActions';
 
 const column = columnHelper<Brand>();
 
@@ -33,6 +34,10 @@ export function BrandsTable({ brands }: { brands: Brand[] }) {
           header: t('list.name'),
           meta: { rowHeader: true, className: 'font-bold' },
         }),
+        column.accessor('slug', {
+          header: t('list.slug'),
+          cell: (info) => <code className="text-small">{info.getValue()}</code>,
+        }),
         column.accessor('isActive', {
           header: t('list.status'),
           cell: (info) =>
@@ -41,6 +46,11 @@ export function BrandsTable({ brands }: { brands: Brand[] }) {
             ) : (
               <StatusPill tone="neutral">{t('inactive')}</StatusPill>
             ),
+        }),
+        column.display({
+          id: 'actions',
+          header: () => <span className="sr-only">{t('list.actions')}</span>,
+          cell: ({ row }) => <BrandRowActions brand={row.original} />,
         }),
       ]),
     [t],
@@ -51,7 +61,7 @@ export function BrandsTable({ brands }: { brands: Brand[] }) {
   return (
     <DataTable
       table={table}
-      minWidthClass="min-w-[32rem]"
+      minWidthClass="min-w-[40rem]"
       caption={t('list.caption')}
       empty={<EmptyState className="mt-4" title={t('empty.title')} body={t('empty.body')} />}
     />

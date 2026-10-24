@@ -9,7 +9,9 @@ export const formMessageKeys = [
   'slug',
   'sku',
   'tooLong',
-  'nameLetters',
+  'handle',
+  'percent',
+  'integer',
   'fileType',
   'fileSize',
 ] as const;

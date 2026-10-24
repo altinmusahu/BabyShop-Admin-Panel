@@ -1,11 +1,9 @@
 import { z } from 'zod';
-import { requiredText } from '@/shared/lib/validation';
+import { handle, requiredText } from '@/shared/lib/validation';
+import type { Brand } from '../api/schemas';
+import { imageFile, LOGO_MAX_MB } from '../lib/imageFile';
 
-/** The API's rules for brand logos (FileService, `brand-logos`). */
-export const LOGO_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.gif'] as const;
-const LOGO_MAX_BYTES = 2 * 1024 * 1024;
-
-/** `Pure Baby & Co.` → `pure-baby-co`: the slug the API needs, made from the name. */
+/** `Pure Baby & Co.` → `pure-baby-co`: lower case, accents dropped, anything else → `-`. */
 export function slugFromName(name: string): string {
   return name
     .normalize('NFD')
@@ -15,23 +13,28 @@ export function slugFromName(name: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-const hasExtension = (file: File) =>
-  LOGO_EXTENSIONS.some((extension) => file.name.toLowerCase().endsWith(extension));
-
-/** A new brand: a name (limit of the database, 200) and an optional logo image. */
+/** A brand being created or edited. Text limits are the database's (200). */
 export const brandSchema = z.object({
-  name: requiredText()
-    .max(200, { error: 'tooLong' })
-    .refine((name) => slugFromName(name) !== '', { error: 'nameLetters' }),
-  /** The file input's FileList; at most one file. */
-  logo: z
-    .custom<FileList | null>()
-    .transform((files) => files?.item(0) ?? null)
-    .refine((file) => !file || hasExtension(file), { error: 'fileType' })
-    .refine((file) => !file || file.size <= LOGO_MAX_BYTES, { error: 'fileSize' }),
+  name: requiredText().max(200, { error: 'tooLong' }),
+  slug: handle().max(200, { error: 'tooLong' }),
+  isActive: z.boolean(),
+  /** A new logo picked in the form; replaces the current one. */
+  logo: imageFile(LOGO_MAX_MB),
+  /** Edit only: drop the current logo. Picking a new file clears it. */
+  removeLogo: z.boolean(),
 });
 
 export type BrandFormInput = z.input<typeof brandSchema>;
 export type BrandValues = z.output<typeof brandSchema>;
 
-export const emptyBrand: BrandFormInput = { name: '', logo: null };
+export const emptyBrand: BrandFormInput = {
+  name: '',
+  slug: '',
+  isActive: true,
+  logo: null,
+  removeLogo: false,
+};
+
+export function brandFormFor(brand: Brand): BrandFormInput {
+  return { ...emptyBrand, name: brand.name, slug: brand.slug, isActive: brand.isActive };
+}

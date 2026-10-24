@@ -2,13 +2,13 @@ import { useFormContext } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
 import type { Locale } from '@/shared/i18n/config';
 import { Field, Input, Textarea } from '@/shared/ui';
-import type { CategoryFormInput } from '@/features/catalog/schemas/categorySchema';
+import type { TranslationsInput } from '@/features/catalog/schemas/translationsSchema';
 
-/** Name, description and the two SEO texts of the category, in one language. */
-export function CategoryFields({ locale }: { locale: Locale }) {
-  const t = useTranslations('products.categories.form');
+/** Name, description and the two SEO texts of a category or a product, in one language. */
+export function TranslationFields({ locale }: { locale: Locale }) {
+  const t = useTranslations('products.translation');
   const tLanguages = useTranslations('languages');
-  const { register, formState } = useFormContext<CategoryFormInput>();
+  const { register, formState } = useFormContext<{ translations: TranslationsInput }>();
   const errors = formState.errors.translations?.[locale];
   const path = `translations.${locale}` as const;
 

@@ -1,81 +1,99 @@
 import { z } from 'zod';
-import { locales } from '@/shared/i18n/config';
 
-export const productStatusSchema = z.enum(['Active', 'Draft', 'Archived']);
-export type ProductStatus = z.output<typeof productStatusSchema>;
+/** Statuses the back office sets; the API stores free text, so others are shown as they come. */
+export const productStatuses = ['Active', 'Draft', 'Archived'] as const;
+export type ProductStatus = (typeof productStatuses)[number];
 
-/** Background of a photo slot while the picture loads (and of the drawn placeholder). */
-export const imageToneSchema = z.enum(['peche', 'soleil', 'menthe', 'ciel']);
-export type ImageTone = z.output<typeof imageToneSchema>;
+const page = <T extends z.ZodType>(item: T) =>
+  z.object({
+    items: z.array(item),
+    page: z.number().int(),
+    pageSize: z.number().int(),
+    totalCount: z.number().int(),
+  });
 
+/** `/api/products?language=` (`ProductListItemResponseDto`): one language, featured first. */
 export const productListItemSchema = z.object({
-  id: z.string(),
+  productId: z.string(),
+  categoryId: z.string(),
+  brandId: z.string(),
+  brandName: z.string(),
+  /** `null` when the product has no translation in that language. */
   name: z.string().nullable(),
-  categoryLabel: z.string(),
-  status: productStatusSchema,
+  status: z.string(),
+  isOrganic: z.boolean(),
+  isFeatured: z.boolean(),
+  /** Lowest price of the active variants; `null` without any. */
   fromPrice: z.number().nullable(),
-  variantCount: z.number().int(),
-  available: z.number().int(),
+  primaryImageUrl: z.string().nullable(),
 });
 
-export const productPageSchema = z.object({
-  items: z.array(productListItemSchema),
-  page: z.number().int(),
-  pageSize: z.number().int(),
-  totalCount: z.number().int(),
-});
+export const productPageSchema = page(productListItemSchema);
 
 export type ProductListItem = z.output<typeof productListItemSchema>;
-export type ProductPage = z.output<typeof productPageSchema>;
 
-const translationSchema = z.object({
-  name: z.string(),
-  description: z.string().nullable(),
-  metaTitle: z.string().nullable(),
-});
-
+/** `ProductVariantResponseDto`. `available` = on hand − reserved. */
 export const variantSchema = z.object({
   id: z.string(),
-  size: z.string(),
-  color: z.string(),
-  sku: z.string(),
+  barcode: z.string(),
+  ageRangeId: z.string().nullable(),
+  size: z.string().nullable(),
+  color: z.string().nullable(),
   price: z.number(),
+  weightGrams: z.number().int().nullable(),
+  isActive: z.boolean(),
+  sortOrder: z.number().int(),
   available: z.number().int(),
-  /** Customers waiting for an e-mail when the size is back. */
-  stockAlerts: z.number().int(),
 });
 
+/** `ProductImageResponseDto`: every image belongs to one variant. */
 export const productImageSchema = z.object({
   id: z.string(),
-  url: z.string().nullable(),
-  tone: imageToneSchema,
+  productVariantId: z.string(),
+  fileUrl: z.string(),
   isPrimary: z.boolean(),
 });
 
+/** `/api/products/{id}?language=` (`ProductDetailsResponseDto`): texts in that language. */
 export const productDetailSchema = z.object({
-  id: z.string(),
-  status: productStatusSchema,
+  productId: z.string(),
   categoryId: z.string(),
-  /** One entry per shop language; `null` until it is translated. */
-  translations: z.record(z.enum(locales), translationSchema.nullable()),
-  price: z.number(),
-  compareAtPrice: z.number().nullable(),
+  brandId: z.string(),
+  brandName: z.string(),
+  language: z.string(),
+  name: z.string().nullable(),
+  description: z.string().nullable(),
+  metaTitle: z.string().nullable(),
+  metaDescription: z.string().nullable(),
+  status: z.string(),
+  /** A percentage: `8.1` = 8.1 %. */
   vatRate: z.number(),
-  ageRangeIds: z.array(z.string()),
-  tags: z.array(z.string()),
-  slug: z.string(),
-  images: z.array(productImageSchema),
+  isOrganic: z.boolean(),
+  isFeatured: z.boolean(),
+  publishedAt: z.string().nullable(),
   variants: z.array(variantSchema),
+  images: z.array(productImageSchema),
 });
 
 export type Variant = z.output<typeof variantSchema>;
 export type ProductImage = z.output<typeof productImageSchema>;
 export type ProductDetail = z.output<typeof productDetailSchema>;
 
-export const categoriesSchema = z.array(
-  z.object({ id: z.string(), label: z.string(), parent: z.string().nullable() }),
+/** `POST /api/products` and the other creations: `{ id }`. */
+export const createdSchema = z.object({ id: z.string() });
+
+/** `/api/age-ranges` (`AgeRangeResponseDto`). */
+export const ageRangesSchema = z.array(
+  z.object({
+    id: z.string(),
+    code: z.string(),
+    label: z.string().nullable(),
+    minMonths: z.number().int(),
+    maxMonths: z.number().int(),
+    sizeLabel: z.string().nullable(),
+    sortOrder: z.number().int(),
+  }),
 );
-export const ageRangesSchema = z.array(z.object({ id: z.string(), label: z.string() }));
 
 /** `/api/categories?language=` (`CategoryTanslationsResponseDto`): one row per category. */
 export const categoryTranslationsSchema = z.array(
@@ -102,6 +120,5 @@ export const brandsSchema = z.array(
 );
 
 export type Brand = z.output<typeof brandsSchema>[number];
-export type Category = z.output<typeof categoriesSchema>[number];
 export type CategoryTranslation = z.output<typeof categoryTranslationsSchema>[number];
 export type AgeRange = z.output<typeof ageRangesSchema>[number];

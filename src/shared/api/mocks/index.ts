@@ -5,7 +5,6 @@
  */
 import './dashboard';
 import './orders';
-import './catalog';
 import './customers';
 
 export { mockMiddleware } from './router';

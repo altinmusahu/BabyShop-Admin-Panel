@@ -1,6 +1,6 @@
 import { useTranslations } from 'use-intl';
 import { StatusPill, type StatusTone } from '@/shared/ui';
-import type { ProductStatus } from '../api/schemas';
+import { productStatuses, type ProductStatus } from '../api/schemas';
 
 const tone: Record<ProductStatus, StatusTone> = {
   Active: 'menthe',
@@ -8,14 +8,17 @@ const tone: Record<ProductStatus, StatusTone> = {
   Archived: 'neutral',
 };
 
-/** "• En ligne", "• Brouillon", "• Archivé". */
-export function ProductStatusPill({ status }: { status: ProductStatus }) {
+const isKnown = (status: string): status is ProductStatus =>
+  productStatuses.some((known) => known === status);
+
+/** "• En ligne", "• Brouillon", "• Archivé"; another status the API holds is shown as it is. */
+export function ProductStatusPill({ status }: { status: string }) {
   const t = useTranslations('products.status');
 
   return (
-    <StatusPill tone={tone[status]}>
+    <StatusPill tone={isKnown(status) ? tone[status] : 'neutral'}>
       <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
-      {t(status)}
+      {isKnown(status) ? t(status) : status}
     </StatusPill>
   );
 }

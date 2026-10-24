@@ -9,8 +9,9 @@ export const formMessageKeys = [
   'slug',
   'sku',
   'tooLong',
-  'handle',
-  'url',
+  'nameLetters',
+  'fileType',
+  'fileSize',
 ] as const;
 export type FormMessageKey = (typeof formMessageKeys)[number];
 

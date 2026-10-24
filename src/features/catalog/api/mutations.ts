@@ -111,14 +111,24 @@ export function useDeleteCategory() {
   });
 }
 
-export type NewBrand = { name: string; slug: string; logoUrl: string | null };
+export type NewBrand = { name: string; slug: string; logo: File | null };
 
-/** POST /api/brands: the API lower-cases the slug and refuses one already taken (400). */
+/**
+ * POST /api/brands as multipart/form-data (Name, Slug, logo). The API stores the logo, lower-cases
+ * the slug and refuses one already taken (400).
+ */
 export function useCreateBrand() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (brand: NewBrand) => write(() => api.POST('/api/brands', { body: brand })),
+    mutationFn: ({ name, slug, logo }: NewBrand) =>
+      write(() => {
+        const form = new FormData();
+        form.append('Name', name);
+        form.append('Slug', slug);
+        if (logo) form.append('logo', logo);
+        return api.POST('/api/brands', { body: { name, slug }, bodySerializer: () => form });
+      }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.brands() }),
   });
 }

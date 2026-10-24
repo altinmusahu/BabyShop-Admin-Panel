@@ -31,8 +31,9 @@
     "slug": "Inizia con / seguito da minuscole, cifre e trattini.",
     "sku": "Maiuscole, cifre e trattini, per esempio BB-BODY-LC-50.",
     "tooLong": "Questo testo è troppo lungo.",
-    "handle": "Minuscole, cifre e trattini, ad esempio pure-baby.",
-    "url": "Inserisci un indirizzo che inizia con https://."
+    "nameLetters": "Il nome deve contenere almeno una lettera o una cifra.",
+    "fileType": "Scegli un’immagine PNG, JPG, WebP o GIF.",
+    "fileSize": "L’immagine supera 2 MB."
   },
   "languages": {
     "fr": "Francese",
@@ -382,7 +383,7 @@
       "title": "Marche",
       "new": "+ Nuova marca",
       "newTitle": "Nuova marca",
-      "newDescription": "Nome e indirizzo breve sono obbligatori; il logo si può aggiungere più tardi.",
+      "newDescription": "Il nome è obbligatorio; il logo si può aggiungere ora o più tardi.",
       "create": "Crea la marca",
       "created": "Marca «{name}» creata.",
       "active": "Attiva",
@@ -391,7 +392,6 @@
         "caption": "Marche",
         "logo": "Logo",
         "name": "Nome",
-        "slug": "Indirizzo breve",
         "status": "Stato"
       },
       "empty": {
@@ -400,10 +400,8 @@
       },
       "form": {
         "name": "Nome",
-        "slug": "Indirizzo breve (slug)",
-        "slugHint": "Proposto a partire dal nome. Unico, ad esempio pure-baby.",
-        "logoUrl": "Indirizzo del logo",
-        "logoUrlHint": "Facoltativo. Un’immagine online, ad esempio https://…/logo.png."
+        "logo": "Logo",
+        "logoHint": "Facoltativo. PNG, JPG, WebP o GIF, al massimo 2 MB."
       }
     }
   },

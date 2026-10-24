@@ -17,11 +17,13 @@ import { useCreateBrand } from '@/features/catalog/api/mutations';
 import {
   brandSchema,
   emptyBrand,
+  LOGO_EXTENSIONS,
+  slugFromName,
   type BrandFormInput,
   type BrandValues,
 } from '@/features/catalog/schemas/brandSchema';
 
-/** "+ Nouvelle marque": name, slug (suggested from the name) and an optional logo address. */
+/** "+ Nouvelle marque": a name and an optional logo file; the slug is made from the name. */
 export function NewBrandDialog() {
   const t = useTranslations('products.brands');
   const tCommon = useTranslations('common');
@@ -42,12 +44,15 @@ export function NewBrandDialog() {
   };
 
   const submit = form.handleSubmit((values) => {
-    create.mutate(values, {
-      onSuccess: () => {
-        toast(t('created', { name: values.name }));
-        close();
+    create.mutate(
+      { ...values, slug: slugFromName(values.name) },
+      {
+        onSuccess: () => {
+          toast(t('created', { name: values.name }));
+          close();
+        },
       },
-    });
+    );
   });
 
   return (
@@ -66,13 +71,15 @@ export function NewBrandDialog() {
           <Field label={t('form.name')} error={errors.name?.message}>
             {(control) => <Input {...control} {...form.register('name')} autoComplete="off" />}
           </Field>
-          <Field
-            label={t('form.logoUrl')}
-            hint={t('form.logoUrlHint')}
-            error={errors.logoUrl?.message}
-          >
+          <Field label={t('form.logo')} hint={t('form.logoHint')} error={errors.logo?.message}>
             {(control) => (
-              <Input {...control} {...form.register('logoUrl')} type="url" inputMode="url" />
+              <Input
+                {...control}
+                {...form.register('logo')}
+                type="file"
+                accept={LOGO_EXTENSIONS.join(',')}
+                className="py-2.5 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-tint-ciel file:px-4 file:py-1.5 file:font-bold file:text-encre"
+              />
             )}
           </Field>
           {create.isError && (

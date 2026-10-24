@@ -31,8 +31,9 @@
     "slug": "Start with / followed by lower-case letters, digits and dashes.",
     "sku": "Capitals, digits and dashes, for example BB-BODY-LC-50.",
     "tooLong": "This text is too long.",
-    "handle": "Lower case, digits and dashes, for example pure-baby.",
-    "url": "Enter an address starting with https://."
+    "nameLetters": "The name needs at least one letter or digit.",
+    "fileType": "Choose a PNG, JPG, WebP or GIF image.",
+    "fileSize": "The image is larger than 2 MB."
   },
   "languages": {
     "fr": "French",
@@ -382,7 +383,7 @@
       "title": "Brands",
       "new": "+ New brand",
       "newTitle": "New brand",
-      "newDescription": "Name and short address are required; the logo can be added later.",
+      "newDescription": "The name is required; the logo can be added now or later.",
       "create": "Create brand",
       "created": "Brand “{name}” created.",
       "active": "Active",
@@ -391,7 +392,6 @@
         "caption": "Brands",
         "logo": "Logo",
         "name": "Name",
-        "slug": "Short address",
         "status": "Status"
       },
       "empty": {
@@ -400,10 +400,8 @@
       },
       "form": {
         "name": "Name",
-        "slug": "Short address (slug)",
-        "slugHint": "Suggested from the name. Unique, for example pure-baby.",
-        "logoUrl": "Logo address",
-        "logoUrlHint": "Optional. An image online, for example https://…/logo.png."
+        "logo": "Logo",
+        "logoHint": "Optional. PNG, JPG, WebP or GIF, 2 MB at most."
       }
     }
   },

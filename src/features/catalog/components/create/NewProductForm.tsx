@@ -18,7 +18,7 @@ import {
 import { firstTranslationError } from '@/features/catalog/schemas/translationsSchema';
 import { LanguageChips } from '../LanguageChips';
 import { TranslationFields } from '../TranslationFields';
-import { ProductSettingsCard } from './ProductSettingsCard';
+import { ProductSettingsFields } from '../ProductSettingsFields';
 
 /** Fields outside the translations, in screen order, for focusing the first error. */
 const SETTINGS = ['categoryId', 'brandId', 'status', 'vatRate', 'publishedAt'] as const;
@@ -66,7 +66,10 @@ export function NewProductForm() {
   return (
     <FormProvider {...form}>
       <form noValidate onSubmit={(event) => void submit(event)} className="flex flex-col gap-6">
-        <ProductSettingsCard />
+        <Card className="flex flex-col gap-5">
+          <CardTitle>{t('settingsTitle')}</CardTitle>
+          <ProductSettingsFields />
+        </Card>
         <Card className="flex flex-col gap-5">
           <CardTitle>{t('contentTitle')}</CardTitle>
           <LanguageChips current={locale} onChange={setLocale} />

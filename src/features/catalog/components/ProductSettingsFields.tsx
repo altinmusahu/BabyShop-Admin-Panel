@@ -1,24 +1,29 @@
 import { useQuery } from '@tanstack/react-query';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useLocale, useTranslations } from 'use-intl';
-import { Card, CardTitle, Field, Input, Select, Switch } from '@/shared/ui';
+import { Field, Input, Select, Switch } from '@/shared/ui';
 import { catalogQueries } from '@/features/catalog/api/queries';
-import { productStatuses } from '@/features/catalog/api/schemas';
-import type { ProductFormInput } from '@/features/catalog/schemas/productSchema';
+import { productStatuses, type ProductStatus } from '@/features/catalog/api/schemas';
+import type { ProductSettingsFormInput } from '@/features/catalog/schemas/productSchema';
 
-/** Where the product belongs (category, brand) and how it is sold (status, VAT, labels). */
-export function ProductSettingsCard() {
+const isKnownStatus = (status: string): status is ProductStatus =>
+  productStatuses.some((known) => known === status);
+
+/**
+ * Where the product belongs (category, brand) and how it is sold (status, VAT, labels): the fields
+ * of the new-product page and of the settings dialog.
+ */
+export function ProductSettingsFields() {
   const t = useTranslations('products.create');
   const tStatus = useTranslations('products.status');
   const locale = useLocale();
   const categories = useQuery(catalogQueries.categoryTranslations(locale));
   const brands = useQuery(catalogQueries.brands());
-  const { control, register, formState } = useFormContext<ProductFormInput>();
+  const { control, register, formState } = useFormContext<ProductSettingsFormInput>();
   const { errors } = formState;
 
   return (
-    <Card className="flex flex-col gap-5">
-      <CardTitle>{t('settingsTitle')}</CardTitle>
+    <div className="flex flex-col gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <Controller
           control={control}
@@ -69,10 +74,12 @@ export function ProductSettingsCard() {
                 <Select
                   value={field.value}
                   onValueChange={field.onChange}
-                  options={productStatuses.map((status) => ({
-                    value: status,
-                    label: tStatus(status),
-                  }))}
+                  options={[
+                    ...productStatuses.map((status) => ({ value: status, label: tStatus(status) })),
+                    ...(isKnownStatus(field.value)
+                      ? []
+                      : [{ value: field.value, label: field.value }]),
+                  ]}
                   triggerProps={{ ...props, ref: field.ref }}
                 />
               )}
@@ -106,6 +113,6 @@ export function ProductSettingsCard() {
           )}
         />
       </div>
-    </Card>
+    </div>
   );
 }

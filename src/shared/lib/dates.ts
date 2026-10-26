@@ -47,6 +47,11 @@ export function shopToday(): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: SHOP_TIME_ZONE }).format(new Date());
 }
 
+/** A timestamp → its day in the shop's time zone, `2026-11-01` (for date inputs). */
+export function shopDay(isoDate: string): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: SHOP_TIME_ZONE }).format(new Date(isoDate));
+}
+
 /** First and last day of the shop's current month: `{ start: '2026-10-01', end: '2026-10-31' }`. */
 export function shopMonth(): { start: string; end: string } {
   const [year = 0, month = 0] = shopToday().split('-').map(Number);

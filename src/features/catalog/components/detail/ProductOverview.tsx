@@ -1,33 +1,51 @@
 import { useQuery } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useFormatter, useTranslations } from 'use-intl';
 import type { Locale } from '@/shared/i18n/config';
 import { formatDate } from '@/shared/lib/dates';
-import { Card, CardTitle, StatusPill } from '@/shared/ui';
+import { Button, Card, StatusPill } from '@/shared/ui';
 import { catalogQueries } from '@/features/catalog/api/queries';
 import type { ProductDetail } from '@/features/catalog/api/schemas';
 import { ProductStatusPill } from '../ProductStatusPill';
+import { EditProductSettingsDialog } from './EditProductSettingsDialog';
+import { EditProductTextsDialog } from './EditProductTextsDialog';
 
 type ProductOverviewProps = { product: ProductDetail; locale: Locale };
 
-/** What the product is (classification, VAT, labels) and its texts in the language shown. */
+/**
+ * What the product is (classification, VAT, labels) and its texts in the language shown, each
+ * with its own "Modifier".
+ */
 export function ProductOverview({ product, locale }: ProductOverviewProps) {
   const t = useTranslations('products.detail');
   const tList = useTranslations('products.list');
+  const tLanguages = useTranslations('languages');
   const format = useFormatter();
   const categories = useQuery(catalogQueries.categoryTranslations(locale));
   const category = categories.data?.find((item) => item.categoryId === product.categoryId);
+  const [editing, setEditing] = useState<'texts' | 'settings' | null>(null);
+  const language = tLanguages(locale);
+  const close = (open: boolean) => {
+    if (!open) setEditing(null);
+  };
 
   return (
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
       <Card className="flex flex-col gap-5">
-        <CardTitle>{t('contentTitle')}</CardTitle>
+        <EditButton
+          label={product.name === null ? t('translate', { language }) : t('editTexts')}
+          ariaLabel={t('editTextsLabel', { language })}
+          onClick={() => {
+            setEditing('texts');
+          }}
+        />
         {product.name === null ? (
           <p className="rounded-field bg-tint-soleil px-4 py-3 font-bold text-ambre">
             {t('notTranslated')}
           </p>
         ) : (
           <dl className="flex flex-col gap-4">
+            <Row label={t('name')}>{product.name}</Row>
             <Row label={t('description')}>{product.description ?? '—'}</Row>
             <Row label={t('metaTitle')}>{product.metaTitle ?? '—'}</Row>
             <Row label={t('metaDescription')}>{product.metaDescription ?? '—'}</Row>
@@ -35,7 +53,13 @@ export function ProductOverview({ product, locale }: ProductOverviewProps) {
         )}
       </Card>
       <Card className="flex flex-col gap-5">
-        <CardTitle>{t('settingsTitle')}</CardTitle>
+        <EditButton
+          label={t('editSettings')}
+          ariaLabel={t('editSettingsTitle')}
+          onClick={() => {
+            setEditing('settings');
+          }}
+        />
         <dl className="flex flex-col gap-4">
           <Row label={t('status')}>
             <ProductStatusPill status={product.status} />
@@ -58,7 +82,23 @@ export function ProductOverview({ product, locale }: ProductOverviewProps) {
           )}
         </dl>
       </Card>
+      {editing === 'texts' && (
+        <EditProductTextsDialog product={product} locale={locale} open onOpenChange={close} />
+      )}
+      {editing === 'settings' && (
+        <EditProductSettingsDialog product={product} open onOpenChange={close} />
+      )}
     </div>
+  );
+}
+
+type EditButtonProps = { label: string; ariaLabel: string; onClick: () => void };
+
+function EditButton({ label, ariaLabel, onClick }: EditButtonProps) {
+  return (
+    <Button variant="ghost" size="sm" className="self-end" aria-label={ariaLabel} onClick={onClick}>
+      {label}
+    </Button>
   );
 }
 

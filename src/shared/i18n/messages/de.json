@@ -343,7 +343,20 @@
       "category": "Kategorie",
       "brand": "Marke",
       "vatRate": "MWST",
-      "publishedAt": "Veröffentlichung"
+      "publishedAt": "Veröffentlichung",
+      "name": "Name",
+      "editTexts": "Texte bearbeiten",
+      "translate": "Auf {language} übersetzen",
+      "editTextsLabel": "Texte auf {language} bearbeiten",
+      "editTextsTitle": "Texte auf {language}",
+      "translateTitle": "Auf {language} übersetzen",
+      "editTextsDescription": "Nur die Fassung auf {language} ändert sich. Die anderen Sprachen bleiben, wie sie sind.",
+      "textsSaved": "Texte auf {language} gespeichert.",
+      "editSettings": "Bearbeiten",
+      "editSettingsTitle": "Einordnung und Verkauf bearbeiten",
+      "editSettingsDescription": "Kategorie, Marke, Status, MWST, Labels und Veröffentlichung. Die Texte ändern sich nicht.",
+      "settingsSaved": "Produkt gespeichert.",
+      "save": "Speichern"
     },
     "variants": {
       "title": "Varianten",

@@ -61,11 +61,11 @@ the cookie (`credentials: 'include'`). For that to work the API needs:
 
 ## Products
 
-The product screens use the shipped `/api/products`, `/api/products/{id}`, `/api/products/{id}/variants`, `/api/brands`, `/api/categories` and `/api/age-ranges`. Still needed:
+The product screens use the shipped `/api/products` routes (list, details, create, variants, multipart images), `/api/variants/{id}/stock`, `/api/brands`, `/api/categories` and `/api/age-ranges`. Still needed (typed in `pending.ts`):
 
-- `POST /api/products/{id}/images` as `multipart/form-data`: `ProductVariantId`, `IsPrimary` (`"true"`/`"false"`) and the `Image` file. The API uploads it to the `ProductImages` folder (FileService checks type, 5 MB and content) and answers the image with an absolute `FileUrl`. Today the route takes a `FileUrl` as JSON; typed in `pending.ts` until then.
-- `FileUrl` / `PrimaryImageUrl` as absolute URLs in `GET /api/products` and `GET /api/products/{id}` (`request.ToAbsoluteUrl`, as brands do), so `<img src>` works from the admin's origin.
-- No route edits or deletes a product, a variant or an image yet; the screens only create and add.
+- `PUT /api/products/{id}` `{ categoryId, brandId, status, vatRate, isOrganic, isFeatured, publishedAt }` → 204. The settings dialog; the texts are not part of it.
+- `PUT /api/products/{id}/translations/{language}` `{ name, description, metaTitle, metaDescription }` → 204. Replaces that language, or adds it when the product has none yet (the "Traduire" button).
+- No route deletes a product, a variant or an image, or changes a variant or a variant's reorder level.
 - `DELETE /api/categories/delete-category` (shipped): it removes the translations but not the `Category` row, and does not check whether products still use the category.
 
 ## Customers

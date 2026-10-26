@@ -26,6 +26,25 @@ type Language = { language: string };
 type Paging = { page?: number | undefined; pageSize?: number | undefined };
 type Id = { id: string };
 
+/** Everything about a product but its texts (`UpdateProductRequestDto`). */
+export type ProductSettingsInput = {
+  categoryId: string;
+  brandId: string;
+  status: string;
+  vatRate: number;
+  isOrganic: boolean;
+  isFeatured: boolean;
+  publishedAt: string | null;
+};
+
+/** One language of a product (`UpsertProductTranslationRequestDto`). */
+export type ProductTranslationInput = {
+  name: string;
+  description: string | null;
+  metaTitle: string | null;
+  metaDescription: string | null;
+};
+
 export type PendingPaths = {
   /** Clears the `access_token` cookie. */
   '/api/auth/logout': Send<'post', undefined>;
@@ -48,16 +67,10 @@ export type PendingPaths = {
   '/api/admin/orders/labels': Send<'post', { orderIds: string[] }, undefined, Ok>;
   '/api/admin/orders/delivery-notes': Send<'post', { orderIds: string[] }, undefined, Ok>;
 
-  /**
-   * A product image as multipart/form-data: ProductVariantId, IsPrimary and the Image file. The API
-   * uploads it (ProductImages folder) and answers the image. Today the route takes a FileUrl (JSON).
-   */
-  '/api/products/{id}/images': Send<
-    'post',
-    { productVariantId: string; isPrimary: boolean },
-    Id,
-    Ok
-  >;
+  /** Changes a product's classification and sale settings; its texts stay. */
+  '/api/products/{id}': Send<'put', ProductSettingsInput, Id>;
+  /** Writes one language of a product: replaces it, or adds it when the product has none yet. */
+  '/api/products/{id}/translations/{language}': Send<'put', ProductTranslationInput, Id & Language>;
 
   /** Customers with their stage, orders, total spent, birth list progress and language. */
   '/api/admin/customers': Get<Paging>;

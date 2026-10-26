@@ -343,7 +343,20 @@
       "category": "Category",
       "brand": "Brand",
       "vatRate": "VAT",
-      "publishedAt": "Publication"
+      "publishedAt": "Publication",
+      "name": "Name",
+      "editTexts": "Edit texts",
+      "translate": "Translate into {language}",
+      "editTextsLabel": "Edit the texts in {language}",
+      "editTextsTitle": "Texts in {language}",
+      "translateTitle": "Translate into {language}",
+      "editTextsDescription": "Only the {language} version changes. The other languages stay as they are.",
+      "textsSaved": "Texts in {language} saved.",
+      "editSettings": "Edit",
+      "editSettingsTitle": "Edit classification and sale",
+      "editSettingsDescription": "Category, brand, status, VAT, labels and publication. The texts do not change.",
+      "settingsSaved": "Product saved.",
+      "save": "Save"
     },
     "variants": {
       "title": "Variants",

@@ -343,7 +343,20 @@
       "category": "Catégorie",
       "brand": "Marque",
       "vatRate": "TVA",
-      "publishedAt": "Publication"
+      "publishedAt": "Publication",
+      "name": "Nom",
+      "editTexts": "Modifier les textes",
+      "translate": "Traduire en {language}",
+      "editTextsLabel": "Modifier les textes en {language}",
+      "editTextsTitle": "Textes en {language}",
+      "translateTitle": "Traduire en {language}",
+      "editTextsDescription": "Seule la version en {language} change. Les autres langues restent telles quelles.",
+      "textsSaved": "Textes en {language} enregistrés.",
+      "editSettings": "Modifier",
+      "editSettingsTitle": "Modifier le classement et la vente",
+      "editSettingsDescription": "Catégorie, marque, statut, TVA, labels et publication. Les textes ne changent pas.",
+      "settingsSaved": "Produit enregistré.",
+      "save": "Enregistrer"
     },
     "variants": {
       "title": "Variantes",

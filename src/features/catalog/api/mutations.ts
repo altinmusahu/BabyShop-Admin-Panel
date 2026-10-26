@@ -1,7 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, pendingApi } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
+import type { ProductSettingsInput, ProductTranslationInput } from '@/shared/api/pending';
 import type { components } from '@/shared/api/schema';
+import type { Locale } from '@/shared/i18n/config';
 import { read, write } from '@/shared/api/source';
 import { createdSchema, stockSchema, type ProductDetail } from './schemas';
 
@@ -59,7 +61,7 @@ export function useAddImage(productId: string) {
         form.append('ProductVariantId', productVariantId);
         form.append('IsPrimary', String(isPrimary));
         form.append('Image', image);
-        return pendingApi.POST('/api/products/{id}/images', {
+        return api.POST('/api/products/{id}/images', {
           params: { path: { id: productId } },
           body: { productVariantId, isPrimary },
           bodySerializer: () => form,
@@ -254,6 +256,52 @@ export function useAdjustStock(productId: string, variantId: string) {
         queryClient.invalidateQueries({ queryKey: detail }),
         queryClient.invalidateQueries({ queryKey: queryKeys.variantStock(variantId) }),
         queryClient.invalidateQueries({ queryKey: queryKeys.allLowStock() }),
+      ]),
+  });
+}
+
+/**
+ * PUT /api/products/{id}: category, brand, status, VAT, labels, publication. Changes the product
+ * (every language) and the lists (brand, status, labels).
+ */
+export function useUpdateProduct(productId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (settings: ProductSettingsInput) =>
+      write(() =>
+        pendingApi.PUT('/api/products/{id}', {
+          params: { path: { id: productId } },
+          body: settings,
+        }),
+      ),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.productDetail(productId) }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.productLists() }),
+      ]),
+  });
+}
+
+/**
+ * PUT /api/products/{id}/translations/{language}: one language's name, description and SEO texts
+ * (added when missing). Changes the product in that language and the lists showing its name.
+ */
+export function useSaveProductTranslation(productId: string, language: Locale) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (texts: ProductTranslationInput) =>
+      write(() =>
+        pendingApi.PUT('/api/products/{id}/translations/{language}', {
+          params: { path: { id: productId, language } },
+          body: texts,
+        }),
+      ),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.product(productId, language) }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.productLists() }),
       ]),
   });
 }

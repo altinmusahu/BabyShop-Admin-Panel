@@ -343,7 +343,20 @@
       "category": "Categoria",
       "brand": "Marca",
       "vatRate": "IVA",
-      "publishedAt": "Pubblicazione"
+      "publishedAt": "Pubblicazione",
+      "name": "Nome",
+      "editTexts": "Modifica i testi",
+      "translate": "Traduci in {language}",
+      "editTextsLabel": "Modifica i testi in {language}",
+      "editTextsTitle": "Testi in {language}",
+      "translateTitle": "Traduci in {language}",
+      "editTextsDescription": "Cambia solo la versione in {language}. Le altre lingue restano come sono.",
+      "textsSaved": "Testi in {language} salvati.",
+      "editSettings": "Modifica",
+      "editSettingsTitle": "Modifica classificazione e vendita",
+      "editSettingsDescription": "Categoria, marca, stato, IVA, etichette e pubblicazione. I testi non cambiano.",
+      "settingsSaved": "Prodotto salvato.",
+      "save": "Salva"
     },
     "variants": {
       "title": "Varianti",

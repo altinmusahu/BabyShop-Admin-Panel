@@ -1,11 +1,16 @@
 import { z } from 'zod';
+import type { ProductSettingsInput, ProductTranslationInput } from '@/shared/api/pending';
+import type { Locale } from '@/shared/i18n/config';
+import { shopDay } from '@/shared/lib/dates';
 import { chfAmount, optionalText, requiredText } from '@/shared/lib/validation';
 import type { NewProduct, NewVariant } from '../api/mutations';
-import { productStatuses } from '../api/schemas';
+import type { ProductDetail, ProductStatus } from '../api/schemas';
 import { imageFile, PRODUCT_IMAGE_MAX_MB } from '../lib/imageFile';
 import {
+  editTranslationsSchema,
   emptyTranslations,
   toTranslations,
+  translationsFor,
   translationsSchema,
   type TranslationsInput,
 } from './translationsSchema';
@@ -25,18 +30,24 @@ const optionalGrams = () =>
 
 const shortText = () => optionalText().max(50, { error: 'tooLong' });
 
-/** A new product: where it belongs, how it is sold, and its texts in the four languages. */
-export const productSchema = z.object({
+/** Where the product belongs and how it is sold: the same fields to create and to edit. */
+export const productSettingsSchema = z.object({
   categoryId: requiredText(),
   brandId: requiredText(),
-  status: z.enum(productStatuses),
+  /** One of `productStatuses`; an other status the API holds is kept as it is. */
+  status: requiredText(),
   vatRate: percent(),
   isOrganic: z.boolean(),
   isFeatured: z.boolean(),
   /** `2026-11-01`; empty for none. */
   publishedAt: optionalText(),
-  translations: translationsSchema,
 });
+
+export type ProductSettingsFormInput = z.input<typeof productSettingsSchema>;
+export type ProductSettingsValues = z.output<typeof productSettingsSchema>;
+
+/** A new product: its settings and its texts in the four languages. */
+export const productSchema = productSettingsSchema.extend({ translations: translationsSchema });
 
 export type ProductFormInput = z.input<typeof productSchema>;
 export type ProductValues = z.output<typeof productSchema>;
@@ -45,7 +56,7 @@ export type ProductValues = z.output<typeof productSchema>;
 export const emptyProduct: ProductFormInput = {
   categoryId: '',
   brandId: '',
-  status: 'Draft',
+  status: 'Draft' satisfies ProductStatus,
   vatRate: '8.1',
   isOrganic: false,
   isFeatured: false,
@@ -53,13 +64,61 @@ export const emptyProduct: ProductFormInput = {
   translations: emptyTranslations satisfies TranslationsInput,
 };
 
-/** The POST body. A publication day starts at midnight in the browser's (the shop's) time. */
+/** A publication day starts at midnight in the browser's (the shop's) time. */
+const toPublishedAt = (day: string) => (day ? new Date(`${day}T00:00`).toISOString() : null);
+
+/** The POST body. */
 export function toNewProduct(values: ProductValues): NewProduct {
   const { translations, publishedAt, ...product } = values;
   return {
     ...product,
-    publishedAt: publishedAt ? new Date(`${publishedAt}T00:00`).toISOString() : null,
+    publishedAt: toPublishedAt(publishedAt),
     translations: toTranslations(translations),
+  };
+}
+
+/** The settings form, filled with the product as saved. */
+export function settingsFormFor(product: ProductDetail): ProductSettingsFormInput {
+  return {
+    categoryId: product.categoryId,
+    brandId: product.brandId,
+    status: product.status,
+    vatRate: String(product.vatRate),
+    isOrganic: product.isOrganic,
+    isFeatured: product.isFeatured,
+    publishedAt: product.publishedAt ? shopDay(product.publishedAt) : '',
+  };
+}
+
+/** The PUT body of the settings. */
+export function toProductSettings(values: ProductSettingsValues): ProductSettingsInput {
+  return { ...values, publishedAt: toPublishedAt(values.publishedAt) };
+}
+
+/** Editing one language of the product: same fields as the categories, only that language checked. */
+export function productTextsSchema(locale: Locale) {
+  return z.object({ translations: editTranslationsSchema(locale) });
+}
+
+export type ProductTextsFormInput = z.input<ReturnType<typeof productTextsSchema>>;
+export type ProductTextsValues = z.output<ReturnType<typeof productTextsSchema>>;
+
+/** The texts form, filled with the product in that language (empty when not translated yet). */
+export function textsFormFor(locale: Locale, product: ProductDetail): ProductTextsFormInput {
+  return { translations: translationsFor(locale, { ...product, name: product.name ?? '' }) };
+}
+
+/** The PUT body of one language; empty texts travel as null. */
+export function toProductTranslation(
+  values: ProductTextsValues,
+  locale: Locale,
+): ProductTranslationInput {
+  const { name, description, metaTitle, metaDescription } = values.translations[locale];
+  return {
+    name,
+    description: description || null,
+    metaTitle: metaTitle || null,
+    metaDescription: metaDescription || null,
   };
 }
 

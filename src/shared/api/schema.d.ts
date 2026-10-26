@@ -1529,18 +1529,23 @@ export interface paths {
                 };
                 cookie?: never;
             };
-            requestBody: {
+            requestBody?: {
                 content: {
-                    "application/json": components["schemas"]["CreateProductImageRequestDto"];
+                    "multipart/form-data": components["schemas"]["CreateProductImageRequestDto"] & {
+                        /** Format: binary */
+                        image?: string;
+                    };
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["ProductImageResponseDto"];
+                    };
                 };
             };
         };
@@ -3170,7 +3175,6 @@ export interface components {
             providerPaymentId?: string | null;
         };
         CreateProductImageRequestDto: {
-            fileUrl?: string | null;
             isPrimary?: boolean;
             /** Format: uuid */
             productVariantId?: string;
@@ -3404,6 +3408,14 @@ export interface components {
             shippingAddress?: components["schemas"]["OrderAddressDto"];
             /** Format: uuid */
             shippingMethodId?: string;
+        };
+        ProductImageResponseDto: {
+            fileUrl?: string | null;
+            /** Format: uuid */
+            id?: string;
+            isPrimary?: boolean;
+            /** Format: uuid */
+            productVariantId?: string;
         };
         /** @enum {string} */
         PurchaseOrderStatus: "Draft" | "Ordered" | "PartiallyReceived" | "Received" | "Cancelled";

@@ -9,6 +9,8 @@ import {
   categoryTranslationsSchema,
   productDetailSchema,
   productPageSchema,
+  stockMovementsSchema,
+  stockSchema,
 } from './schemas';
 
 export const PRODUCTS_PAGE_SIZE = 20;
@@ -62,6 +64,32 @@ export const catalogQueries = {
     queryOptions({
       queryKey: queryKeys.brands(),
       queryFn: ({ signal }) => read(brandsSchema, () => api.GET('/api/brands', { signal })),
+    }),
+
+  /** GET /api/variants/{id}/stock: on hand, reserved, available, reorder level. */
+  stock: (variantId: string) =>
+    queryOptions({
+      queryKey: queryKeys.stock(variantId),
+      queryFn: ({ signal }) =>
+        read(stockSchema, () =>
+          api.GET('/api/variants/{variantId}/stock', {
+            params: { path: { variantId } },
+            signal,
+          }),
+        ),
+    }),
+
+  /** GET /api/variants/{id}/stock/movements: every change, newest first. */
+  stockMovements: (variantId: string) =>
+    queryOptions({
+      queryKey: queryKeys.stockMovements(variantId),
+      queryFn: ({ signal }) =>
+        read(stockMovementsSchema, () =>
+          api.GET('/api/variants/{variantId}/stock/movements', {
+            params: { path: { variantId } },
+            signal,
+          }),
+        ),
     }),
 
   /** GET /api/age-ranges: for a variant's age. Rarely changes. */

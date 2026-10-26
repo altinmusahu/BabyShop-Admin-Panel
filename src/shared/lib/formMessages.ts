@@ -12,6 +12,9 @@ export const formMessageKeys = [
   'handle',
   'percent',
   'integer',
+  'positive',
+  'notEnoughStock',
+  'noChange',
   'fileType',
   'fileSize',
 ] as const;

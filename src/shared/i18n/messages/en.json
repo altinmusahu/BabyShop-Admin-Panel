@@ -37,7 +37,10 @@
     "fileType": "Choose a PNG, JPG, WebP or GIF image.",
     "fileSize": "The image is larger than 2 MB.",
     "percent": "Enter a percentage, for example 8.1.",
-    "integer": "Enter a whole number, for example 250."
+    "integer": "Enter a whole number, for example 250.",
+    "positive": "Enter a number greater than 0.",
+    "notEnoughStock": "There are not that many pieces in stock.",
+    "noChange": "That is already the quantity in stock."
   },
   "languages": {
     "fr": "French",
@@ -353,7 +356,7 @@
       "price": "Price CHF",
       "weight": "Weight (g)",
       "grams": "{grams} g",
-      "available": "Available",
+      "available": "Available stock",
       "state": "State",
       "active": "Active",
       "inactive": "Inactive",
@@ -369,6 +372,42 @@
       "noAgeRange": "No age",
       "submit": "Add variant",
       "added": "Variant {barcode} added."
+    },
+    "stock": {
+      "decrease": "Remove one piece of {variant}",
+      "increase": "Add one piece of {variant}",
+      "availableOf": "Available stock of {variant}",
+      "adjust": "Adjust",
+      "adjustLabel": "Adjust the stock of {variant}",
+      "title": "Stock · {variant}",
+      "description": "Barcode {barcode}. Every change is kept in the history.",
+      "onHand": "On hand",
+      "reserved": "Reserved",
+      "available": "Available",
+      "reorderLevel": "Reorder level",
+      "modeLabel": "Kind of change",
+      "mode": {
+        "add": "Add",
+        "remove": "Remove",
+        "count": "Stock count"
+      },
+      "quantity": "Quantity",
+      "counted": "Counted quantity",
+      "after": "After: {onHand} on hand",
+      "reason": "Reason",
+      "note": "Note",
+      "noteHint": "Optional, for example the delivery note number.",
+      "submit": "Save",
+      "saved": "Stock saved: {onHand} on hand.",
+      "history": "History",
+      "noHistory": "No movements yet.",
+      "type": {
+        "PurchaseReceived": "Supplier delivery",
+        "Sale": "Sale",
+        "Return": "Customer return",
+        "Adjustment": "Correction",
+        "Damaged": "Damaged or lost"
+      }
     },
     "images": {
       "title": "Photos",

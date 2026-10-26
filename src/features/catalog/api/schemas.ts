@@ -79,6 +79,42 @@ export type Variant = z.output<typeof variantSchema>;
 export type ProductImage = z.output<typeof productImageSchema>;
 export type ProductDetail = z.output<typeof productDetailSchema>;
 
+/** `/api/variants/{id}/stock` (`StockResponseDto`). Available = on hand − reserved. */
+export const stockSchema = z.object({
+  productVariantId: z.string(),
+  quantityOnHand: z.number().int(),
+  quantityReserved: z.number().int(),
+  available: z.number().int(),
+  reorderLevel: z.number().int(),
+});
+
+export const stockMovementTypes = [
+  'PurchaseReceived',
+  'Sale',
+  'Return',
+  'Adjustment',
+  'Damaged',
+] as const;
+export type StockMovementType = (typeof stockMovementTypes)[number];
+
+/** `/api/variants/{id}/stock/movements`, newest first. */
+export const stockMovementsSchema = z.array(
+  z.object({
+    id: z.string(),
+    productVariantId: z.string(),
+    type: z.enum(stockMovementTypes),
+    quantityChange: z.number().int(),
+    orderId: z.string().nullable(),
+    purchaseOrderId: z.string().nullable(),
+    returnRequestId: z.string().nullable(),
+    note: z.string().nullable(),
+    createdAt: z.string(),
+  }),
+);
+
+export type Stock = z.output<typeof stockSchema>;
+export type StockMovement = z.output<typeof stockMovementsSchema>[number];
+
 /** `POST /api/products` and the other creations: `{ id }`. */
 export const createdSchema = z.object({ id: z.string() });
 

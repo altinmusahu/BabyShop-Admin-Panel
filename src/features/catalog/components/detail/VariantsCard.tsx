@@ -15,6 +15,7 @@ import {
 import { catalogQueries } from '@/features/catalog/api/queries';
 import type { Variant } from '@/features/catalog/api/schemas';
 import { AddVariantDialog } from './AddVariantDialog';
+import { StockStepper } from './stock/StockStepper';
 
 const column = columnHelper<Variant>();
 const orDash = (value: string | null) => value ?? '—';
@@ -56,7 +57,7 @@ export function VariantsCard({ productId, variants }: { productId: string; varia
         }),
         column.accessor('available', {
           header: t('available'),
-          meta: { className: 'tabular-nums' },
+          cell: ({ row }) => <StockStepper productId={productId} variant={row.original} />,
         }),
         column.accessor('isActive', {
           header: t('state'),
@@ -68,7 +69,7 @@ export function VariantsCard({ productId, variants }: { productId: string; varia
             ),
         }),
       ]),
-    [t, ageRanges.data],
+    [t, ageRanges.data, productId],
   );
 
   const table = useDataTable({ data: variants, columns, getRowId: (variant) => variant.id });
@@ -89,7 +90,7 @@ export function VariantsCard({ productId, variants }: { productId: string; varia
       </div>
       <DataTable
         table={table}
-        minWidthClass="min-w-[46rem]"
+        minWidthClass="min-w-[56rem]"
         caption={t('caption')}
         empty={<EmptyState className="mt-2" title={t('empty.title')} body={t('empty.body')} />}
       />

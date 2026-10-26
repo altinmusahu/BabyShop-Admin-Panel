@@ -27,6 +27,8 @@ export const queryKeys = {
   dashboard: (locale: Locale) => ['dashboard', locale] as const,
   /** Under the dashboard prefix: shipping an order refreshes it with the other figures. */
   salesByDay: (day: string) => ['dashboard', 'sales', day] as const,
+  /** Prefix: the low-stock list in every language. */
+  allLowStock: () => ['low-stock'] as const,
   lowStock: (locale: Locale) => ['low-stock', locale] as const,
 
   /** Prefix: every orders list, whatever the tab or page. */
@@ -52,6 +54,10 @@ export const queryKeys = {
   categoryTranslations: (locale: Locale) => ['categories', 'translations', locale] as const,
   brands: () => ['brands'] as const,
   ageRanges: () => ['age-ranges'] as const,
+  /** Prefix: a variant's stock and its movements. */
+  variantStock: (variantId: string) => ['stock', variantId] as const,
+  stock: (variantId: string) => ['stock', variantId, 'levels'] as const,
+  stockMovements: (variantId: string) => ['stock', variantId, 'movements'] as const,
 
   customers: (query: CustomersQuery) => ['customers', 'list', query] as const,
 };

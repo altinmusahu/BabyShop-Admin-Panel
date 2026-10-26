@@ -3,7 +3,7 @@ import { api, pendingApi } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
 import type { components } from '@/shared/api/schema';
 import { read, write } from '@/shared/api/source';
-import { createdSchema } from './schemas';
+import { createdSchema, stockSchema, type ProductDetail } from './schemas';
 
 type Schemas = components['schemas'];
 export type NewProduct = Schemas['CreateProductRequestDto'];
@@ -200,5 +200,60 @@ export function useDeleteBrand() {
     mutationFn: (id: string) =>
       write(() => api.DELETE('/api/brands/{id}', { params: { path: { id } } })),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.brands() }),
+  });
+}
+
+export type StockChange = {
+  quantityChange: number;
+  type: Schemas['StockMovementType'];
+  note: string | null;
+};
+
+/**
+ * POST /api/variants/{id}/stock/adjustments. The variant's "available" moves at once on the
+ * product page (every language) and goes back if the API refuses (e.g. not enough stock). Changes
+ * the product, this variant's stock and movements, and the low-stock list.
+ */
+export function useAdjustStock(productId: string, variantId: string) {
+  const queryClient = useQueryClient();
+  const detail = queryKeys.productDetail(productId);
+
+  return useMutation({
+    mutationFn: (change: StockChange) =>
+      read(stockSchema, () =>
+        api.POST('/api/variants/{variantId}/stock/adjustments', {
+          params: { path: { variantId } },
+          body: change,
+        }),
+      ),
+    onMutate: async ({ quantityChange }) => {
+      await queryClient.cancelQueries({ queryKey: detail });
+      const before = queryClient.getQueriesData<ProductDetail>({ queryKey: detail });
+      queryClient.setQueriesData<ProductDetail>(
+        { queryKey: detail },
+        (product) =>
+          product && {
+            ...product,
+            variants: product.variants.map((variant) =>
+              variant.id === variantId
+                ? { ...variant, available: variant.available + quantityChange }
+                : variant,
+            ),
+          },
+      );
+      return { before };
+    },
+    onError: (_error, _change, context) => {
+      for (const [key, product] of context?.before ?? []) queryClient.setQueryData(key, product);
+    },
+    onSuccess: (stock) => {
+      queryClient.setQueryData(queryKeys.stock(variantId), stock);
+    },
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: detail }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.variantStock(variantId) }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.allLowStock() }),
+      ]),
   });
 }

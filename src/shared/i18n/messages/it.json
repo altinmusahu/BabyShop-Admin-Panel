@@ -37,7 +37,10 @@
     "fileType": "Scegli un’immagine PNG, JPG, WebP o GIF.",
     "fileSize": "L’immagine supera 2 MB.",
     "percent": "Inserisci una percentuale, ad esempio 8.1.",
-    "integer": "Inserisci un numero intero, ad esempio 250."
+    "integer": "Inserisci un numero intero, ad esempio 250.",
+    "positive": "Inserisci un numero maggiore di 0.",
+    "notEnoughStock": "Non ci sono così tanti pezzi in magazzino.",
+    "noChange": "È già la quantità in magazzino."
   },
   "languages": {
     "fr": "Francese",
@@ -353,7 +356,7 @@
       "price": "Prezzo CHF",
       "weight": "Peso (g)",
       "grams": "{grams} g",
-      "available": "Disponibile",
+      "available": "Scorte disponibili",
       "state": "Stato",
       "active": "Attiva",
       "inactive": "Inattiva",
@@ -369,6 +372,42 @@
       "noAgeRange": "Senza età",
       "submit": "Aggiungi la variante",
       "added": "Variante {barcode} aggiunta."
+    },
+    "stock": {
+      "decrease": "Togli un pezzo di {variant}",
+      "increase": "Aggiungi un pezzo di {variant}",
+      "availableOf": "Scorte disponibili di {variant}",
+      "adjust": "Regola",
+      "adjustLabel": "Regola le scorte di {variant}",
+      "title": "Scorte · {variant}",
+      "description": "Codice a barre {barcode}. Ogni modifica resta nello storico.",
+      "onHand": "In magazzino",
+      "reserved": "Riservate",
+      "available": "Disponibili",
+      "reorderLevel": "Soglia di riordino",
+      "modeLabel": "Tipo di modifica",
+      "mode": {
+        "add": "Aggiungi",
+        "remove": "Togli",
+        "count": "Inventario"
+      },
+      "quantity": "Quantità",
+      "counted": "Quantità contata",
+      "after": "Dopo: {onHand} in magazzino",
+      "reason": "Motivo",
+      "note": "Nota",
+      "noteHint": "Facoltativo, ad esempio il numero della bolla di consegna.",
+      "submit": "Salva",
+      "saved": "Scorte salvate: {onHand} in magazzino.",
+      "history": "Storico",
+      "noHistory": "Ancora nessun movimento.",
+      "type": {
+        "PurchaseReceived": "Arrivo dal fornitore",
+        "Sale": "Vendita",
+        "Return": "Reso cliente",
+        "Adjustment": "Correzione",
+        "Damaged": "Danneggiato o perso"
+      }
     },
     "images": {
       "title": "Foto",

@@ -29,7 +29,7 @@ text is in `src/shared/i18n/messages/*.json`.
 | `pnpm lint`      | ESLint, including the folder boundary rules                             |
 | `pnpm typecheck` | TypeScript, no emit                                                     |
 | `pnpm build`     | Production build in `dist/` (static files)                              |
-| `pnpm start`     | Serves `dist/` on `$PORT` with SPA fallback (`serve -s`)                |
+| `pnpm start`     | `server.mjs`: serves `dist/` on `$PORT` and forwards `/api` to `API_URL` |
 | `pnpm api:gen`   | Regenerates `src/shared/api/schema.d.ts` from the running API's Swagger |
 | `pnpm format`    | Prettier                                                                |
 
@@ -40,10 +40,11 @@ A separate service from the storefront, from this repository. `railway.json` set
 --frozen-lockfile` works because `package.json` pins `packageManager` and `pnpm-workspace.yaml`
 lists the root package.
 
-Service variables (read at **build** time, Vite inlines them):
+Service variables:
 
-- `API_URL=https://babyshop-backend-production.up.railway.app`
-- `VITE_SHOP_URL=https://shop.babyin.ch`
+- `API_URL=https://babyshop-backend-production.up.railway.app`, read by `server.mjs` at **start**
+  (it is not in the bundle)
+- `VITE_SHOP_URL=https://shop.babyin.ch`, read at **build** time (Vite inlines it)
 
-Calling the API from the admin's domain needs CORS on the backend: the exact change is at the end
-of [docs/api-needs.md](docs/api-needs.md).
+The browser only talks to the admin's own origin: `server.mjs` forwards `/api/*` to the API, so
+the `access_token` cookie is first-party. See the end of [docs/api-needs.md](docs/api-needs.md).

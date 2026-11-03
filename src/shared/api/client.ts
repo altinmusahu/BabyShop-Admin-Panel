@@ -1,6 +1,5 @@
 import createClient, { type ClientOptions, type Middleware } from 'openapi-fetch';
 import type { z } from 'zod';
-import { env } from '@/shared/config/env';
 import { toApiError } from './errors';
 import { mockMiddleware } from './mocks';
 import type { PendingPaths } from './pending';
@@ -8,11 +7,11 @@ import type { paths } from './schema';
 import { sessionStore } from './session';
 
 const options: ClientOptions = {
-  // In development `/api` goes through the Vite proxy (to `API_URL`): a cross-site call from
-  // http://localhost:5174 to https://localhost:7268 would leave the SameSite=Lax cookie behind.
-  baseUrl: import.meta.env.DEV ? '' : env.API_URL,
-  // The JWT travels as the API's HttpOnly `access_token` cookie, also when the API is on another
-  // origin (production).
+  // Always same origin: `/api` goes through the Vite proxy in development and through `server.mjs`
+  // in production, both forwarding to `API_URL`. A cross-site call (localhost:5174 → :7268, or one
+  // `*.up.railway.app` host to another) would leave the SameSite=Lax cookie behind → 401.
+  baseUrl: '',
+  // The JWT travels as the API's HttpOnly `access_token` cookie.
   credentials: 'include',
 };
 

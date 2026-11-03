@@ -14,7 +14,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss()],
-    envPrefix: ['VITE_', 'API_URL'],
+    // API_URL stays server-side (Vite proxy here, `server.mjs` in production): not in the bundle.
+    envPrefix: ['VITE_'],
     resolve: {
       alias: { '@': fromRoot('./src') },
     },

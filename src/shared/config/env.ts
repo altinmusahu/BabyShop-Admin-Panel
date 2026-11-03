@@ -2,9 +2,8 @@
 import { z } from 'zod/mini';
 
 const schema = z.object({
-  /** Origin of the .NET API. Empty means same origin (`/api`, proxied in development). */
-  // Not z.httpUrl(): its hostname rule needs a dot, so it refuses `https://localhost:7268`.
-  API_URL: z._default(z.union([z.literal(''), z.url({ protocol: /^https?$/ })]), ''),
+  // No API_URL here: the browser always calls `/api` on its own origin, and the Vite proxy
+  // (development) or `server.mjs` (production) forwards it. See `shared/api/client.ts`.
   /** The storefront, for "Voir la boutique" and product previews. */
   VITE_SHOP_URL: z._default(z.httpUrl(), 'https://shop.babyin.ch'),
 });

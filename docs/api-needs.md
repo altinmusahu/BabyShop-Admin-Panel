@@ -72,30 +72,14 @@ The product screens use the shipped `/api/products` routes (list, details, creat
 
 - `GET /api/admin/customers?segment=tous|attendent|liste|newsletter&q&sort=name|orders|spent-asc|desc&page&pageSize` → name, e-mail, postal code, city, stage (`due` + date, `baby` + months, `gift`), order count, total spent, birth list progress (0–1 or `null`), language. The API has no user list today.
 
-## CORS
+## Cookie and CORS
 
-In development Vite proxies `/api` to `API_URL`, so the cookie is first-party on `localhost` and no
-CORS is involved. Production calls the API from another origin with the cookie, so the backend has
-to allow the admin's domain **with credentials**. In
-`../BabyShop-Backend/Ordermanagement.Api/Program.cs`:
+The browser never calls the API's host directly. `/api/*` on the admin's own origin is forwarded to
+`API_URL`: by the Vite proxy in development and by `server.mjs` in production. The API's
+`SameSite=Lax` `access_token` cookie is therefore first-party, and no CORS is involved.
 
-```csharp
-// after builder.Services.AddBabyShopAuthentication(...)
-const string AdminCors = "Admin";
-builder.Services.AddCors(options => options.AddPolicy(AdminCors, policy => policy
-    .WithOrigins(builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [])
-    .WithHeaders("Content-Type", "Accept-Language")
-    .WithMethods("GET", "POST", "PUT", "PATCH", "DELETE")
-    .AllowCredentials()));
-
-// in the pipeline, after app.UseHttpsRedirection() and before app.UseAuthentication()
-app.UseCors(AdminCors);
-```
-
-Then on the API's Railway service: `Cors__AllowedOrigins__0=https://<admin>.up.railway.app` and
-`Cors__AllowedOrigins__1=https://admin.babyin.ch`.
-
-`SameSite=Lax` cookies are not sent on cross-site `fetch`. `*.up.railway.app` is a public suffix,
-so two Railway services are different sites: there the cookie needs `SameSite=None` (it is already
-`Secure`). Serving both under `babyin.ch` (`admin.babyin.ch` and `api.babyin.ch`) makes them the
-same site, and `Lax` works.
+Why not call the API directly: `*.up.railway.app` is a public suffix, so two Railway services are
+two different sites, and a `Lax` cookie is not sent on a cross-site `fetch` (login answers 200, then
+every call answers 401). `SameSite=None` would work in Chrome but not where third-party cookies are
+blocked (Safari, Firefox strict). Once both run under `babyin.ch` the proxy is still the simplest
+setup; nothing in the backend needs to change.

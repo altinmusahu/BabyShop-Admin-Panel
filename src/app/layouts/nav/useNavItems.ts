@@ -9,6 +9,7 @@ export type NavKey =
   | 'products'
   | 'categories'
   | 'brands'
+  | 'ages'
   | 'stock'
   | 'customers'
   | 'birthLists'
@@ -43,6 +44,7 @@ export function useNavItems(): NavItem[] {
       children: [
         { key: 'categories', to: '/produits/categories', badge: 0 },
         { key: 'brands', to: '/produits/marques', badge: 0 },
+        { key: 'ages', to: '/produits/ages', badge: 0 },
       ],
     },
     { key: 'stock', to: '/stock', badge: counts.data?.stockAlerts ?? 0 },

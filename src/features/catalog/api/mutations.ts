@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { api, pendingApi } from '@/shared/api/client';
+import { api } from '@/shared/api/client';
 import { queryKeys } from '@/shared/api/keys';
-import type { ProductSettingsInput, ProductTranslationInput } from '@/shared/api/pending';
 import type { components } from '@/shared/api/schema';
 import type { Locale } from '@/shared/i18n/config';
 import { read, write } from '@/shared/api/source';
@@ -10,6 +9,28 @@ import { createdSchema, stockSchema, type ProductDetail } from './schemas';
 type Schemas = components['schemas'];
 export type NewProduct = Schemas['CreateProductRequestDto'];
 export type NewVariant = Schemas['CreateProductVariantRequestDto'];
+
+/**
+ * Everything about a product but its texts (`UpdateProductRequestDto`). Stricter than the
+ * generated type, whose fields are all optional: the API needs every one of them.
+ */
+export type ProductSettingsInput = {
+  categoryId: string;
+  brandId: string;
+  status: string;
+  vatRate: number;
+  isOrganic: boolean;
+  isFeatured: boolean;
+  publishedAt: string | null;
+};
+
+/** One language of a product (`UpsertProductTranslationRequestDto`), every field sent. */
+export type ProductTranslationInput = {
+  name: string;
+  description: string | null;
+  metaTitle: string | null;
+  metaDescription: string | null;
+};
 
 /**
  * POST /api/products: the product and its translations; answers its id, for the page that adds
@@ -123,6 +144,55 @@ export function useDeleteCategory() {
         }),
       ),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.allCategories() }),
+  });
+}
+
+export type NewAgeRange = components['schemas']['CreateAgeRangeRequestDto'];
+/** `EditAgeRangeRequestDto`: the id travels in the body. */
+export type AgeRangeChanges = components['schemas']['EditAgeRangeRequestDto'];
+
+/**
+ * POST /api/age-ranges (Staff). Changes the age range list only (this screen and the variant
+ * form's choice share it).
+ */
+export function useCreateAgeRange() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (range: NewAgeRange) => write(() => api.POST('/api/age-ranges', { body: range })),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.ageRanges() }),
+  });
+}
+
+/**
+ * PUT /api/age-ranges/edit-age-range (Staff), the id in the body. Changes the age range list
+ * only: variants keep pointing at the same range.
+ */
+export function useUpdateAgeRange() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (range: AgeRangeChanges) =>
+      write(() => api.PUT('/api/age-ranges/edit-age-range', { body: range })),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.ageRanges() }),
+  });
+}
+
+/**
+ * DELETE /api/age-ranges/delete-age-range?id= (Staff). The database clears the range from the
+ * variants that used it, so the product details change too.
+ */
+export function useDeleteAgeRange() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) =>
+      write(() => api.DELETE('/api/age-ranges/delete-age-range', { params: { query: { id } } })),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.ageRanges() }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.allProductDetails() }),
+      ]),
   });
 }
 
@@ -256,6 +326,7 @@ export function useAdjustStock(productId: string, variantId: string) {
         queryClient.invalidateQueries({ queryKey: detail }),
         queryClient.invalidateQueries({ queryKey: queryKeys.variantStock(variantId) }),
         queryClient.invalidateQueries({ queryKey: queryKeys.allLowStock() }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.allStockLists() }),
       ]),
   });
 }
@@ -270,7 +341,7 @@ export function useUpdateProduct(productId: string) {
   return useMutation({
     mutationFn: (settings: ProductSettingsInput) =>
       write(() =>
-        pendingApi.PUT('/api/products/{id}', {
+        api.PUT('/api/products/{id}', {
           params: { path: { id: productId } },
           body: settings,
         }),
@@ -293,7 +364,7 @@ export function useSaveProductTranslation(productId: string, language: Locale) {
   return useMutation({
     mutationFn: (texts: ProductTranslationInput) =>
       write(() =>
-        pendingApi.PUT('/api/products/{id}/translations/{language}', {
+        api.PUT('/api/products/{id}/translations/{language}', {
           params: { path: { id: productId, language } },
           body: texts,
         }),

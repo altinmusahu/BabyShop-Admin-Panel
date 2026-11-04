@@ -8,7 +8,7 @@ export function BrandMark() {
 
   return (
     <Link to="/" aria-label={t('home')} className="flex items-center gap-2 self-start rounded-nav">
-      <Logo width={140} className="-m-[0.6em]" />
+      <Logo width={80} className="-m-[0.6em]" />
       <span aria-hidden="true" className="pt-1 eyebrow text-encre/70">
         {t('admin')}
       </span>

@@ -40,7 +40,11 @@
     "integer": "Geben Sie eine ganze Zahl ein, z. B. 250.",
     "positive": "Geben Sie eine Zahl grösser als 0 ein.",
     "notEnoughStock": "So viele Stück sind nicht an Lager.",
-    "noChange": "Das ist bereits der Lagerbestand."
+    "noChange": "Das ist bereits der Lagerbestand.",
+    "ageOrder": "Muss gleich oder grösser als der Anfangsmonat sein.",
+    "couponCode": "Buchstaben, Ziffern, Binde- und Unterstriche, ohne Leerzeichen.",
+    "percentMax": "Ein Prozentsatz darf 100 nicht übersteigen.",
+    "dateOrder": "Das Enddatum muss nach dem Startdatum liegen."
   },
   "languages": {
     "fr": "Französisch",
@@ -62,6 +66,7 @@
     "products": "Produkte",
     "categories": "Kategorien",
     "brands": "Marken",
+    "ages": "Altersgruppen",
     "stock": "Lager",
     "customers": "Kundschaft",
     "birthLists": "Geburtslisten",
@@ -81,7 +86,8 @@
       "journal": "{count}",
       "settings": "{count}",
       "categories": "{count}",
-      "brands": "{count}"
+      "brands": "{count}",
+      "ages": "{count}"
     }
   },
   "user": {
@@ -136,7 +142,31 @@
   "stock": {
     "remaining": "{count, plural, one {# übrig} other {# übrig}}",
     "soldOut": "Ausverkauft · {alerts, plural, one {# Warnung} other {# Warnungen}}",
-    "noneWithAlerts": "0 · {alerts, plural, one {# Warnung} other {# Warnungen}}"
+    "noneWithAlerts": "0 · {alerts, plural, one {# Warnung} other {# Warnungen}}",
+    "list": {
+      "title": "Lager",
+      "views": {
+        "label": "Anzeigen",
+        "tous": "Alle",
+        "bas": "Niedriger Bestand",
+        "epuises": "Ausverkauft"
+      },
+      "searchLabel": "Im Lager suchen",
+      "searchPlaceholder": "Produkt oder Barcode",
+      "caption": "Lagerbestand pro Variante",
+      "product": "Produkt",
+      "barcode": "Barcode",
+      "onHand": "An Lager",
+      "reserved": "Reserviert",
+      "available": "Verfügbar",
+      "reorderLevel": "Meldebestand",
+      "actions": "Aktionen",
+      "adjust": "Anpassen",
+      "adjustLabel": "Bestand von {variant} anpassen",
+      "empty": "Noch keine Varianten.",
+      "noResults": "Keine passende Variante",
+      "noResultsBody": "Versuchen Sie einen anderen Reiter oder eine andere Suche."
+    }
   },
   "orders": {
     "title": "Bestellungen",
@@ -282,6 +312,52 @@
       "Active": "Online",
       "Draft": "Entwurf",
       "Archived": "Archiviert"
+    },
+    "ages": {
+      "title": "Altersgruppen",
+      "new": "+ Neue Altersgruppe",
+      "newTitle": "Neue Altersgruppe",
+      "newDescription": "Code und Monate sind Pflicht; Bezeichnung und Grösse sind optional.",
+      "create": "Altersgruppe erstellen",
+      "created": "Altersgruppe «{name}» erstellt.",
+      "list": {
+        "caption": "Altersgruppen",
+        "code": "Code",
+        "label": "Bezeichnung",
+        "months": "Alter",
+        "monthsRange": "{min}–{max} Monate",
+        "sizeLabel": "Grösse",
+        "sortOrder": "Reihenfolge",
+        "actions": "Aktionen"
+      },
+      "empty": {
+        "title": "Keine Altersgruppen",
+        "body": "Erstellen Sie die erste Altersgruppe, um sie Varianten zuzuordnen."
+      },
+      "form": {
+        "code": "Code",
+        "codeHint": "Eindeutig, zum Beispiel 0-3M.",
+        "label": "Bezeichnung",
+        "optional": "Optional.",
+        "minMonths": "Von (Monate)",
+        "maxMonths": "Bis (Monate)",
+        "sizeLabel": "Grösse",
+        "sizeLabelHint": "Optional, zum Beispiel 56–62.",
+        "sortOrder": "Reihenfolge",
+        "sortOrderHint": "Position in den Listen, die kleinste zuerst."
+      },
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "editLabel": "{name} bearbeiten",
+      "deleteLabel": "{name} löschen",
+      "editTitle": "«{name}» bearbeiten",
+      "editDescription": "Varianten mit dieser Altersgruppe zeigen die Änderungen sofort nach dem Speichern.",
+      "save": "Speichern",
+      "updated": "Altersgruppe «{name}» gespeichert.",
+      "deleteTitle": "«{name}» löschen?",
+      "deleteWarning": "Die Altersgruppe wird endgültig gelöscht. Varianten, die sie verwenden, haben danach kein Alter mehr.",
+      "deleteConfirm": "Altersgruppe löschen",
+      "deleted": "Altersgruppe «{name}» gelöscht."
     },
     "translation": {
       "languages": "Sprache des Textes",
@@ -537,33 +613,201 @@
     "title": "Kundschaft",
     "caption": "Kundschaft",
     "searchLabel": "Kundin oder Kunde suchen",
-    "searchPlaceholder": "Name, E-Mail, PLZ…",
-    "noList": "Keine Geburtsliste",
-    "footnote": "Die Phase (Schwangerschaft oder Alter des Babys) hilft, die richtigen Tipps und Grössen zur richtigen Zeit zu senden.",
+    "searchPlaceholder": "Name, E-Mail oder Telefon",
     "empty": "Noch keine Kundschaft",
     "noResults": "Niemand gefunden",
-    "noResultsBody": "Versuchen Sie einen anderen Namen, eine andere E-Mail-Adresse oder PLZ.",
-    "segments": {
-      "label": "Kundschaft filtern",
-      "tous": "Alle",
-      "attendent": "Erwarten ein Baby",
-      "liste": "Mit Geburtsliste",
-      "newsletter": "Newsletter-Abos"
-    },
+    "noResultsBody": "Versuchen Sie einen anderen Reiter, Namen, eine andere E-Mail oder Nummer.",
     "columns": {
-      "customer": "Kundschaft",
-      "locality": "Ort",
-      "stage": "Phase",
+      "customer": "Kunde",
+      "email": "E-Mail",
+      "phone": "Telefon",
       "orders": "Bestellungen",
-      "spent": "Total ausgegeben",
-      "list": "Liste",
-      "language": "Sprache"
+      "newsletter": "Newsletter",
+      "language": "Sprache",
+      "status": "Status",
+      "created": "Registriert am",
+      "lastLogin": "Letzte Anmeldung"
     },
-    "stage": {
-      "due": "Termin {date}",
-      "baby": "{months, plural, one {Baby # Monat} other {Baby # Monate}}",
-      "gift": "Geschenk"
-    }
+    "tabs": {
+      "label": "Kunden filtern",
+      "tous": "Alle",
+      "actifs": "Aktiv",
+      "suspendus": "Gesperrt"
+    },
+    "status": {
+      "Active": "Aktiv",
+      "Suspended": "Gesperrt"
+    },
+    "unconfirmed": "E-Mail nicht bestätigt",
+    "noPhone": "Kein Telefon",
+    "subscribed": "Abonniert",
+    "notSubscribed": "Nicht abonniert",
+    "never": "Nie"
+  },
+  "promoCodes": {
+    "title": "Promo-Codes",
+    "new": "+ Neuer Code",
+    "newTitle": "Neuer Promo-Code",
+    "newDescription": "Code und Rabatt sind Pflicht; die Bedingungen sind optional.",
+    "create": "Code erstellen",
+    "created": "Code «{code}» erstellt.",
+    "unknownCategory": "Unbekannte Kategorie",
+    "discountType": {
+      "Percentage": "Prozent",
+      "FixedAmount": "Fester Betrag (CHF)"
+    },
+    "form": {
+      "code": "Code",
+      "codeHint": "Eindeutig, zum Beispiel WILLKOMMEN10. Wird in Grossbuchstaben gespeichert.",
+      "description": "Beschreibung",
+      "optional": "Optional.",
+      "discountType": "Rabattart",
+      "valuePercent": "Rabatt (%)",
+      "valueChf": "Rabatt (CHF)",
+      "maxDiscount": "Maximaler Rabatt (CHF)",
+      "maxDiscountHint": "Optional. Begrenzt den Prozentrabatt.",
+      "rules": "Bedingungen",
+      "minOrder": "Mindestbestellwert (CHF)",
+      "minOrderHint": "Optional.",
+      "category": "Kategorie",
+      "allCategories": "Ganzer Warenkorb",
+      "maxRedemptions": "Einlösungen insgesamt",
+      "maxPerCustomer": "Einlösungen pro Kunde",
+      "noLimitHint": "Leer = unbegrenzt.",
+      "startsAt": "Gültig ab",
+      "startsAtHint": "Leer = sofort.",
+      "endsAt": "Gültig bis",
+      "endsAtHint": "Leer = ohne Ende. Tag inbegriffen.",
+      "firstOrderOnly": "Nur für eine erste Bestellung"
+    },
+    "list": {
+      "caption": "Promo-Codes",
+      "code": "Code",
+      "discount": "Rabatt",
+      "conditions": "Bedingungen",
+      "uses": "Einlösungen",
+      "usesOf": "{count} / {max}",
+      "validity": "Gültigkeit",
+      "status": "Status",
+      "actions": "Aktionen"
+    },
+    "rule": {
+      "minOrder": "Ab {amount}",
+      "maxDiscount": "Höchstens {amount}",
+      "category": "Kategorie: {name}",
+      "perCustomer": "{count, plural, one {#-mal pro Kunde} other {#-mal pro Kunde}}",
+      "firstOrder": "Erste Bestellung",
+      "none": "Keine"
+    },
+    "validity": {
+      "always": "Immer",
+      "from": "Ab {date}",
+      "until": "Bis {date}",
+      "between": "{start} – {end}"
+    },
+    "state": {
+      "active": "Aktiv",
+      "scheduled": "Geplant",
+      "expired": "Abgelaufen",
+      "usedUp": "Aufgebraucht",
+      "inactive": "Inaktiv"
+    },
+    "empty": {
+      "title": "Keine Promo-Codes",
+      "body": "Erstellen Sie einen ersten Code für Ihre Kundinnen und Kunden."
+    },
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "editLabel": "Code {code} bearbeiten",
+    "deleteLabel": "Code {code} löschen",
+    "editTitle": "«{code}» bearbeiten",
+    "editDescription": "Die Änderungen gelten für die nächsten Bestellungen; frühere Bestellungen behalten ihren Rabatt.",
+    "save": "Speichern",
+    "updated": "Code «{code}» gespeichert.",
+    "deleteTitle": "«{code}» löschen?",
+    "deleteWarning": "Der Code wurde nie eingelöst. Er wird endgültig gelöscht und funktioniert im Shop nicht mehr.",
+    "deleteConfirm": "Code löschen",
+    "deleted": "Code «{code}» gelöscht."
+  },
+  "returns": {
+    "title": "Retouren",
+    "searchLabel": "Retoure suchen",
+    "searchPlaceholder": "Retouren-, Bestellnummer oder E-Mail",
+    "tabs": {
+      "label": "Retouren filtern",
+      "a-traiter": "Zu bearbeiten",
+      "approuves": "Genehmigt",
+      "recus": "Erhalten",
+      "termines": "Abgeschlossen",
+      "refuses": "Abgelehnt",
+      "tous": "Alle"
+    },
+    "list": {
+      "caption": "Retouren",
+      "return": "Retoure",
+      "order": "Bestellung",
+      "customer": "Kunde",
+      "resolution": "Lösung",
+      "items": "Artikel",
+      "approvedAmount": "Gewährter Betrag",
+      "createdAt": "Angefragt am",
+      "status": "Status",
+      "actions": "Aktionen"
+    },
+    "status": {
+      "Requested": "Angefragt",
+      "Approved": "Genehmigt",
+      "Rejected": "Abgelehnt",
+      "Received": "Erhalten",
+      "Completed": "Abgeschlossen"
+    },
+    "action": {
+      "Approved": "Genehmigen",
+      "Rejected": "Ablehnen",
+      "Received": "Paket erhalten",
+      "Completed": "Abschliessen"
+    },
+    "resolution": {
+      "Refund": "Rückerstattung",
+      "StoreCredit": "Gutschrift",
+      "Exchange": "Umtausch"
+    },
+    "reason": {
+      "TooSmall": "Zu klein",
+      "TooLarge": "Zu gross",
+      "Damaged": "Beschädigt",
+      "WrongItem": "Falscher Artikel",
+      "NotAsDescribed": "Nicht wie beschrieben",
+      "ChangedMind": "Meinung geändert",
+      "Other": "Anderes"
+    },
+    "open": "Öffnen",
+    "openLabel": "Retoure {number} öffnen",
+    "empty": "Noch keine Retouren.",
+    "noResults": "Keine passende Retoure",
+    "noResultsBody": "Versuchen Sie einen anderen Reiter oder eine andere Suche.",
+    "dialogTitle": "Retoure #{number}",
+    "dialogTitleLoading": "Retoure",
+    "dialogDescription": "Die zurückgesendeten Artikel, der Entscheid des Teams und der nächste Schritt.",
+    "receivedAt": "Erhalten am",
+    "customerComment": "Kommentar der Kundin, des Kunden",
+    "staffNote": "Notiz des Teams",
+    "unknownItem": "Artikel der Bestellung",
+    "quantityOf": "{returned} von {ordered}",
+    "lineTotal": "Zeile: {amount}",
+    "restock": "Wieder an Lager",
+    "noRestock": "Nicht an Lager",
+    "nextStep": "Nächster Schritt",
+    "closed": "Diese Retoure ist abgeschlossen: ihr Status kann sich nicht mehr ändern.",
+    "form": {
+      "status": "Neuer Status",
+      "approvedAmount": "Gewährter Betrag (CHF)",
+      "approvedAmountHint": "Optional. Leer = unverändert.",
+      "staffNote": "Notiz des Teams",
+      "staffNoteHint": "Optional, intern. Leer = unverändert.",
+      "submit": "Schritt speichern"
+    },
+    "updated": "Retoure #{number}: {status}."
   },
   "comingSoon": {
     "title": "Diese Seite kommt bald",

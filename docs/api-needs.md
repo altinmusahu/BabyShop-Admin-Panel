@@ -45,7 +45,12 @@ the cookie (`credentials: 'include'`). For that to work the API needs:
 - `GET /api/admin/dashboard?language=` → today's sales, the trend against the same weekday last week, orders today and to prepare, average basket over N days, active birth lists and new ones this week, sales for the last 7 days (`features/dashboard/api/schemas.ts`).
 - `GET /api/orders/get-total-by-day` (shipped, used by today's sales): add `Policies.Staff`, any signed-in customer can read the shop's daily revenue. It compares `CreatedAt.Date` with the day, so with UTC timestamps orders placed between midnight and 01:00/02:00 Swiss time count for the day before.
 - `GET /api/admin/stock/low?language=` → variants at or under their reorder level, with the number of customers waiting for a stock alert.
+
 - `GET /api/admin/search?q=` → orders, customers and products in one search (the dashboard search box only jumps to an order number or searches customers until then).
+
+## Stock
+
+The Stock screen (`/stock`) uses the shipped `GET /api/stock?language&view=tous|bas|epuises&q&sort=product|available|reorder-asc|desc&page&pageSize` for the list, and per variant `/api/variants/{variantId}/stock`, `/stock/adjustments` and `/stock/movements` behind its "Ajuster" button. Nothing missing.
 
 ## Orders
 
@@ -61,16 +66,28 @@ the cookie (`credentials: 'include'`). For that to work the API needs:
 
 ## Products
 
-The product screens use the shipped `/api/products` routes (list, details, create, variants, multipart images), `/api/variants/{id}/stock`, `/api/brands`, `/api/categories` and `/api/age-ranges`. Still needed (typed in `pending.ts`):
+The product screens use the shipped `/api/products` routes (list, details, create, settings `PUT /api/products/{id}`, `PUT /api/products/{id}/translations/{language}`, variants, multipart images), `/api/variants/{id}/stock`, `/api/brands`, `/api/categories` and `/api/age-ranges` (list, create, `PUT edit-age-range`, `DELETE delete-age-range?id=`; deleting sets the variants' age to none). Still needed:
 
-- `PUT /api/products/{id}` `{ categoryId, brandId, status, vatRate, isOrganic, isFeatured, publishedAt }` → 204. The settings dialog; the texts are not part of it.
-- `PUT /api/products/{id}/translations/{language}` `{ name, description, metaTitle, metaDescription }` → 204. Replaces that language, or adds it when the product has none yet (the "Traduire" button).
 - No route deletes a product, a variant or an image, or changes a variant or a variant's reorder level.
 - `DELETE /api/categories/delete-category` (shipped): it removes the translations but not the `Category` row, and does not check whether products still use the category.
 
+## Returns
+
+The returns screen (`/retours`) lists with the shipped `GET /api/returns/all_returns?status&q&page&pageSize`, opens a return with `GET /api/returns/{id}` and `GET /api/orders/{id}` (product names, customer), and moves it on with `PUT /api/returns/{id}/status` (Staff).
+
+- `ReturnRequest.UpdateStatus` accepts any status until Completed or Rejected (e.g. Requested → Completed). The screen offers only the next steps (Requested → Approved/Rejected → Received → Completed); the API could enforce the same.
+
+## Promo codes
+
+The promo codes screen (`/codes-promo`) uses the shipped `GET /api/coupons`, `POST /api/coupons`, `PUT /api/coupons/edit-coupon` and `DELETE /api/coupons/delete-coupon?id=` (Staff). `POST /api/coupons/validate` is for the shop's basket and is not used here.
+
+- `EditCoupon` (`CouponRepository`): `MaxRedemptionsPerCustomer` is never written, so a change to it is lost. It also skips what `CreateCoupon` checks (code trimmed and upper-cased, unique, value 0–100 for a percentage, category exists) and answers 204 for an unknown id.
+- `DELETE delete-coupon` on a used code: `CouponRedemptions` restricts the delete and `ExecuteDeleteAsync` throws a raw `PostgresException`, so the API answers 500. The screen only offers "Supprimer" on unused codes; the API should answer 400 with a reason.
+- No route sets `IsActive`: a code cannot be paused, only edited or deleted.
+
 ## Customers
 
-- `GET /api/admin/customers?segment=tous|attendent|liste|newsletter&q&sort=name|orders|spent-asc|desc&page&pageSize` → name, e-mail, postal code, city, stage (`due` + date, `baby` + months, `gift`), order count, total spent, birth list progress (0–1 or `null`), language. The API has no user list today.
+The customers screen (`/clients`) uses the shipped `GET /api/users?role=Customer&status=Active|Suspended&q&sort=name|email|created|lastlogin-asc|desc&page&pageSize`. Missing from it, for later: the family's stage (due date, baby's age), city, total spent and birth list progress, and sorting by order count.
 
 ## Cookie and CORS
 

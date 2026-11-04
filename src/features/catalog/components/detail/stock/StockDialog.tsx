@@ -9,7 +9,8 @@ import { StockMovements } from './StockMovements';
 
 type StockDialogProps = {
   productId: string;
-  variant: Variant;
+  /** What the dialog shows of the variant; the product page and the Stock screen both have it. */
+  variant: Pick<Variant, 'id' | 'barcode' | 'size' | 'color'>;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };

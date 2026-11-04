@@ -40,7 +40,11 @@
     "integer": "Saisissez un nombre entier, par exemple 250.",
     "positive": "Saisissez un nombre plus grand que 0.",
     "notEnoughStock": "Il n’y a pas autant de pièces en stock.",
-    "noChange": "C’est déjà la quantité en stock."
+    "noChange": "C’est déjà la quantité en stock.",
+    "ageOrder": "Doit être égal ou supérieur au mois de début.",
+    "couponCode": "Lettres, chiffres, tirets et soulignés, sans espace.",
+    "percentMax": "Un pourcentage ne peut pas dépasser 100.",
+    "dateOrder": "La date de fin doit suivre la date de début."
   },
   "languages": {
     "fr": "Français",
@@ -62,6 +66,7 @@
     "products": "Produits",
     "categories": "Catégories",
     "brands": "Marques",
+    "ages": "Tranches d’âge",
     "stock": "Stock",
     "customers": "Clients",
     "birthLists": "Listes de naissance",
@@ -81,7 +86,8 @@
       "journal": "{count}",
       "settings": "{count}",
       "categories": "{count}",
-      "brands": "{count}"
+      "brands": "{count}",
+      "ages": "{count}"
     }
   },
   "user": {
@@ -136,7 +142,31 @@
   "stock": {
     "remaining": "{count, plural, one {# restant} other {# restants}}",
     "soldOut": "Épuisé · {alerts, plural, one {# alerte} other {# alertes}}",
-    "noneWithAlerts": "0 · {alerts, plural, one {# alerte} other {# alertes}}"
+    "noneWithAlerts": "0 · {alerts, plural, one {# alerte} other {# alertes}}",
+    "list": {
+      "title": "Stock",
+      "views": {
+        "label": "Afficher",
+        "tous": "Tous",
+        "bas": "Stock bas",
+        "epuises": "Épuisés"
+      },
+      "searchLabel": "Rechercher dans le stock",
+      "searchPlaceholder": "Produit ou code-barres",
+      "caption": "Stock par variante",
+      "product": "Produit",
+      "barcode": "Code-barres",
+      "onHand": "En stock",
+      "reserved": "Réservé",
+      "available": "Disponible",
+      "reorderLevel": "Seuil de commande",
+      "actions": "Actions",
+      "adjust": "Ajuster",
+      "adjustLabel": "Ajuster le stock de {variant}",
+      "empty": "Aucune variante pour l’instant.",
+      "noResults": "Aucune variante ne correspond",
+      "noResultsBody": "Essayez un autre onglet ou une autre recherche."
+    }
   },
   "orders": {
     "title": "Commandes",
@@ -282,6 +312,52 @@
       "Active": "En ligne",
       "Draft": "Brouillon",
       "Archived": "Archivé"
+    },
+    "ages": {
+      "title": "Tranches d’âge",
+      "new": "+ Nouvelle tranche d’âge",
+      "newTitle": "Nouvelle tranche d’âge",
+      "newDescription": "Le code et les mois sont obligatoires ; le libellé et la taille sont facultatifs.",
+      "create": "Créer la tranche d’âge",
+      "created": "Tranche d’âge « {name} » créée.",
+      "list": {
+        "caption": "Tranches d’âge",
+        "code": "Code",
+        "label": "Libellé",
+        "months": "Âge",
+        "monthsRange": "{min}–{max} mois",
+        "sizeLabel": "Taille",
+        "sortOrder": "Ordre",
+        "actions": "Actions"
+      },
+      "empty": {
+        "title": "Aucune tranche d’âge",
+        "body": "Créez la première tranche d’âge pour la rattacher aux variantes."
+      },
+      "form": {
+        "code": "Code",
+        "codeHint": "Unique, par exemple 0-3M.",
+        "label": "Libellé",
+        "optional": "Facultatif.",
+        "minMonths": "De (mois)",
+        "maxMonths": "À (mois)",
+        "sizeLabel": "Taille",
+        "sizeLabelHint": "Facultatif, par exemple 56–62.",
+        "sortOrder": "Ordre",
+        "sortOrderHint": "Position dans les listes, la plus petite en premier."
+      },
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "editLabel": "Modifier {name}",
+      "deleteLabel": "Supprimer {name}",
+      "editTitle": "Modifier « {name} »",
+      "editDescription": "Les variantes qui utilisent cette tranche d’âge affichent les changements dès l’enregistrement.",
+      "save": "Enregistrer",
+      "updated": "Tranche d’âge « {name} » enregistrée.",
+      "deleteTitle": "Supprimer « {name} » ?",
+      "deleteWarning": "La tranche d’âge sera supprimée définitivement. Les variantes qui l’utilisent n’auront plus d’âge.",
+      "deleteConfirm": "Supprimer la tranche d’âge",
+      "deleted": "Tranche d’âge « {name} » supprimée."
     },
     "translation": {
       "languages": "Langue du texte",
@@ -537,33 +613,201 @@
     "title": "Clients",
     "caption": "Clients",
     "searchLabel": "Rechercher un client",
-    "searchPlaceholder": "Nom, e-mail, NPA…",
-    "noList": "Pas de liste de naissance",
-    "footnote": "L’étape (grossesse ou âge de bébé) permet d’envoyer les bons conseils et les bonnes tailles au bon moment.",
+    "searchPlaceholder": "Nom, e-mail ou téléphone",
     "empty": "Aucun client pour l’instant",
     "noResults": "Aucun client trouvé",
-    "noResultsBody": "Essayez un autre nom, une autre adresse ou un autre NPA.",
-    "segments": {
-      "label": "Filtrer les clients",
-      "tous": "Tous",
-      "attendent": "Attendent un bébé",
-      "liste": "Avec liste de naissance",
-      "newsletter": "Abonnés newsletter"
-    },
+    "noResultsBody": "Essayez un autre onglet, nom, e-mail ou numéro.",
     "columns": {
       "customer": "Client",
-      "locality": "Localité",
-      "stage": "Étape",
+      "email": "E-mail",
+      "phone": "Téléphone",
       "orders": "Commandes",
-      "spent": "Total dépensé",
-      "list": "Liste",
-      "language": "Langue"
+      "newsletter": "Newsletter",
+      "language": "Langue",
+      "status": "Statut",
+      "created": "Inscrit le",
+      "lastLogin": "Dernière connexion"
     },
-    "stage": {
-      "due": "Terme {date}",
-      "baby": "Bébé {months} mois",
-      "gift": "Cadeau"
-    }
+    "tabs": {
+      "label": "Filtrer les clients",
+      "tous": "Tous",
+      "actifs": "Actifs",
+      "suspendus": "Suspendus"
+    },
+    "status": {
+      "Active": "Actif",
+      "Suspended": "Suspendu"
+    },
+    "unconfirmed": "E-mail non confirmé",
+    "noPhone": "Pas de téléphone",
+    "subscribed": "Abonné",
+    "notSubscribed": "Pas abonné",
+    "never": "Jamais"
+  },
+  "promoCodes": {
+    "title": "Codes promo",
+    "new": "+ Nouveau code",
+    "newTitle": "Nouveau code promo",
+    "newDescription": "Le code et la réduction sont obligatoires ; les conditions sont facultatives.",
+    "create": "Créer le code",
+    "created": "Code « {code} » créé.",
+    "unknownCategory": "Catégorie inconnue",
+    "discountType": {
+      "Percentage": "Pourcentage",
+      "FixedAmount": "Montant fixe (CHF)"
+    },
+    "form": {
+      "code": "Code",
+      "codeHint": "Unique, par exemple BIENVENUE10. Enregistré en majuscules.",
+      "description": "Description",
+      "optional": "Facultatif.",
+      "discountType": "Type de réduction",
+      "valuePercent": "Réduction (%)",
+      "valueChf": "Réduction (CHF)",
+      "maxDiscount": "Réduction maximale (CHF)",
+      "maxDiscountHint": "Facultatif. Plafonne la réduction en pourcentage.",
+      "rules": "Conditions",
+      "minOrder": "Commande minimale (CHF)",
+      "minOrderHint": "Facultatif.",
+      "category": "Catégorie",
+      "allCategories": "Tout le panier",
+      "maxRedemptions": "Utilisations au total",
+      "maxPerCustomer": "Utilisations par client",
+      "noLimitHint": "Vide = sans limite.",
+      "startsAt": "Valable dès le",
+      "startsAtHint": "Vide = tout de suite.",
+      "endsAt": "Valable jusqu’au",
+      "endsAtHint": "Vide = sans fin. Jour compris.",
+      "firstOrderOnly": "Seulement pour une première commande"
+    },
+    "list": {
+      "caption": "Codes promo",
+      "code": "Code",
+      "discount": "Réduction",
+      "conditions": "Conditions",
+      "uses": "Utilisations",
+      "usesOf": "{count} / {max}",
+      "validity": "Validité",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "rule": {
+      "minOrder": "Dès {amount}",
+      "maxDiscount": "Au plus {amount}",
+      "category": "Catégorie : {name}",
+      "perCustomer": "{count, plural, one {# fois par client} other {# fois par client}}",
+      "firstOrder": "Première commande",
+      "none": "Aucune"
+    },
+    "validity": {
+      "always": "Toujours",
+      "from": "Dès le {date}",
+      "until": "Jusqu’au {date}",
+      "between": "{start} – {end}"
+    },
+    "state": {
+      "active": "Actif",
+      "scheduled": "Programmé",
+      "expired": "Expiré",
+      "usedUp": "Épuisé",
+      "inactive": "Inactif"
+    },
+    "empty": {
+      "title": "Aucun code promo",
+      "body": "Créez un premier code pour l’offrir à vos clientes et clients."
+    },
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "editLabel": "Modifier le code {code}",
+    "deleteLabel": "Supprimer le code {code}",
+    "editTitle": "Modifier « {code} »",
+    "editDescription": "Les changements valent pour les prochaines commandes ; les commandes passées gardent leur réduction.",
+    "save": "Enregistrer",
+    "updated": "Code « {code} » enregistré.",
+    "deleteTitle": "Supprimer « {code} » ?",
+    "deleteWarning": "Le code n’a jamais été utilisé. Il sera supprimé définitivement et ne marchera plus dans la boutique.",
+    "deleteConfirm": "Supprimer le code",
+    "deleted": "Code « {code} » supprimé."
+  },
+  "returns": {
+    "title": "Retours",
+    "searchLabel": "Rechercher un retour",
+    "searchPlaceholder": "N° de retour, de commande ou e-mail",
+    "tabs": {
+      "label": "Filtrer les retours",
+      "a-traiter": "À traiter",
+      "approuves": "Approuvés",
+      "recus": "Reçus",
+      "termines": "Terminés",
+      "refuses": "Refusés",
+      "tous": "Tous"
+    },
+    "list": {
+      "caption": "Retours",
+      "return": "Retour",
+      "order": "Commande",
+      "customer": "Client",
+      "resolution": "Solution",
+      "items": "Articles",
+      "approvedAmount": "Montant accordé",
+      "createdAt": "Demandé le",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "status": {
+      "Requested": "Demandé",
+      "Approved": "Approuvé",
+      "Rejected": "Refusé",
+      "Received": "Reçu",
+      "Completed": "Terminé"
+    },
+    "action": {
+      "Approved": "Approuver",
+      "Rejected": "Refuser",
+      "Received": "Colis reçu",
+      "Completed": "Terminer"
+    },
+    "resolution": {
+      "Refund": "Remboursement",
+      "StoreCredit": "Avoir",
+      "Exchange": "Échange"
+    },
+    "reason": {
+      "TooSmall": "Trop petit",
+      "TooLarge": "Trop grand",
+      "Damaged": "Abîmé",
+      "WrongItem": "Mauvais article",
+      "NotAsDescribed": "Pas conforme à la description",
+      "ChangedMind": "Changement d’avis",
+      "Other": "Autre"
+    },
+    "open": "Ouvrir",
+    "openLabel": "Ouvrir le retour {number}",
+    "empty": "Aucun retour pour l’instant.",
+    "noResults": "Aucun retour ne correspond",
+    "noResultsBody": "Essayez un autre onglet ou une autre recherche.",
+    "dialogTitle": "Retour #{number}",
+    "dialogTitleLoading": "Retour",
+    "dialogDescription": "Les articles renvoyés, la décision de l’équipe et l’étape suivante.",
+    "receivedAt": "Reçu le",
+    "customerComment": "Commentaire du client",
+    "staffNote": "Note de l’équipe",
+    "unknownItem": "Article de la commande",
+    "quantityOf": "{returned} sur {ordered}",
+    "lineTotal": "Ligne : {amount}",
+    "restock": "Remis en stock",
+    "noRestock": "Pas remis en stock",
+    "nextStep": "Étape suivante",
+    "closed": "Ce retour est clos : son statut ne peut plus changer.",
+    "form": {
+      "status": "Nouveau statut",
+      "approvedAmount": "Montant accordé (CHF)",
+      "approvedAmountHint": "Facultatif. Vide = inchangé.",
+      "staffNote": "Note de l’équipe",
+      "staffNoteHint": "Facultatif, interne. Vide = inchangée.",
+      "submit": "Enregistrer l’étape"
+    },
+    "updated": "Retour #{number} : {status}."
   },
   "comingSoon": {
     "title": "Cet écran arrive bientôt",

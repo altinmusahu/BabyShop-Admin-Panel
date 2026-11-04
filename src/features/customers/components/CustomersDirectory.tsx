@@ -3,17 +3,17 @@ import { useTranslations } from 'use-intl';
 import { toSortParam, toSorting } from '@/shared/lib/sortParam';
 import { Card, ErrorNotice, FilterTabs, Pagination, SearchField, Skeleton } from '@/shared/ui';
 import { customersQueries } from '../api/queries';
-import { customerSegments } from '../api/schemas';
+import { customerStatusTabs } from '../api/schemas';
 import { useCustomersParams } from '../hooks/useCustomersParams';
 import { CustomersTable } from './CustomersTable';
 
-/** Segments and search on one line, the list, and why the stage matters. */
+/** Status tabs and search on one line, the list, the pages. Staff and admins are not listed. */
 export function CustomersDirectory() {
   const t = useTranslations('customers');
   const [params, setParams, hrefFor] = useCustomersParams();
   const customers = useQuery({
     ...customersQueries.list({
-      segment: params.segment,
+      status: params.statut,
       q: params.q,
       sort: params.tri,
       page: params.page,
@@ -25,12 +25,12 @@ export function CustomersDirectory() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <FilterTabs
-          label={t('segments.label')}
-          current={params.segment}
-          tabs={customerSegments.map((segment) => ({
-            value: segment,
-            label: t(`segments.${segment}`),
-            href: hrefFor({ segment }),
+          label={t('tabs.label')}
+          current={params.statut}
+          tabs={customerStatusTabs.map((statut) => ({
+            value: statut,
+            label: t(`tabs.${statut}`),
+            href: hrefFor({ statut }),
           }))}
         />
         <SearchField
@@ -55,7 +55,7 @@ export function CustomersDirectory() {
             onSort={(sorting) => {
               setParams({ tri: toSortParam(sorting) });
             }}
-            searched={params.q !== '' || params.segment !== 'tous'}
+            searched={params.q !== '' || params.statut !== 'tous'}
           />
         )}
       </Card>
@@ -66,7 +66,6 @@ export function CustomersDirectory() {
           hrefFor={(page) => hrefFor({ page })}
         />
       )}
-      <p className="text-ui text-encre/80">{t('footnote')}</p>
     </div>
   );
 }

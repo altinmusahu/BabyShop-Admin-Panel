@@ -1,9 +1,13 @@
 import { z } from 'zod';
-import type { ProductSettingsInput, ProductTranslationInput } from '@/shared/api/pending';
 import type { Locale } from '@/shared/i18n/config';
 import { shopDay } from '@/shared/lib/dates';
 import { chfAmount, optionalText, requiredText } from '@/shared/lib/validation';
-import type { NewProduct, NewVariant } from '../api/mutations';
+import type {
+  NewProduct,
+  NewVariant,
+  ProductSettingsInput,
+  ProductTranslationInput,
+} from '../api/mutations';
 import type { ProductDetail, ProductStatus } from '../api/schemas';
 import { imageFile, PRODUCT_IMAGE_MAX_MB } from '../lib/imageFile';
 import {

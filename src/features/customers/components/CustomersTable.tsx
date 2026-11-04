@@ -28,6 +28,7 @@ export function CustomersTable({ customers, sorting, onSort, searched }: Custome
   return (
     <DataTable
       table={table}
+      minWidthClass="min-w-[64rem]"
       caption={t('caption')}
       empty={
         <EmptyState

@@ -17,6 +17,10 @@ export const formMessageKeys = [
   'noChange',
   'fileType',
   'fileSize',
+  'ageOrder',
+  'couponCode',
+  'percentMax',
+  'dateOrder',
 ] as const;
 export type FormMessageKey = (typeof formMessageKeys)[number];
 

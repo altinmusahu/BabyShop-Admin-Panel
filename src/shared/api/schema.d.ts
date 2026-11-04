@@ -55,6 +55,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/age-ranges/delete-age-range": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query: {
+                    id: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/age-ranges/edit-age-range": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["EditAgeRangeRequestDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/login": {
         parameters: {
             query?: never;
@@ -628,6 +700,78 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coupons/delete-coupon": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: {
+            parameters: {
+                query: {
+                    id: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/coupons/edit-coupon": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["EditCouponRequestDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1503,7 +1647,30 @@ export interface paths {
                 };
             };
         };
-        put?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateProductRequestDto"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         post?: never;
         delete?: never;
         options?: never;
@@ -1549,6 +1716,46 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/products/{id}/translations/{language}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                    language: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpsertProductTranslationRequestDto"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1944,6 +2151,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/returns/all_returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    q?: string;
+                    status?: components["schemas"]["ReturnStatus"];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/reviews": {
         parameters: {
             query?: never;
@@ -2204,6 +2449,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    language: string;
+                    page?: number;
+                    pageSize?: number;
+                    q?: string;
+                    sort?: string;
+                    view?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/suppliers": {
         parameters: {
             query?: never;
@@ -2345,6 +2630,46 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    q?: string;
+                    role?: components["schemas"]["UserRole"];
+                    sort?: string;
+                    status?: components["schemas"]["UserStatus"];
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3352,6 +3677,43 @@ export interface components {
         };
         /** @enum {string} */
         DiscountType: "Percentage" | "FixedAmount";
+        EditAgeRangeRequestDto: {
+            code?: string | null;
+            /** Format: uuid */
+            id?: string;
+            label?: string | null;
+            /** Format: int32 */
+            maxMonths?: number;
+            /** Format: int32 */
+            minMonths?: number;
+            sizeLabel?: string | null;
+            /** Format: int32 */
+            sortOrder?: number;
+        };
+        EditCouponRequestDto: {
+            /** Format: uuid */
+            categoryId?: string | null;
+            code?: string | null;
+            description?: string | null;
+            discountType?: components["schemas"]["DiscountType"];
+            /** Format: date-time */
+            endsAt?: string | null;
+            firstOrderOnly?: boolean;
+            /** Format: uuid */
+            id?: string;
+            /** Format: double */
+            maxDiscountAmount?: number | null;
+            /** Format: int32 */
+            maxRedemptions?: number | null;
+            /** Format: int32 */
+            maxRedemptionsPerCustomer?: number | null;
+            /** Format: double */
+            minOrderAmount?: number | null;
+            /** Format: date-time */
+            startsAt?: string | null;
+            /** Format: double */
+            value?: number;
+        };
         /** @enum {string} */
         FileFolder: "ProductImages" | "CategoryImages" | "BrandLogos" | "UserDocuments";
         /** @enum {string} */
@@ -3475,6 +3837,19 @@ export interface components {
             providerStatus?: string | null;
             status?: components["schemas"]["PaymentStatus"];
         };
+        UpdateProductRequestDto: {
+            /** Format: uuid */
+            brandId?: string;
+            /** Format: uuid */
+            categoryId?: string;
+            isFeatured?: boolean;
+            isOrganic?: boolean;
+            /** Format: date-time */
+            publishedAt?: string | null;
+            status?: string | null;
+            /** Format: double */
+            vatRate?: number;
+        };
         UpdateReturnStatusRequestDto: {
             /** Format: double */
             approvedAmount?: number | null;
@@ -3484,10 +3859,18 @@ export interface components {
         UpdateShipmentStatusRequestDto: {
             status?: components["schemas"]["ShipmentStatus"];
         };
+        UpsertProductTranslationRequestDto: {
+            description?: string | null;
+            metaDescription?: string | null;
+            metaTitle?: string | null;
+            name?: string | null;
+        };
         /** @enum {string} */
         UserDocumentType: "PregnancyCertificate" | "BirthCertificate" | "Other";
         /** @enum {string} */
         UserRole: "Customer" | "Staff" | "Admin";
+        /** @enum {string} */
+        UserStatus: "Active" | "Suspended";
         ValidateCouponRequestDto: {
             code?: string | null;
             email?: string | null;

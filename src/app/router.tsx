@@ -64,6 +64,12 @@ export const router = createBrowserRouter([
                 },
               },
               {
+                path: 'produits/ages',
+                lazy: {
+                  Component: async () => (await import('./routes/products/AgesPage')).AgesPage,
+                },
+              },
+              {
                 path: 'produits/nouveau',
                 lazy: {
                   Component: async () =>
@@ -81,6 +87,24 @@ export const router = createBrowserRouter([
                 path: 'clients',
                 lazy: {
                   Component: async () => (await import('./routes/CustomersPage')).CustomersPage,
+                },
+              },
+              {
+                path: 'stock',
+                lazy: {
+                  Component: async () => (await import('./routes/StockPage')).StockPage,
+                },
+              },
+              {
+                path: 'codes-promo',
+                lazy: {
+                  Component: async () => (await import('./routes/PromoCodesPage')).PromoCodesPage,
+                },
+              },
+              {
+                path: 'retours',
+                lazy: {
+                  Component: async () => (await import('./routes/ReturnsPage')).ReturnsPage,
                 },
               },
               ...comingSoonRoutes.staff,

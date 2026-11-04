@@ -40,7 +40,11 @@
     "integer": "Inserisci un numero intero, ad esempio 250.",
     "positive": "Inserisci un numero maggiore di 0.",
     "notEnoughStock": "Non ci sono così tanti pezzi in magazzino.",
-    "noChange": "È già la quantità in magazzino."
+    "noChange": "È già la quantità in magazzino.",
+    "ageOrder": "Deve essere uguale o maggiore del mese iniziale.",
+    "couponCode": "Lettere, cifre, trattini e trattini bassi, senza spazi.",
+    "percentMax": "Una percentuale non può superare 100.",
+    "dateOrder": "La data di fine deve seguire quella di inizio."
   },
   "languages": {
     "fr": "Francese",
@@ -62,6 +66,7 @@
     "products": "Prodotti",
     "categories": "Categorie",
     "brands": "Marche",
+    "ages": "Fasce d’età",
     "stock": "Magazzino",
     "customers": "Clienti",
     "birthLists": "Liste nascita",
@@ -81,7 +86,8 @@
       "journal": "{count}",
       "settings": "{count}",
       "categories": "{count}",
-      "brands": "{count}"
+      "brands": "{count}",
+      "ages": "{count}"
     }
   },
   "user": {
@@ -136,7 +142,31 @@
   "stock": {
     "remaining": "{count, plural, one {# rimasto} other {# rimasti}}",
     "soldOut": "Esaurito · {alerts, plural, one {# avviso} other {# avvisi}}",
-    "noneWithAlerts": "0 · {alerts, plural, one {# avviso} other {# avvisi}}"
+    "noneWithAlerts": "0 · {alerts, plural, one {# avviso} other {# avvisi}}",
+    "list": {
+      "title": "Magazzino",
+      "views": {
+        "label": "Mostra",
+        "tous": "Tutti",
+        "bas": "Scorte basse",
+        "epuises": "Esauriti"
+      },
+      "searchLabel": "Cerca nel magazzino",
+      "searchPlaceholder": "Prodotto o codice a barre",
+      "caption": "Scorte per variante",
+      "product": "Prodotto",
+      "barcode": "Codice a barre",
+      "onHand": "In magazzino",
+      "reserved": "Riservato",
+      "available": "Disponibile",
+      "reorderLevel": "Soglia di riordino",
+      "actions": "Azioni",
+      "adjust": "Regola",
+      "adjustLabel": "Regola le scorte di {variant}",
+      "empty": "Ancora nessuna variante.",
+      "noResults": "Nessuna variante corrispondente",
+      "noResultsBody": "Prova un’altra scheda o un’altra ricerca."
+    }
   },
   "orders": {
     "title": "Ordini",
@@ -282,6 +312,52 @@
       "Active": "Online",
       "Draft": "Bozza",
       "Archived": "Archiviato"
+    },
+    "ages": {
+      "title": "Fasce d’età",
+      "new": "+ Nuova fascia d’età",
+      "newTitle": "Nuova fascia d’età",
+      "newDescription": "Il codice e i mesi sono obbligatori; l’etichetta e la taglia sono facoltative.",
+      "create": "Crea la fascia d’età",
+      "created": "Fascia d’età «{name}» creata.",
+      "list": {
+        "caption": "Fasce d’età",
+        "code": "Codice",
+        "label": "Etichetta",
+        "months": "Età",
+        "monthsRange": "{min}–{max} mesi",
+        "sizeLabel": "Taglia",
+        "sortOrder": "Ordine",
+        "actions": "Azioni"
+      },
+      "empty": {
+        "title": "Nessuna fascia d’età",
+        "body": "Crea la prima fascia d’età per collegarla alle varianti."
+      },
+      "form": {
+        "code": "Codice",
+        "codeHint": "Unico, per esempio 0-3M.",
+        "label": "Etichetta",
+        "optional": "Facoltativo.",
+        "minMonths": "Da (mesi)",
+        "maxMonths": "A (mesi)",
+        "sizeLabel": "Taglia",
+        "sizeLabelHint": "Facoltativo, per esempio 56–62.",
+        "sortOrder": "Ordine",
+        "sortOrderHint": "Posizione negli elenchi, la più piccola per prima."
+      },
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "editLabel": "Modifica {name}",
+      "deleteLabel": "Elimina {name}",
+      "editTitle": "Modifica «{name}»",
+      "editDescription": "Le varianti che usano questa fascia d’età mostrano le modifiche appena salvi.",
+      "save": "Salva",
+      "updated": "Fascia d’età «{name}» salvata.",
+      "deleteTitle": "Eliminare «{name}»?",
+      "deleteWarning": "La fascia d’età sarà eliminata definitivamente. Le varianti che la usano non avranno più un’età.",
+      "deleteConfirm": "Elimina la fascia d’età",
+      "deleted": "Fascia d’età «{name}» eliminata."
     },
     "translation": {
       "languages": "Lingua del testo",
@@ -537,33 +613,201 @@
     "title": "Clienti",
     "caption": "Clienti",
     "searchLabel": "Cerca un cliente",
-    "searchPlaceholder": "Nome, e-mail, NPA…",
-    "noList": "Nessuna lista nascita",
-    "footnote": "La fase (gravidanza o età del bebè) permette di inviare i consigli giusti e le taglie giuste al momento giusto.",
+    "searchPlaceholder": "Nome, e-mail o telefono",
     "empty": "Ancora nessun cliente",
     "noResults": "Nessun cliente trovato",
-    "noResultsBody": "Prova un altro nome, un'altra e-mail o un altro NPA.",
-    "segments": {
-      "label": "Filtra i clienti",
-      "tous": "Tutti",
-      "attendent": "Aspettano un bebè",
-      "liste": "Con lista nascita",
-      "newsletter": "Iscritti alla newsletter"
-    },
+    "noResultsBody": "Prova un’altra scheda, un altro nome, e-mail o numero.",
     "columns": {
       "customer": "Cliente",
-      "locality": "Località",
-      "stage": "Fase",
+      "email": "E-mail",
+      "phone": "Telefono",
       "orders": "Ordini",
-      "spent": "Totale speso",
-      "list": "Lista",
-      "language": "Lingua"
+      "newsletter": "Newsletter",
+      "language": "Lingua",
+      "status": "Stato",
+      "created": "Iscritto il",
+      "lastLogin": "Ultimo accesso"
     },
-    "stage": {
-      "due": "Termine {date}",
-      "baby": "{months, plural, one {Bebè # mese} other {Bebè # mesi}}",
-      "gift": "Regalo"
-    }
+    "tabs": {
+      "label": "Filtra i clienti",
+      "tous": "Tutti",
+      "actifs": "Attivi",
+      "suspendus": "Sospesi"
+    },
+    "status": {
+      "Active": "Attivo",
+      "Suspended": "Sospeso"
+    },
+    "unconfirmed": "E-mail non confermata",
+    "noPhone": "Nessun telefono",
+    "subscribed": "Iscritto",
+    "notSubscribed": "Non iscritto",
+    "never": "Mai"
+  },
+  "promoCodes": {
+    "title": "Codici promo",
+    "new": "+ Nuovo codice",
+    "newTitle": "Nuovo codice promo",
+    "newDescription": "Il codice e lo sconto sono obbligatori; le condizioni sono facoltative.",
+    "create": "Crea il codice",
+    "created": "Codice «{code}» creato.",
+    "unknownCategory": "Categoria sconosciuta",
+    "discountType": {
+      "Percentage": "Percentuale",
+      "FixedAmount": "Importo fisso (CHF)"
+    },
+    "form": {
+      "code": "Codice",
+      "codeHint": "Unico, per esempio BENVENUTO10. Salvato in maiuscolo.",
+      "description": "Descrizione",
+      "optional": "Facoltativo.",
+      "discountType": "Tipo di sconto",
+      "valuePercent": "Sconto (%)",
+      "valueChf": "Sconto (CHF)",
+      "maxDiscount": "Sconto massimo (CHF)",
+      "maxDiscountHint": "Facoltativo. Limita lo sconto in percentuale.",
+      "rules": "Condizioni",
+      "minOrder": "Ordine minimo (CHF)",
+      "minOrderHint": "Facoltativo.",
+      "category": "Categoria",
+      "allCategories": "Tutto il carrello",
+      "maxRedemptions": "Utilizzi in totale",
+      "maxPerCustomer": "Utilizzi per cliente",
+      "noLimitHint": "Vuoto = senza limite.",
+      "startsAt": "Valido dal",
+      "startsAtHint": "Vuoto = subito.",
+      "endsAt": "Valido fino al",
+      "endsAtHint": "Vuoto = senza fine. Giorno incluso.",
+      "firstOrderOnly": "Solo per un primo ordine"
+    },
+    "list": {
+      "caption": "Codici promo",
+      "code": "Codice",
+      "discount": "Sconto",
+      "conditions": "Condizioni",
+      "uses": "Utilizzi",
+      "usesOf": "{count} / {max}",
+      "validity": "Validità",
+      "status": "Stato",
+      "actions": "Azioni"
+    },
+    "rule": {
+      "minOrder": "Da {amount}",
+      "maxDiscount": "Al massimo {amount}",
+      "category": "Categoria: {name}",
+      "perCustomer": "{count, plural, one {# volta per cliente} other {# volte per cliente}}",
+      "firstOrder": "Primo ordine",
+      "none": "Nessuna"
+    },
+    "validity": {
+      "always": "Sempre",
+      "from": "Dal {date}",
+      "until": "Fino al {date}",
+      "between": "{start} – {end}"
+    },
+    "state": {
+      "active": "Attivo",
+      "scheduled": "Programmato",
+      "expired": "Scaduto",
+      "usedUp": "Esaurito",
+      "inactive": "Inattivo"
+    },
+    "empty": {
+      "title": "Nessun codice promo",
+      "body": "Crea un primo codice da offrire alle tue clienti e ai tuoi clienti."
+    },
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "editLabel": "Modifica il codice {code}",
+    "deleteLabel": "Elimina il codice {code}",
+    "editTitle": "Modifica «{code}»",
+    "editDescription": "Le modifiche valgono per i prossimi ordini; gli ordini passati mantengono il loro sconto.",
+    "save": "Salva",
+    "updated": "Codice «{code}» salvato.",
+    "deleteTitle": "Eliminare «{code}»?",
+    "deleteWarning": "Il codice non è mai stato usato. Sarà eliminato definitivamente e non funzionerà più nel negozio.",
+    "deleteConfirm": "Elimina il codice",
+    "deleted": "Codice «{code}» eliminato."
+  },
+  "returns": {
+    "title": "Resi",
+    "searchLabel": "Cerca un reso",
+    "searchPlaceholder": "N. di reso, di ordine o e-mail",
+    "tabs": {
+      "label": "Filtra i resi",
+      "a-traiter": "Da gestire",
+      "approuves": "Approvati",
+      "recus": "Ricevuti",
+      "termines": "Conclusi",
+      "refuses": "Rifiutati",
+      "tous": "Tutti"
+    },
+    "list": {
+      "caption": "Resi",
+      "return": "Reso",
+      "order": "Ordine",
+      "customer": "Cliente",
+      "resolution": "Soluzione",
+      "items": "Articoli",
+      "approvedAmount": "Importo concesso",
+      "createdAt": "Richiesto il",
+      "status": "Stato",
+      "actions": "Azioni"
+    },
+    "status": {
+      "Requested": "Richiesto",
+      "Approved": "Approvato",
+      "Rejected": "Rifiutato",
+      "Received": "Ricevuto",
+      "Completed": "Concluso"
+    },
+    "action": {
+      "Approved": "Approva",
+      "Rejected": "Rifiuta",
+      "Received": "Pacco ricevuto",
+      "Completed": "Concludi"
+    },
+    "resolution": {
+      "Refund": "Rimborso",
+      "StoreCredit": "Buono",
+      "Exchange": "Cambio"
+    },
+    "reason": {
+      "TooSmall": "Troppo piccolo",
+      "TooLarge": "Troppo grande",
+      "Damaged": "Danneggiato",
+      "WrongItem": "Articolo sbagliato",
+      "NotAsDescribed": "Non conforme alla descrizione",
+      "ChangedMind": "Ripensamento",
+      "Other": "Altro"
+    },
+    "open": "Apri",
+    "openLabel": "Apri il reso {number}",
+    "empty": "Ancora nessun reso.",
+    "noResults": "Nessun reso corrispondente",
+    "noResultsBody": "Prova un’altra scheda o un’altra ricerca.",
+    "dialogTitle": "Reso #{number}",
+    "dialogTitleLoading": "Reso",
+    "dialogDescription": "Gli articoli rispediti, la decisione del team e il passo successivo.",
+    "receivedAt": "Ricevuto il",
+    "customerComment": "Commento del cliente",
+    "staffNote": "Nota del team",
+    "unknownItem": "Articolo dell’ordine",
+    "quantityOf": "{returned} su {ordered}",
+    "lineTotal": "Riga: {amount}",
+    "restock": "Rimesso in magazzino",
+    "noRestock": "Non rimesso in magazzino",
+    "nextStep": "Passo successivo",
+    "closed": "Questo reso è chiuso: il suo stato non può più cambiare.",
+    "form": {
+      "status": "Nuovo stato",
+      "approvedAmount": "Importo concesso (CHF)",
+      "approvedAmountHint": "Facoltativo. Vuoto = invariato.",
+      "staffNote": "Nota del team",
+      "staffNoteHint": "Facoltativa, interna. Vuoto = invariata.",
+      "submit": "Salva il passo"
+    },
+    "updated": "Reso #{number}: {status}."
   },
   "comingSoon": {
     "title": "Questa pagina arriva presto",

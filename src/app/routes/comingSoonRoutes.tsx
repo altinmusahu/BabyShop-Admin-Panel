@@ -9,13 +9,7 @@ const page = (path: string, section: NavKey): RouteObject => ({
 
 /** Sections in the navigation whose screens come with the next designs. */
 export const comingSoonRoutes = {
-  staff: [
-    page('stock', 'stock'),
-    page('listes-de-naissance', 'birthLists'),
-    page('codes-promo', 'promoCodes'),
-    page('retours', 'returns'),
-    page('journal', 'journal'),
-  ],
+  staff: [page('listes-de-naissance', 'birthLists'), page('journal', 'journal')],
   /** Behind `requireAdmin`. */
   admin: [page('parametres', 'settings')],
 };

@@ -9,7 +9,26 @@ export type AllOrdersQuery = {
   end: string;
   page: number;
 };
-export type CustomersQuery = { segment: string; q: string; sort: string; page: number };
+/** `status`: the tab (`tous`, `actifs`, `suspendus`). */
+export type CustomersQuery = {
+  status: 'tous' | 'actifs' | 'suspendus';
+  q: string;
+  sort: string;
+  page: number;
+};
+/** `status`: a `ReturnStatus`, or empty for every return. */
+export type ReturnsQuery = {
+  status: components['schemas']['ReturnStatus'] | '';
+  q: string;
+  page: number;
+};
+export type StockListQuery = {
+  view: string;
+  q: string;
+  sort: string;
+  page: number;
+  locale: Locale;
+};
 /** `categoryId` empty for every category. */
 export type ProductsQuery = { categoryId: string; page: number; locale: Locale };
 
@@ -44,6 +63,8 @@ export const queryKeys = {
   /** Prefix: every products list. */
   productLists: () => ['products', 'list'] as const,
   products: (query: ProductsQuery) => ['products', 'list', query] as const,
+  /** Prefix: every product's details, in every language. */
+  allProductDetails: () => ['products', 'detail'] as const,
   /** Prefix: the product in every language. */
   productDetail: (productId: string) => ['products', 'detail', productId] as const,
   product: (productId: string, locale: Locale) =>
@@ -54,10 +75,22 @@ export const queryKeys = {
   categoryTranslations: (locale: Locale) => ['categories', 'translations', locale] as const,
   brands: () => ['brands'] as const,
   ageRanges: () => ['age-ranges'] as const,
+  /** Prefix: every page of the Stock screen. */
+  allStockLists: () => ['stock-list'] as const,
+  stockList: (query: StockListQuery) => ['stock-list', query] as const,
   /** Prefix: a variant's stock and its movements. */
   variantStock: (variantId: string) => ['stock', variantId] as const,
   stock: (variantId: string) => ['stock', variantId, 'levels'] as const,
   stockMovements: (variantId: string) => ['stock', variantId, 'movements'] as const,
+
+  coupons: () => ['coupons'] as const,
+
+  /** Prefix: every return list and every return. */
+  allReturns: () => ['returns'] as const,
+  returns: (query: ReturnsQuery) => ['returns', 'list', query] as const,
+  returnDetail: (returnId: string) => ['returns', 'detail', returnId] as const,
+  /** `GET /api/orders/{id}`: the order a return is about (its lines, its customer). */
+  orderById: (orderId: string) => ['orders', 'by-id', orderId] as const,
 
   customers: (query: CustomersQuery) => ['customers', 'list', query] as const,
 };

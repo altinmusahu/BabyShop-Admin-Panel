@@ -21,6 +21,9 @@ export const formMessageKeys = [
   'couponCode',
   'percentMax',
   'dateOrder',
+  'ide',
+  'postalCode',
+  'iban',
 ] as const;
 export type FormMessageKey = (typeof formMessageKeys)[number];
 

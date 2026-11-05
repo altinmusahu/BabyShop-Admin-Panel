@@ -44,7 +44,10 @@
     "ageOrder": "Muss gleich oder grösser als der Anfangsmonat sein.",
     "couponCode": "Buchstaben, Ziffern, Binde- und Unterstriche, ohne Leerzeichen.",
     "percentMax": "Ein Prozentsatz darf 100 nicht übersteigen.",
-    "dateOrder": "Das Enddatum muss nach dem Startdatum liegen."
+    "dateOrder": "Das Enddatum muss nach dem Startdatum liegen.",
+    "ide": "Format CHE-123.456.789, zum Beispiel CHE-123.456.789 MWST.",
+    "postalCode": "Vier Ziffern, zum Beispiel 8001.",
+    "iban": "Geben Sie eine Schweizer IBAN ein, zum Beispiel CH93 0076 2011 6238 5295 7."
   },
   "languages": {
     "fr": "Französisch",
@@ -813,5 +816,705 @@
     "title": "Diese Seite kommt bald",
     "body": "Sie wird mit den nächsten Entwürfen gebaut. Der Rest des Backoffice ist bereits fertig.",
     "back": "Zurück zur Übersicht"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "navLabel": "Bereiche der Einstellungen",
+    "save": "Speichern",
+    "saved": "Einstellungen gespeichert.",
+    "unsaved": "{count, plural, one {# ungespeicherte Änderung} other {# ungespeicherte Änderungen}}",
+    "leave": {
+      "title": "Ohne Speichern verlassen?",
+      "body": "Ihre Änderungen auf dieser Seite gehen verloren.",
+      "confirm": "Seite verlassen"
+    },
+    "nav": {
+      "shop": {
+        "label": "Shop",
+        "description": "Identität, Firma, Sprachen"
+      },
+      "payments": {
+        "label": "Zahlungen",
+        "description": "TWINT, Karten, Rechnung"
+      },
+      "shipping": {
+        "label": "Versand & Retouren",
+        "description": "Die Post, Tarife, Fristen"
+      },
+      "vat": {
+        "label": "MWST & Rechnungen",
+        "description": "Sätze, QR-Rechnung, Export"
+      },
+      "birthLists": {
+        "label": "Liste & Aktionen",
+        "description": "Geburtsliste, Codes"
+      },
+      "emails": {
+        "label": "E-Mails & Hinweise",
+        "description": "Kundschaft und Team"
+      },
+      "team": {
+        "label": "Team & Sicherheit",
+        "description": "Rollen, 2FA, Journal"
+      },
+      "integrations": {
+        "label": "Integrationen & Daten",
+        "description": "Apps, revDSG, Cookies"
+      }
+    },
+    "roles": {
+      "Owner": "Inhaber",
+      "Admin": "Admin",
+      "Preparation": "Vorbereitung",
+      "Support": "Kundendienst",
+      "Accounting": "Buchhaltung"
+    },
+    "rolesLong": {
+      "Owner": "Inhaber",
+      "Admin": "Administration",
+      "Preparation": "Bestellvorbereitung",
+      "Support": "Kundendienst",
+      "Accounting": "Buchhaltung · nur lesen"
+    },
+    "shop": {
+      "title": "Shop",
+      "status": {
+        "title": "Status des Shops",
+        "description": "Was Besucherinnen und Besucher von shop.babyin.ch sehen.",
+        "Open": {
+          "label": "Geöffnet",
+          "description": "Alle können bestellen"
+        },
+        "ComingSoon": {
+          "label": "Bald geöffnet",
+          "description": "Warteseite und E-Mail-Anmeldung"
+        },
+        "Maintenance": {
+          "label": "Wartung",
+          "description": "Nur für das Team sichtbar"
+        }
+      },
+      "identity": {
+        "title": "Identität",
+        "description": "Logo, Name und Farben auf der Website, in E-Mails und auf Rechnungen.",
+        "logoAlt": "Aktuelles Logo des Shops",
+        "iconAlt": "Aktuelles Website-Symbol",
+        "changeLogo": "Logo ändern (SVG oder PNG)",
+        "changeIcon": "Website-Symbol ändern",
+        "uploading": "Wird hochgeladen…",
+        "logoUpdated": "Logo aktualisiert.",
+        "iconUpdated": "Website-Symbol aktualisiert.",
+        "name": "Name des Shops",
+        "domain": "Domain",
+        "sslActive": "SSL-Zertifikat aktiv",
+        "colors": "Farben",
+        "color": {
+          "button": "Button {value}",
+          "heart": "Herz {value}",
+          "sun": "Sonne {value}"
+        }
+      },
+      "company": {
+        "title": "Firma",
+        "description": "Erscheint im Impressum, in den AGB und auf jeder Rechnung.",
+        "legalName": "Firmenname",
+        "ideNumber": "UID-Nummer",
+        "ideNumberPlaceholder": "CHE-XXX.XXX.XXX",
+        "street": "Firmensitz",
+        "streetPlaceholder": "Strasse, Nummer",
+        "postalCode": "PLZ",
+        "postalCodePlaceholder": "PLZ",
+        "city": "Ort",
+        "cityPlaceholder": "Ort",
+        "shippingAddress": "Versand- und Retourenadresse",
+        "shippingAddressHint": "Wird auf den Etiketten der Post verwendet.",
+        "shippingAddressPlaceholder": "Lager oder dieselbe Adresse"
+      },
+      "support": {
+        "title": "Kundendienst",
+        "description": "In der Fusszeile, auf der Kontaktseite und in den E-Mails.",
+        "email": "E-Mail",
+        "emailPlaceholder": "shop@babyin.ch",
+        "phone": "Telefon",
+        "phonePlaceholder": "+41 XX XXX XX XX",
+        "whatsapp": "WhatsApp",
+        "optional": "Freiwillig",
+        "hours": "Öffnungszeiten"
+      },
+      "locale": {
+        "title": "Sprachen & Formate",
+        "description": "Sprachen für die Kundschaft und Schweizer Format für Preise und Daten.",
+        "activeLanguages": "Aktive Sprachen",
+        "defaultLanguage": "{language} · Standard",
+        "currency": "Währung",
+        "chf": "CHF, Schweizer Franken",
+        "timeZone": "Zeitzone",
+        "format": "Format",
+        "swissFormat": "CHF 1’234.50 · 19.10.2026",
+        "roundToFiveCents": "Preise auf 5 Rappen runden",
+        "roundToFiveCentsHint": "Wie an der Kasse wird der Total auf CHF 0.05 gerundet",
+        "detectBrowserLanguage": "Browsersprache erkennen",
+        "detectBrowserLanguageHint": "Eine Besucherin aus Zürich sieht den Shop auf Deutsch"
+      }
+    },
+    "payments": {
+      "title": "Zahlungen",
+      "stripe": {
+        "title": "Stripe · Konto {account}",
+        "titleOff": "Stripe",
+        "description": "Karten, TWINT, Apple Pay und Google Pay laufen über Stripe. Auszahlungen auf {account}.",
+        "off": "Kein Stripe-Konto verbunden: Karten, TWINT und Wallets sind nicht verfügbar.",
+        "connected": "Verbunden",
+        "notConnected": "Nicht verbunden",
+        "open": "Stripe öffnen",
+        "newTab": "(neuer Tab)",
+        "disconnect": "Trennen",
+        "confirmTitle": "Stripe trennen?",
+        "confirmBody": "Die Kundschaft kann nicht mehr mit Karte, TWINT, Apple Pay oder Google Pay zahlen, bis wieder ein Konto verbunden ist.",
+        "disconnected": "Stripe ist getrennt.",
+        "testMode": "Testmodus",
+        "testModeHint": "Keine echten Zahlungen. Im Shop erscheint ein gelbes Band."
+      },
+      "methods": {
+        "title": "Zahlungsarten",
+        "description": "Ändern Sie die Reihenfolge an der Kasse mit den Pfeilen. TWINT bleibt auf dem Handy zuerst.",
+        "moveUp": "{name} nach oben",
+        "moveDown": "{name} nach unten",
+        "active": "Aktiv",
+        "inactive": "Inaktiv",
+        "toConfigure": "Einzurichten",
+        "Twint": {
+          "badge": "TWINT",
+          "name": "TWINT",
+          "description": "Die beliebteste Zahlungsart der Schweiz · über Stripe"
+        },
+        "Card": {
+          "badge": "VISA · MC",
+          "name": "Kredit- und Debitkarten",
+          "description": "Visa, Mastercard, American Express · 3-D Secure"
+        },
+        "Wallets": {
+          "badge": "Pay",
+          "name": "Apple Pay & Google Pay",
+          "description": "Nur auf kompatiblen Geräten angezeigt"
+        },
+        "PostFinance": {
+          "badge": "PostFinance",
+          "name": "PostFinance Pay",
+          "description": "Vertrag mit PostFinance nötig"
+        },
+        "Invoice": {
+          "badge": "Rechnung",
+          "name": "Rechnung, 30 Tage",
+          "description": "Anbieter zu wählen · von CHF 20 bis CHF 1’000"
+        },
+        "GiftCard": {
+          "badge": "Geschenk",
+          "name": "babyin-Geschenkkarte",
+          "description": "3 Jahre gültig, mit einer anderen Zahlungsart kombinierbar"
+        }
+      },
+      "capture": {
+        "title": "Inkasso",
+        "description": "Wann das Geld wirklich belastet wird.",
+        "OnShipment": "Beim Versand",
+        "OnShipmentHint": "Der Betrag wird bei der Bestellung reserviert und beim Versand belastet. Empfohlen.",
+        "OnOrder": "Bei der Bestellung",
+        "OnOrderHint": "Sofort belastet, Rückerstattung bei fehlendem Artikel.",
+        "autoCancel": "Unbezahlte Bestellungen automatisch stornieren",
+        "autoCancelHint": "Rechnung oder TWINT nach {minutes} Minuten nicht bestätigt"
+      },
+      "refunds": {
+        "title": "Rückerstattungen",
+        "description": "Was passiert, wenn eine Retoure im Lager ankommt.",
+        "onReceipt": "Sofort bei Eingang der Retoure erstatten",
+        "onReceiptHint": "Auf die ursprüngliche Zahlungsart, ohne manuelle Freigabe",
+        "voucher": "Stattdessen einen Gutschein anbieten",
+        "voucherHint": "Die Kundin wählt bei der Anmeldung der Retoure",
+        "manualReviewAbove": "Manuelle Freigabe über",
+        "manualReviewAboveHint": "Leer: nie eine manuelle Freigabe.",
+        "delay": "Angekündigte Erstattungsfrist",
+        "workingDays": "Werktage"
+      }
+    },
+    "shipping": {
+      "title": "Versand & Retouren",
+      "zones": {
+        "title": "Liefergebiete",
+        "description": "Wohin der Shop liefert.",
+        "abroad": "Ausserhalb der Schweiz: Zoll und ausländische MWST einplanen, bevor ein Land aktiviert wird."
+      },
+      "methods": {
+        "title": "Versandarten und Tarife",
+        "description": "Preise inklusive MWST. Versandarten ohne Preis sind ausgeblendet.",
+        "active": "Aktiv",
+        "method": "Versandart",
+        "delay": "Angekündigte Frist",
+        "price": "Preis (CHF)",
+        "freeFrom": "Gratis ab (CHF)",
+        "newMethod": "Neue Versandart",
+        "methodName": "Name der neuen Versandart",
+        "delayOf": "Angekündigte Frist für {name}",
+        "priceOf": "Preis von {name}, in CHF",
+        "freeFromOf": "{name} gratis ab, in CHF",
+        "remove": "Entfernen",
+        "add": "Versandart hinzufügen"
+      },
+      "preparation": {
+        "title": "Vorbereitung & Fristen",
+        "description": "Für das Lieferdatum auf den Produktseiten.",
+        "cutoff": "Annahmeschluss für den Versand",
+        "days": "Versandtage",
+        "daysOption": {
+          "MonFri": "Montag bis Freitag",
+          "MonSat": "Montag bis Samstag"
+        },
+        "closure": "Nächste Schliessung",
+        "closureHint": "Ein Banner informiert die Kundschaft",
+        "closurePlaceholder": "24.12 – 02.01",
+        "deliveredTomorrow": "«Morgen geliefert» auf den Produktseiten zeigen",
+        "deliveredTomorrowHint": "Nur wenn der Artikel an Lager ist und vor Annahmeschluss bestellt wird"
+      },
+      "laPoste": {
+        "title": "Die Post",
+        "description": "Etiketten und Sendungsverfolgung automatisch.",
+        "connected": "Verbunden",
+        "toConnect": "Zu verbinden",
+        "account": "Geschäftskundenkonto der Post",
+        "license": "Frankierlizenz: {number}",
+        "noLicense": "keine",
+        "connect": "Die Post verbinden",
+        "connectedToast": "Die Post ist verbunden.",
+        "labelFormat": "Etikettenformat",
+        "format": {
+          "A6": "A6 (Etikettendrucker)",
+          "A5": "A5",
+          "A4": "A4 (Bürodrucker)"
+        },
+        "weight": "Standardgewicht eines Pakets",
+        "tracking": "Sendungsnummer an die Kundschaft senden",
+        "trackingHint": "E-Mail «Bestellung versandt», sobald die Etikette erstellt ist"
+      },
+      "giftWrap": {
+        "title": "Geschenkverpackung",
+        "price": "Preis",
+        "maxLength": "Max. Länge der Nachricht",
+        "characters": "Zeichen",
+        "hidePrices": "Preise auf dem Lieferschein ausblenden",
+        "hidePricesHint": "Automatisch für Geschenke und Geburtslisten"
+      },
+      "returns": {
+        "title": "Retouren",
+        "description": "Die Regeln auf der Seite Versand & Retouren und in den AGB.",
+        "window": "Rückgabefrist",
+        "daysAfterDelivery": "Tage nach Erhalt",
+        "cost": "Retourenkosten",
+        "costOption": {
+          "Free": "Gratis (Etikette inbegriffen)",
+          "Paid": "Zulasten der Kundschaft"
+        },
+        "excluded": "Ausgeschlossene Artikel",
+        "sizeExchange": "Gratis Grössentausch",
+        "sizeExchangeHint": "Der neue Artikel geht raus, sobald die Post die Retoure scannt",
+        "birthLists": "Längere Frist für Geburtsgeschenke",
+        "birthListsHint": "60 statt 30 Tage für Bestellungen aus einer Liste"
+      }
+    },
+    "vat": {
+      "title": "MWST & Rechnungen",
+      "registration": {
+        "title": "Steuerpflicht",
+        "description": "Die Preise im Shop werden immer inklusive MWST angezeigt.",
+        "registered": "Die Firma ist mehrwertsteuerpflichtig",
+        "registeredHint": "Die MWST wird auf jeder Rechnung und im Buchhaltungsexport ausgewiesen",
+        "number": "MWST-Nummer",
+        "numberPlaceholder": "CHE-XXX.XXX.XXX MWST",
+        "method": "Abrechnungsmethode",
+        "methodHint": "Mit Ihrer Treuhand zu bestätigen",
+        "methodOption": {
+          "Effective": "Effektive Methode",
+          "NetTaxRate": "Saldosteuersatz"
+        }
+      },
+      "rates": {
+        "title": "Sätze nach Kategorie",
+        "description": "Jedes Produkt übernimmt den Satz seiner Kategorie. Sätze gültig seit {date}.",
+        "rate": "Satz",
+        "value": "Wert",
+        "categories": "Kategorien",
+        "normal": "Normalsatz",
+        "reduced": "Reduzierter Satz",
+        "valueOf": "{rate}, in Prozent",
+        "shipping": "Versandkosten",
+        "byBasket": "je nach Warenkorb",
+        "shippingRule": "Folgen dem Satz der Artikel im Paket · Regel mit der Treuhand zu klären",
+        "notice": "Eine MWST-Erhöhung ab 2028 ist vorgeschlagen, vorbehaltlich einer Abstimmung. Ändern sich die Sätze, passen Sie sie hier an: Die Preise inkl. MWST bleiben gleich, nur der MWST-Anteil ändert sich."
+      },
+      "invoices": {
+        "title": "Rechnungen",
+        "description": "Eine PDF-Rechnung liegt der Bestätigungs-E-Mail bei und ist im Kundenkonto verfügbar.",
+        "numbering": "Nummerierung",
+        "next": "Nächste Rechnung: {number}",
+        "footer": "Vermerk in der Fusszeile",
+        "sample": "Beispielrechnung ansehen",
+        "automatic": "Logo, Adresse, MWST-Nr. und Aufteilung nach Satz werden automatisch ergänzt",
+        "qr": "QR-Rechnung für die Zahlung auf Rechnung",
+        "qrHint": "Schweizer Zahlteil mit QR-Code, in jedem E-Banking zahlbar",
+        "qrIban": "QR-IBAN",
+        "qrIbanPlaceholder": "CH•• 3••• •••• •••• •••• •"
+      },
+      "accounting": {
+        "title": "Buchhaltung",
+        "description": "Senden Sie Verkäufe, Rückerstattungen und Stripe-Gebühren an Ihre Treuhand.",
+        "provider": {
+          "Bexio": {
+            "label": "bexio",
+            "description": "Synchronisierung jede Nacht"
+          },
+          "Abacus": {
+            "label": "Abacus",
+            "description": "Monatlicher Export"
+          },
+          "Csv": {
+            "label": "CSV-Datei",
+            "description": "Per E-Mail an die Treuhand"
+          }
+        },
+        "email": "E-Mail der Treuhand",
+        "emailPlaceholder": "treuhand@beispiel.ch",
+        "retention": "Aufbewahrung der Belege",
+        "retentionHint": "Gesetzliche Frist in der Schweiz",
+        "years": "Jahre"
+      }
+    },
+    "birthLists": {
+      "title": "Geburtsliste & Aktionen",
+      "list": {
+        "title": "Geburtsliste",
+        "description": "Die Regeln für alle Listen.",
+        "enabled": "Geburtslisten aktiviert",
+        "enabledHint": "Der Link «Geburtsliste» erscheint im Menü",
+        "visibility": "Standardsichtbarkeit",
+        "visibilityOption": {
+          "LinkOnly": "Nur mit dem Link sichtbar",
+          "Public": "Öffentlich (Suche nach Name)",
+          "Private": "Privat"
+        },
+        "reservation": "Geschenk reservieren für",
+        "reservationHint": "Die Zeit, die der Gast zum Bezahlen braucht",
+        "hours": "Stunden",
+        "closing": "Abschluss der Liste",
+        "monthsAfterDue": "Monate nach dem Termin",
+        "updates": "Neuigkeiten für die Eltern",
+        "updatesOption": {
+          "EachGift": "Eine E-Mail pro Geschenk",
+          "Daily": "Eine Zusammenfassung pro Tag",
+          "Weekly": "Eine Zusammenfassung pro Woche",
+          "Never": "Keine E-Mail"
+        },
+        "grouped": "Sammellieferung möglich",
+        "groupedHint": "Die Eltern wählen: laufend oder ein Paket vor dem Termin"
+      },
+      "contributions": {
+        "title": "Freier Beitrag",
+        "description": "Für grosse Geschenke wie einen Kinderwagen.",
+        "minimum": "Mindestbetrag pro Gast",
+        "unmetGoal": "Wenn das Ziel nicht erreicht wird",
+        "unmetGoalOption": {
+          "ParentVoucher": "Gutschrift als Gutschein für die Eltern",
+          "RefundGuests": "Rückerstattung an die Gäste"
+        },
+        "showNames": "Namen der Beitragenden den Eltern zeigen",
+        "showNamesHint": "Gäste können anonym bleiben"
+      },
+      "completion": {
+        "title": "Dankeschön zum Listenabschluss",
+        "description": "Ein kleines Dankeschön an die Eltern für die restlichen Artikel.",
+        "discount": "Rabatt",
+        "validity": "Gültig",
+        "monthsAfterDue": "Monate nach dem Termin",
+        "code": "Erstellter Code",
+        "codeHint": "Ein Code pro Liste, automatisch erstellt"
+      },
+      "codes": {
+        "title": "Aktionscodes",
+        "description": "Aktive Codes und Kombinationsregeln.",
+        "onePerOrder": "Ein Code pro Bestellung",
+        "onePerOrderHint": "Codes sind nicht kombinierbar",
+        "exclude": "Geschenkkarten und bereits reduzierte Artikel ausschliessen"
+      }
+    },
+    "emails": {
+      "title": "E-Mails & Hinweise",
+      "sender": {
+        "title": "Absender",
+        "description": "E-Mails gehen in der Sprache der Kundschaft raus (FR, DE oder EN).",
+        "name": "Angezeigter Name",
+        "from": "Absenderadresse",
+        "fromPlaceholder": "hallo@shop.babyin.ch",
+        "replyTo": "Antworten an",
+        "replyToPlaceholder": "shop@babyin.ch",
+        "verified": "Domain verifiziert (SPF, DKIM) · E-Mails landen nicht im Spam",
+        "notVerified": "Domain nicht verifiziert: E-Mails können im Spam landen."
+      },
+      "order": {
+        "title": "Bestell-E-Mails",
+        "description": "Unverzichtbar: bei jeder Bestellung versandt.",
+        "OrderConfirmation": {
+          "name": "Bestellbestätigung",
+          "description": "Mit der PDF-Rechnung",
+          "trigger": "Sofort"
+        },
+        "OrderShipped": {
+          "name": "Bestellung versandt",
+          "description": "Mit der Sendungsnummer der Post",
+          "trigger": "Bei Erstellung der Etikette"
+        },
+        "OrderDelivered": {
+          "name": "Bestellung geliefert",
+          "description": "",
+          "trigger": "Beim Zustell-Scan"
+        },
+        "ReturnReceived": {
+          "name": "Retoure erhalten & Rückerstattung",
+          "description": "",
+          "trigger": "Bei Eingang der Retoure"
+        },
+        "PasswordReset": {
+          "name": "Passwort vergessen",
+          "description": "",
+          "trigger": "Auf Anfrage"
+        },
+        "BirthListGift": {
+          "name": "Geschenk auf der Liste erhalten",
+          "description": "An die Eltern",
+          "trigger": "Je nach Einstellung der Liste"
+        }
+      },
+      "reminder": {
+        "title": "Erinnerungs-E-Mails",
+        "description": "Nur an Kundschaft mit Einwilligung. Abmeldung mit einem Klick.",
+        "AbandonedCart": {
+          "name": "Vergessener Warenkorb",
+          "description": "Eine einzige Erinnerung, ohne Code",
+          "trigger": "{delay} h nach dem Verlassen"
+        },
+        "ReviewRequest": {
+          "name": "Bitte um Bewertung",
+          "description": "",
+          "trigger": "{delay} Tage nach Lieferung"
+        },
+        "MonthlyTips": {
+          "name": "Tipps Monat für Monat",
+          "description": "Nach Termin oder Alter des Babys",
+          "trigger": "Einmal im Monat"
+        },
+        "BackInStock": {
+          "name": "Wieder an Lager",
+          "description": "Für Favoriten und Grössenalarme",
+          "trigger": "Bei Nachschub"
+        },
+        "BabyBirthday": {
+          "name": "Geburtstag des Babys",
+          "description": "Mit dem Code ANNIV1AN",
+          "trigger": "{delay} Tage vorher"
+        }
+      },
+      "alerts": {
+        "title": "Hinweise für das Team",
+        "description": "Wer informiert wird, und wie.",
+        "channels": "Kanäle für «{alert}»",
+        "email": "E-Mail",
+        "push": "Push",
+        "atHour": "{hour} Uhr",
+        "NewOrder": {
+          "name": "Neue Bestellung",
+          "description": ""
+        },
+        "LowStock": {
+          "name": "Tiefer Lagerbestand",
+          "description": "Weniger als {threshold} Stück pro Grösse"
+        },
+        "ReturnRequest": {
+          "name": "Neue Retourenanfrage",
+          "description": ""
+        },
+        "CustomerMessage": {
+          "name": "Nachricht einer Kundin oder eines Kunden",
+          "description": ""
+        },
+        "DailySummary": {
+          "name": "Tageszusammenfassung",
+          "description": "Verkäufe, Bestellungen, Retouren"
+        }
+      }
+    },
+    "team": {
+      "title": "Team & Sicherheit",
+      "invite": {
+        "open": "Person einladen",
+        "title": "Person einladen",
+        "description": "Sie erhält eine E-Mail, um ihren Zugang zu erstellen. Jede Person hat ihren eigenen.",
+        "email": "E-Mail",
+        "role": "Rolle",
+        "roleHint": "Die Rechte jeder Rolle stehen unter «Rollen & Rechte».",
+        "send": "Einladung senden",
+        "sent": "Einladung an {email} gesendet."
+      },
+      "members": {
+        "title": "Mitglieder",
+        "description": "Jede Person hat ihren eigenen Zugang. Teilen Sie nie ein Passwort.",
+        "person": "Person",
+        "role": "Rolle",
+        "twoFactor": "Zwei-Faktor-Authentifizierung",
+        "lastSignIn": "Letzte Anmeldung",
+        "actions": "Aktionen",
+        "invited": "Einladung gesendet",
+        "twoFactorOn": "Aktiv",
+        "twoFactorOff": "Zu aktivieren",
+        "edit": "Bearbeiten",
+        "resend": "Erneut senden",
+        "resent": "Einladung erneut an {email} gesendet."
+      },
+      "member": {
+        "title": "{name} bearbeiten",
+        "role": "Rolle",
+        "save": "Speichern",
+        "saved": "Die Rolle von {name} ist geändert.",
+        "remove": "Zugang entfernen",
+        "removeTitle": "Zugang von {name} entfernen?",
+        "removeBody": "Diese Person kann sich nicht mehr im Backoffice anmelden. Sie können sie wieder einladen.",
+        "removed": "{name} hat keinen Zugang mehr zum Backoffice."
+      },
+      "rights": {
+        "title": "Rollen & Rechte",
+        "description": "Was jede Rolle sehen und tun kann.",
+        "right": "Recht",
+        "yes": "Ja",
+        "no": "Nein",
+        "note": {
+          "stock": "Lager",
+          "address": "Adresse",
+          "read": "lesen"
+        },
+        "row": {
+          "orders": "Bestellungen sehen und vorbereiten",
+          "returns": "Erstatten und Retouren bearbeiten",
+          "products": "Produkte, Preise und Lager",
+          "customers": "Kundendaten",
+          "sales": "Verkäufe, Rechnungen, Exporte",
+          "settings": "Einstellungen und Zahlungen"
+        }
+      },
+      "security": {
+        "title": "Sicherheit",
+        "twoFactor": "Zwei-Faktor-Authentifizierung obligatorisch",
+        "twoFactorHint": "Authentifizierungs-App oder Sicherheitsschlüssel, für alle Mitglieder",
+        "autoSignOut": "Abmeldung nach Inaktivität",
+        "autoSignOutHint": "Auf den gemeinsamen Computern im Lager",
+        "inactivity": "Inaktivitätsdauer",
+        "minutes": "{count} Minuten",
+        "signIn": "Admin-Anmeldung",
+        "signInOption": {
+          "PasswordOrGoogle": "E-Mail + Passwort oder Google",
+          "Password": "Nur E-Mail + Passwort"
+        }
+      },
+      "activity": {
+        "title": "Aktivitätsjournal",
+        "all": "Alle ansehen",
+        "empty": "Noch nichts."
+      }
+    },
+    "integrations": {
+      "title": "Integrationen & Daten",
+      "apps": {
+        "title": "Verbundene Apps",
+        "description": "Die Dienste, die mit dem Shop arbeiten.",
+        "status": {
+          "Connected": "Verbunden",
+          "ToConnect": "Zu verbinden",
+          "ToChoose": "Zu wählen",
+          "Inactive": "Inaktiv"
+        },
+        "keys": "{count, plural, one {# Schlüssel} other {# Schlüssel}}",
+        "settings": "Einstellungen",
+        "connect": "Verbinden",
+        "activate": "Aktivieren",
+        "connected": "{name} ist aktiviert.",
+        "Stripe": {
+          "mark": "S",
+          "name": "Stripe",
+          "description": "Karten, TWINT, Apple Pay, Google Pay"
+        },
+        "LaPoste": {
+          "mark": "LP",
+          "name": "Die Post",
+          "description": "Etiketten, Sendungsverfolgung, Retouren"
+        },
+        "Bexio": {
+          "mark": "bx",
+          "name": "bexio",
+          "description": "Buchhaltung, Export jede Nacht"
+        },
+        "Babyin": {
+          "mark": "b",
+          "name": "babyin.ch",
+          "description": "Ein babyin-Konto für Versicherung und Shop"
+        },
+        "Newsletter": {
+          "mark": "@",
+          "name": "Newsletter",
+          "description": "Tool zu wählen · Liste mit Einwilligung synchronisiert"
+        },
+        "Analytics": {
+          "mark": "%",
+          "name": "Reichweitenmessung",
+          "description": "Ohne Cookies, ohne Banner (z. B. Plausible oder Matomo)"
+        },
+        "GoogleShopping": {
+          "mark": "G",
+          "name": "Google Shopping",
+          "description": "Produktkatalog für Google-Anzeigen"
+        },
+        "InstagramShopping": {
+          "mark": "IG",
+          "name": "Instagram Shopping",
+          "description": "Produkte in Posts markiert"
+        },
+        "Api": {
+          "mark": "'{ }'",
+          "name": "API & Webhooks",
+          "description": "Für Entwicklerinnen und Entwickler"
+        }
+      },
+      "cookies": {
+        "title": "Cookies",
+        "description": "Banner gemäss revDSG: Nichts Optionales wird ohne Einwilligung aktiviert.",
+        "necessary": "Notwendige Cookies",
+        "necessaryHint": "Warenkorb, Anmeldung, Sprache · immer aktiv",
+        "marketing": "Marketing-Cookies",
+        "marketingHint": "Google und Instagram · nur nach Einwilligung",
+        "rejectAll": "Button «Alle ablehnen» so sichtbar wie «Alle akzeptieren»"
+      },
+      "data": {
+        "title": "Personendaten",
+        "description": "Die Rechte der Kundschaft nach dem Schweizer Datenschutzgesetz (revDSG).",
+        "inactive": "Inaktive Konten",
+        "inactiveOption": {
+          "Anonymize2Years": "Nach 2 Jahren anonymisieren",
+          "Anonymize3Years": "Nach 3 Jahren anonymisieren",
+          "Anonymize5Years": "Nach 5 Jahren anonymisieren"
+        },
+        "hosting": "Datenhosting",
+        "hostingPlaceholder": "Schweiz oder EU, zu bestätigen",
+        "requests": "Anfragen der Kundschaft",
+        "requestsCount": "{count, plural, =0 {Keine Export- oder Löschanfrage offen} one {# Export- oder Löschanfrage offen} other {# Export- oder Löschanfragen offen}}",
+        "export": "Datenexport mit einem Klick im Kundenkonto",
+        "exportHint": "Die Kundschaft lädt ihre Bestellungen und Angaben herunter",
+        "privacyPolicy": "Datenschutzerklärung",
+        "processors": "Auftragsverarbeiter: {list}"
+      }
+    }
   }
 }

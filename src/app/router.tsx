@@ -7,6 +7,7 @@ import { rootLoader, rootShouldRevalidate } from './layouts/rootLoader';
 import { comingSoonRoutes } from './routes/comingSoonRoutes';
 import { NotFoundPage } from './routes/NotFoundPage';
 import { RouteError } from './routes/RouteError';
+import { settingsRoute } from './routes/settings/settingsRoute';
 
 export const router = createBrowserRouter([
   {
@@ -108,7 +109,7 @@ export const router = createBrowserRouter([
                 },
               },
               ...comingSoonRoutes.staff,
-              { loader: requireAdmin, children: comingSoonRoutes.admin },
+              { loader: requireAdmin, children: [settingsRoute] },
               { path: '*', Component: NotFoundPage },
             ],
           },

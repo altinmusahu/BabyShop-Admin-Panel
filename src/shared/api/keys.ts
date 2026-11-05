@@ -93,4 +93,13 @@ export const queryKeys = {
   orderById: (orderId: string) => ['orders', 'by-id', orderId] as const,
 
   customers: (query: CustomersQuery) => ['customers', 'list', query] as const,
+
+  /** Prefix: every settings section. */
+  allSettings: () => ['settings'] as const,
+  /** `/api/admin/settings/{section}`: shop, payments, shipping, vat… */
+  settings: (section: string) => ['settings', section] as const,
+  team: () => ['team'] as const,
+  /** Prefix: the activity log, whatever its length. */
+  allActivity: () => ['activity'] as const,
+  activity: (limit: number) => ['activity', limit] as const,
 };

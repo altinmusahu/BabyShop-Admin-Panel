@@ -7,7 +7,7 @@ import type { PendingPaths } from '../pending';
  * `mocks/index.ts`) to call the real API for that feature again.
  */
 
-type Method = 'GET' | 'POST' | 'PUT';
+type Method = 'GET' | 'POST' | 'PUT' | 'DELETE';
 type MockRequest = { path: Record<string, string>; query: URLSearchParams; body: unknown };
 /** Returns the JSON body; `undefined` answers 204 No Content, a `Response` is sent as is. */
 type MockHandler = (request: MockRequest) => unknown;

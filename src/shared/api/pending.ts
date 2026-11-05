@@ -14,8 +14,8 @@ type Get<Q = undefined, P = undefined> = {
   get: { parameters: Params<Q, P>; requestBody?: never; responses: Ok };
 };
 
-/** A POST or PUT with body `B` (`undefined` when there is none), answered with `R`. */
-type Send<Method extends 'post' | 'put', B, P = undefined, R = NoContent> = Record<
+/** A POST, PUT or DELETE with body `B` (`undefined` when there is none), answered with `R`. */
+type Send<Method extends 'post' | 'put' | 'delete', B, P = undefined, R = NoContent> = Record<
   Method,
   [B] extends [undefined]
     ? { parameters: Params<undefined, P>; requestBody?: never; responses: R }
@@ -25,6 +25,9 @@ type Send<Method extends 'post' | 'put', B, P = undefined, R = NoContent> = Reco
 type Language = { language: string };
 type Paging = { page?: number | undefined; pageSize?: number | undefined };
 type Id = { id: string };
+type Section = { section: string };
+/** One settings section's values: the shapes are in `features/settings/api/schemas.ts`. */
+type SettingsBody = Record<string, unknown>;
 
 export type PendingPaths = {
   /** Clears the `access_token` cookie. */
@@ -47,4 +50,25 @@ export type PendingPaths = {
   /** La Poste labels or delivery notes for several orders, as one PDF. */
   '/api/admin/orders/labels': Send<'post', { orderIds: string[] }, undefined, Ok>;
   '/api/admin/orders/delivery-notes': Send<'post', { orderIds: string[] }, undefined, Ok>;
+
+  /**
+   * One settings section (shop, payments, shipping, vat, birth-lists, emails, security,
+   * integrations). PUT sends the editable fields only; read-only ones (Stripe account, SSL…) stay.
+   */
+  '/api/admin/settings/{section}': Get<undefined, Section> & Send<'put', SettingsBody, Section>;
+  /** Multipart `file`: the logo (SVG or PNG) or the site icon. */
+  '/api/admin/settings/shop/{asset}': Send<'post', { file: Blob }, { asset: 'logo' | 'icon' }>;
+  '/api/admin/settings/payments/stripe/disconnect': Send<'post', undefined>;
+  '/api/admin/settings/shipping/la-poste/connect': Send<'post', undefined>;
+  /** Turns on an app of "Applications connectées" (newsletter, Google Shopping…). */
+  '/api/admin/integrations/{key}/connect': Send<'post', undefined, { key: string }>;
+
+  /** Members of the back office with their role, 2FA and last sign-in. */
+  '/api/admin/team': Get;
+  '/api/admin/team/invitations': Send<'post', { email: string; role: string }>;
+  '/api/admin/team/{id}': Send<'put', { role: string }, Id> & Send<'delete', undefined, Id>;
+  /** Sends the invitation e-mail again. */
+  '/api/admin/team/{id}/invitation': Send<'post', undefined, Id>;
+  /** The latest entries of the activity log, newest first, sentences in the request's language. */
+  '/api/admin/activity': Get<{ limit?: number | undefined }>;
 };

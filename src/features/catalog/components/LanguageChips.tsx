@@ -1,6 +1,6 @@
 import { useTranslations } from 'use-intl';
 import { locales, type Locale } from '@/shared/i18n/config';
-import { ToggleChip } from './ToggleChip';
+import { ToggleChip } from '@/shared/ui';
 
 /** FR · DE · EN · IT: which language the translation fields below edit. */
 export function LanguageChips({

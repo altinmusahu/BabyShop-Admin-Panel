@@ -14,7 +14,6 @@ import { SettingsForm } from '../common/SettingsForm';
 import { SettingsLoader } from '../common/SettingsLoader';
 import { PaymentMethodsCard } from './PaymentMethodsCard';
 import { RefundsCard } from './RefundsCard';
-import { StripeCard } from './StripeCard';
 
 const Radio = RadioField<PaymentsFormInput>;
 const Toggle = SwitchField<PaymentsFormInput>;
@@ -36,34 +35,8 @@ function PaymentsForm({ settings }: { settings: Settings }) {
 
   return (
     <SettingsForm section="payments" form={form}>
-      <StripeCard stripe={settings.stripe} />
       <PaymentMethodsCard settings={settings} />
-      <CaptureCard minutes={settings.autoCancelMinutes} />
       <RefundsCard />
     </SettingsForm>
-  );
-}
-
-/** When the money is really taken. */
-function CaptureCard({ minutes }: { minutes: number }) {
-  const t = useTranslations('settings.payments.capture');
-
-  return (
-    <SettingsCard title={t('title')} description={t('description')}>
-      <Radio
-        name="capture"
-        label={t('title')}
-        className="sm:grid-cols-2"
-        options={[
-          { value: 'OnShipment', label: t('OnShipment'), description: t('OnShipmentHint') },
-          { value: 'OnOrder', label: t('OnOrder'), description: t('OnOrderHint') },
-        ]}
-      />
-      <Toggle
-        name="autoCancelUnpaid"
-        label={t('autoCancel')}
-        description={t('autoCancelHint', { minutes })}
-      />
-    </SettingsCard>
   );
 }

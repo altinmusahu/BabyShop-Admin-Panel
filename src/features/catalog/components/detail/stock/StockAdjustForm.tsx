@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
 import { userMessage } from '@/shared/api/errors';
-import { Button, Field, Input, Select, Textarea, useToast } from '@/shared/ui';
+import { Button, Field, Input, Select, Textarea, ToggleChip, useToast } from '@/shared/ui';
 import { useAdjustStock } from '@/features/catalog/api/mutations';
 import {
   emptyStockForm,
@@ -14,7 +14,6 @@ import {
   type StockFormInput,
   type StockFormValues,
 } from '@/features/catalog/schemas/stockSchema';
-import { ToggleChip } from '@/features/catalog/components/ToggleChip';
 
 type StockAdjustFormProps = {
   productId: string;

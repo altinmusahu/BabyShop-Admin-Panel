@@ -65,3 +65,12 @@ export function shopMonth(): { start: string; end: string } {
 export function formatWeekday(isoDate: string, locale: string): string {
   return format(isoDate, locale, { weekday: 'long' });
 }
+
+const DAY_MS = 86_400_000;
+const dayNumber = (isoDate: string) => Math.round(Date.parse(shopDay(isoDate)) / DAY_MS);
+
+/** `Aujourd’hui`, `Hier`, `Il y a 3 jours` (Swiss shop days, in the interface language). */
+export function formatRelativeDay(isoDate: string, locale: string, now = new Date()): string {
+  const days = dayNumber(isoDate) - dayNumber(now.toISOString());
+  return capitalize(new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(days, 'day'));
+}

@@ -54,7 +54,11 @@ export const percentage = () =>
 export const decimal = () =>
   requiredText()
     .transform((value) => value.replace(',', '.'))
-    .refine((value) => /^\d{1,4}(?:\.\d{1,3})?$/.test(value) && Number(value) > 0, message('positive'));
+    .refine(
+      (value) => /^\d{1,4}(?:\.\d{1,3})?$/.test(value) && Number(value) > 0,
+      message('positive'),
+    )
+    .transform(Number);
 
 /** Swiss company number (IDE/UID) `CHE-123.456.789`, optionally followed by TVA, MWST or IVA. */
 export const ideNumber = () =>
@@ -76,4 +80,7 @@ export const iban = () =>
 
 /** An e-mail address that may stay empty. */
 export const optionalEmail = () =>
-  optionalText().refine((value) => value === '' || z.email().safeParse(value).success, message('email'));
+  optionalText().refine(
+    (value) => value === '' || z.email().safeParse(value).success,
+    message('email'),
+  );

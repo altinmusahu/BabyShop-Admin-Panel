@@ -89,6 +89,20 @@ The promo codes screen (`/codes-promo`) uses the shipped `GET /api/coupons`, `PO
 
 The customers screen (`/clients`) uses the shipped `GET /api/users?role=Customer&status=Active|Suspended&q&sort=name|email|created|lastlogin-asc|desc&page&pageSize`. Missing from it, for later: the family's stage (due date, baby's age), city, total spent and birth list progress, and sorting by order count.
 
+## Settings (Admin only)
+
+The eight "Paramètres" screens (`/parametres/*`) answer from mock data in development
+(`src/shared/api/mocks/settings.ts` and `team.ts`) until these exist. Shapes are the Zod schemas in
+`features/settings/api/schemas.ts`.
+
+- `GET /api/admin/settings/{section}` and `PUT` (the editable fields only; read-only ones such as the Stripe account, SSL or counters stay as they are). Sections: `shop`, `payments`, `shipping`, `vat`, `birth-lists`, `emails`, `security`, `integrations`. Lists (payment methods, shipping methods, e-mails) are sent whole, in display order; a shipping method with `id: ""` is new.
+- `POST /api/admin/settings/shop/{logo|icon}` multipart `file` → 204.
+- `POST /api/admin/settings/payments/stripe/disconnect` → 204; `POST /api/admin/settings/shipping/la-poste/connect` → 204 (the real flows are probably OAuth redirects).
+- `POST /api/admin/integrations/{key}/connect` → 204.
+- `GET /api/admin/team` → members with role (`Owner`, `Admin`, `Preparation`, `Support`, `Accounting`), status (`Active`, `Invited`), 2FA and last sign-in. `POST /api/admin/team/invitations` `{ email, role }` (400 with a `detail` if the address is already a member), `PUT /api/admin/team/{id}` `{ role }`, `DELETE /api/admin/team/{id}`, `POST /api/admin/team/{id}/invitation` (resend).
+- `GET /api/admin/activity?limit=` → `{ id, at, text }`, newest first, `text` in the request's language.
+- The back office knows only `Staff` and `Admin` today; the five roles above need the backend's role model to change.
+
 ## Cookie and CORS
 
 The browser never calls the API's host directly. `/api/*` on the admin's own origin is forwarded to

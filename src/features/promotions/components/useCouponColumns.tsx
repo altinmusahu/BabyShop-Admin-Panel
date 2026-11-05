@@ -11,8 +11,11 @@ import { CouponRowActions } from './CouponRowActions';
 
 const column = columnHelper<Coupon>();
 
-/** Columns of the promo code list, in the API's order. */
-export function useCouponColumns() {
+/** Left out of the compact list (Paramètres › Liste & promotions). */
+const COMPACT_HIDDEN = ['validity', 'actions'];
+
+/** Columns of the promo code list, in the API's order. `compact`: no validity, no actions. */
+export function useCouponColumns({ compact = false }: { compact?: boolean } = {}) {
   const t = useTranslations('promoCodes');
   const format = useFormatter();
   const locale = useLocale();
@@ -22,7 +25,7 @@ export function useCouponColumns() {
     const categoryName = (id: string) =>
       categories.data?.find((category) => category.categoryId === id)?.name ?? t('unknownCategory');
 
-    return column.columns([
+    const columns = column.columns([
       column.accessor('code', {
         header: t('list.code'),
         meta: { rowHeader: true },
@@ -112,5 +115,8 @@ export function useCouponColumns() {
         cell: ({ row }) => <CouponRowActions coupon={row.original} />,
       }),
     ]);
-  }, [t, format, locale, categories.data]);
+    return compact
+      ? columns.filter((definition) => !COMPACT_HIDDEN.includes(definition.id ?? ''))
+      : columns;
+  }, [t, format, locale, categories.data, compact]);
 }

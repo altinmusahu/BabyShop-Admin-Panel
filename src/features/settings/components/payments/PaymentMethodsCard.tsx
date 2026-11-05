@@ -1,11 +1,12 @@
-import { useFieldArray } from 'react-hook-form';
+import { useFieldArray, useWatch } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
 import { cn } from '@/shared/lib/cn';
 import { ChevronIcon, StatusPill } from '@/shared/ui';
-import type { PaymentsSettings } from '../../api/schemas';
-import type { PaymentsFormInput } from '../../schemas/paymentsForm';
+import type { PaymentsSettings } from '@/features/settings/api/schemas';
+import type { PaymentsFormInput } from '@/features/settings/schemas/paymentsForm';
 import { SwitchField } from '../common/fields';
 import { SettingsCard } from '../common/SettingsCard';
+import { rowField } from '@/features/settings/lib/rowField';
 
 const Toggle = SwitchField<PaymentsFormInput>;
 
@@ -47,7 +48,7 @@ export function PaymentMethodsCard({ settings }: { settings: PaymentsSettings })
               <span
                 aria-hidden="true"
                 className={cn(
-                  'grid h-8 w-24 shrink-0 place-items-center rounded-lg text-small font-extrabold',
+                  'rounded-lg grid h-8 w-24 shrink-0 place-items-center text-small font-extrabold',
                   method.kind === 'Twint'
                     ? 'bg-encre text-white'
                     : 'bg-white text-encre ring-2 ring-line ring-inset',
@@ -59,8 +60,13 @@ export function PaymentMethodsCard({ settings }: { settings: PaymentsSettings })
                 <span className="font-bold">{name}</span>
                 <span className="text-small text-encre/75">{t(`${method.kind}.description`)}</span>
               </div>
-              <MethodStatus ready={ready} enabled={method.enabled} />
-              <Toggle name={`methods.${index}.enabled`} label={name} hideLabel disabled={!ready} />
+              <MethodStatus ready={ready} index={index} />
+              <Toggle
+                name={rowField('methods', index, 'enabled')}
+                label={name}
+                hideLabel
+                disabled={!ready}
+              />
             </li>
           );
         })}
@@ -69,8 +75,12 @@ export function PaymentMethodsCard({ settings }: { settings: PaymentsSettings })
   );
 }
 
-function MethodStatus({ ready, enabled }: { ready: boolean; enabled: boolean }) {
+/** Follows the switch as it moves, not the values the page loaded with. */
+function MethodStatus({ ready, index }: { ready: boolean; index: number }) {
   const t = useTranslations('settings.payments.methods');
+  const enabled = useWatch<PaymentsFormInput, `methods.${number}.enabled`>({
+    name: rowField('methods', index, 'enabled'),
+  });
   if (!ready) return <StatusPill tone="soleil">{t('toConfigure')}</StatusPill>;
   return enabled ? (
     <StatusPill tone="menthe">{t('active')}</StatusPill>

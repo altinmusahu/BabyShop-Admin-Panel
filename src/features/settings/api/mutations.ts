@@ -115,7 +115,5 @@ export const useRemoveMember = () =>
 
 export const useResendInvitation = () =>
   useTeamMutation((id: string) =>
-    write(() =>
-      pendingApi.POST('/api/admin/team/{id}/invitation', { params: { path: { id } } }),
-    ),
+    write(() => pendingApi.POST('/api/admin/team/{id}/invitation', { params: { path: { id } } })),
   );

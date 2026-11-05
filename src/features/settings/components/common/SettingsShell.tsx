@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslations } from 'use-intl';
 import { Breadcrumbs, PageHeader } from '@/shared/ui';
-import type { SettingsPageKey } from '../../lib/sections';
+import type { SettingsPageKey } from '@/features/settings/lib/sections';
 import { SettingsNav } from './SettingsNav';
 
 type SettingsShellProps = {

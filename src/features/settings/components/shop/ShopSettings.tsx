@@ -1,12 +1,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import type { ShopSettings as Settings } from '../../api/schemas';
+import type { ShopSettings as Settings } from '@/features/settings/api/schemas';
 import {
   shopFormSchema,
   toShopForm,
   type ShopFormInput,
   type ShopFormValues,
-} from '../../schemas/shopForm';
+} from '@/features/settings/schemas/shopForm';
 import { SettingsForm } from '../common/SettingsForm';
 import { SettingsLoader } from '../common/SettingsLoader';
 import { CompanyCard } from './CompanyCard';
@@ -17,7 +17,9 @@ import { SupportCard } from './SupportCard';
 
 /** Paramètres › Boutique (GET/PUT /api/admin/settings/shop). */
 export function ShopSettings() {
-  return <SettingsLoader section="shop">{(settings) => <ShopForm settings={settings} />}</SettingsLoader>;
+  return (
+    <SettingsLoader section="shop">{(settings) => <ShopForm settings={settings} />}</SettingsLoader>
+  );
 }
 
 function ShopForm({ settings }: { settings: Settings }) {

@@ -1,17 +1,12 @@
 import { useId, type ReactNode } from 'react';
-import {
-  FormProvider,
-  useFormState,
-  type FieldValues,
-  type UseFormReturn,
-} from 'react-hook-form';
+import { FormProvider, useFormState, type FieldValues, type UseFormReturn } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
 import { userMessage } from '@/shared/api/errors';
 import { Button, useToast } from '@/shared/ui';
-import { useSaveSettings } from '../../api/mutations';
-import type { SettingsSection } from '../../api/schemas';
-import { countDirty } from '../../lib/countDirty';
-import { pageOfSection } from '../../lib/sections';
+import { useSaveSettings } from '@/features/settings/api/mutations';
+import type { SettingsSection } from '@/features/settings/api/schemas';
+import { countDirty } from '@/features/settings/lib/countDirty';
+import { pageOfSection } from '@/features/settings/lib/sections';
 import { LeaveGuard } from './LeaveGuard';
 import { SettingsShell } from './SettingsShell';
 
@@ -82,7 +77,12 @@ export function SettingsForm<TInput extends FieldValues, TOutput extends Record<
         <form
           id={formId}
           noValidate
-          onSubmit={(event) => void submit(event)}
+          onSubmit={(event) => {
+            // A dialog opened from the page (a new promo code) submits its own form, and React
+            // bubbles that submit through the portal up to this one.
+            if (event.target !== event.currentTarget) return;
+            void submit(event);
+          }}
           className="flex flex-col gap-6"
         >
           {save.isError && (

@@ -1,5 +1,10 @@
 import { useId, type ComponentProps } from 'react';
-import { useController, type FieldPathByValue, type FieldValues } from 'react-hook-form';
+import {
+  Controller,
+  useController,
+  type FieldPathByValue,
+  type FieldValues,
+} from 'react-hook-form';
 import { cn } from '@/shared/lib/cn';
 import { Field, Input, RadioCards, Select, Switch } from '@/shared/ui';
 
@@ -43,11 +48,17 @@ export function TextField<T extends FieldValues>({
               [control['aria-describedby'], unit && unitId].filter(Boolean).join(' ') || undefined
             }
             name={field.name}
-            value={field.value as string}
+            value={field.value}
             onChange={field.onChange}
             onBlur={field.onBlur}
             ref={field.ref}
-            className={cn(unit?.position === 'start' && 'pl-14', unit?.position === 'end' && 'pr-28')}
+            className={cn(unit?.position === 'start' && 'pl-14')}
+            // Room for the unit after the value, however long it is in this language.
+            style={
+              unit?.position === 'end'
+                ? { paddingRight: `${String(unit.text.length * 0.55 + 1.75)}rem` }
+                : undefined
+            }
           />
           {unit && (
             <span
@@ -85,7 +96,7 @@ export function SelectField<T extends FieldValues>({
     <Field label={label} hint={hint} error={fieldState.error?.message}>
       {(control) => (
         <Select
-          value={field.value as string}
+          value={field.value}
           onValueChange={field.onChange}
           options={options}
           triggerProps={{ ...control, ref: field.ref, onBlur: field.onBlur }}
@@ -107,9 +118,7 @@ type SwitchFieldProps<T extends FieldValues> = {
 export function SwitchField<T extends FieldValues>({ name, ...props }: SwitchFieldProps<T>) {
   const { field } = useController<T>({ name });
 
-  return (
-    <Switch {...props} checked={field.value as boolean} onCheckedChange={field.onChange} />
-  );
+  return <Switch {...props} checked={field.value} onCheckedChange={field.onChange} />;
 }
 
 type RadioFieldProps<T extends FieldValues> = {
@@ -120,14 +129,12 @@ type RadioFieldProps<T extends FieldValues> = {
 };
 
 export function RadioField<T extends FieldValues>({ name, ...props }: RadioFieldProps<T>) {
-  const { field } = useController<T>({ name });
-
   return (
-    <RadioCards
-      {...props}
-      value={field.value as string}
-      onValueChange={field.onChange}
-      ref={field.ref}
+    <Controller<T>
+      name={name}
+      render={({ field }) => (
+        <RadioCards {...props} value={field.value} onValueChange={field.onChange} ref={field.ref} />
+      )}
     />
   );
 }

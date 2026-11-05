@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useTranslations } from 'use-intl';
 import { userMessage } from '@/shared/api/errors';
 import { useToast } from '@/shared/ui';
-import { useUploadShopAsset } from '../../api/mutations';
+import { useUploadShopAsset } from '@/features/settings/api/mutations';
 
 type AssetUploadProps = { asset: 'logo' | 'icon'; label: string; accept: string };
 

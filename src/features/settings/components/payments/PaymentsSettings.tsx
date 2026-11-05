@@ -1,13 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
-import type { PaymentsSettings as Settings } from '../../api/schemas';
+import type { PaymentsSettings as Settings } from '@/features/settings/api/schemas';
 import {
   paymentsFormSchema,
   toPaymentsForm,
   type PaymentsFormInput,
   type PaymentsFormValues,
-} from '../../schemas/paymentsForm';
+} from '@/features/settings/schemas/paymentsForm';
 import { RadioField, SwitchField } from '../common/fields';
 import { SettingsCard } from '../common/SettingsCard';
 import { SettingsForm } from '../common/SettingsForm';

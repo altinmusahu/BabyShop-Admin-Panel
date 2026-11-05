@@ -1,6 +1,6 @@
 import { useTranslations } from 'use-intl';
-import type { ShopSettings } from '../../api/schemas';
-import type { ShopFormInput } from '../../schemas/shopForm';
+import type { ShopSettings } from '@/features/settings/api/schemas';
+import type { ShopFormInput } from '@/features/settings/schemas/shopForm';
 import { TextField } from '../common/fields';
 import { FieldGrid, SettingsCard } from '../common/SettingsCard';
 import { AssetUpload } from './AssetUpload';
@@ -52,7 +52,7 @@ export function IdentityCard({ settings }: { settings: ShopSettings }) {
           <span key={color.key} className="flex items-center gap-2 text-small font-bold">
             <span
               aria-hidden="true"
-              className="size-7 rounded-lg ring-2 ring-line"
+              className="rounded-lg size-7 ring-2 ring-line"
               style={{ backgroundColor: color.value }}
             />
             {t(`color.${color.key}`, { value: color.value })}

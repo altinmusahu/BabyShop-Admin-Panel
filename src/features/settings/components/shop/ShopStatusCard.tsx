@@ -1,6 +1,6 @@
 import { useTranslations } from 'use-intl';
-import { shopStatuses } from '../../api/schemas';
-import type { ShopFormInput } from '../../schemas/shopForm';
+import { shopStatuses } from '@/features/settings/api/schemas';
+import type { ShopFormInput } from '@/features/settings/schemas/shopForm';
 import { RadioField } from '../common/fields';
 import { SettingsCard } from '../common/SettingsCard';
 

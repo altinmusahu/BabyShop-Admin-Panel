@@ -65,11 +65,46 @@ const store: Record<string, Record<string, unknown>> = {
       { code: 'IT', enabled: false },
     ],
     methods: [
-      { id: 'sm-1', name: 'La Poste Priority', delay: '1 jour ouvrable', enabled: true, price: 9, freeFrom: 80 },
-      { id: 'sm-2', name: 'La Poste Economy', delay: '2–3 jours ouvrables', enabled: true, price: 7, freeFrom: 80 },
-      { id: 'sm-3', name: 'Point de retrait / My Post 24', delay: '1–2 jours ouvrables', enabled: true, price: 6, freeFrom: 80 },
-      { id: 'sm-4', name: 'Livraison à la maternité', delay: '1 jour ouvrable', enabled: true, price: 9, freeFrom: null },
-      { id: 'sm-5', name: 'Retrait à l’entrepôt', delay: 'Sur rendez-vous', enabled: false, price: 0, freeFrom: null },
+      {
+        id: 'sm-1',
+        name: 'La Poste Priority',
+        delay: '1 jour ouvrable',
+        enabled: true,
+        price: 9,
+        freeFrom: 80,
+      },
+      {
+        id: 'sm-2',
+        name: 'La Poste Economy',
+        delay: '2–3 jours ouvrables',
+        enabled: true,
+        price: 7,
+        freeFrom: 80,
+      },
+      {
+        id: 'sm-3',
+        name: 'Point de retrait / My Post 24',
+        delay: '1–2 jours ouvrables',
+        enabled: true,
+        price: 6,
+        freeFrom: 80,
+      },
+      {
+        id: 'sm-4',
+        name: 'Livraison à la maternité',
+        delay: '1 jour ouvrable',
+        enabled: true,
+        price: 9,
+        freeFrom: null,
+      },
+      {
+        id: 'sm-5',
+        name: 'Retrait à l’entrepôt',
+        delay: 'Sur rendez-vous',
+        enabled: false,
+        price: 0,
+        freeFrom: null,
+      },
     ],
     cutoffTime: '14:00',
     shippingDays: 'MonFri',
@@ -95,7 +130,15 @@ const store: Record<string, Record<string, unknown>> = {
     normalRate: 8.1,
     reducedRate: 2.6,
     ratesSince: '2024-01-01',
-    normalCategories: ['Vêtements', 'Sommeil', 'Éveil', 'Balade', 'Toilette', 'Cadeaux', 'emballage cadeau'],
+    normalCategories: [
+      'Vêtements',
+      'Sommeil',
+      'Éveil',
+      'Balade',
+      'Toilette',
+      'Cadeaux',
+      'emballage cadeau',
+    ],
     reducedCategories: ['Alimentation bébé (lait infantile, petits pots)', 'livres'],
     invoiceNumberFormat: 'BB-2026-00001',
     nextInvoiceNumber: 'BB-2026-00249',
@@ -206,10 +249,36 @@ mock('GET', '/api/admin/settings/{section}', ({ path }) => {
   return path.section === 'integrations' ? { ...values, apps: apps() } : values;
 });
 
+type Item = Record<string, unknown>;
+const isItem = (value: unknown): value is Item =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+/** Rows of a list are matched by `kind`, `code` or `id`, so read-only fields survive a save. */
+const sameRow = (a: Item, b: Item) =>
+  ['kind', 'code', 'id'].some((key) => key in a && a[key] !== '' && a[key] === b[key]);
+
+/** Like the API: the sent fields replace the stored ones, read-only fields stay. */
+function merge(stored: unknown, sent: unknown): unknown {
+  if (Array.isArray(sent)) {
+    const previous = Array.isArray(stored) ? stored.filter(isItem) : [];
+    return sent.map((row: unknown) => {
+      if (!isItem(row)) return row;
+      const match = previous.find((old) => sameRow(row, old));
+      // A row added on the page (`id: ''`) gets its id here.
+      return { ...match, ...row, ...(row.id === '' ? { id: crypto.randomUUID() } : {}) };
+    });
+  }
+  if (isItem(sent) && isItem(stored)) {
+    const result: Item = { ...stored };
+    for (const [key, value] of Object.entries(sent)) result[key] = merge(stored[key], value);
+    return result;
+  }
+  return sent;
+}
+
 mock('PUT', '/api/admin/settings/{section}', ({ path, body }) => {
   const values = section(path.section);
-  if (!values) return notFound();
-  Object.assign(values, body as Record<string, unknown>);
+  if (!values || !path.section) return notFound();
+  store[path.section] = merge(values, body) as Item;
   return undefined;
 });
 

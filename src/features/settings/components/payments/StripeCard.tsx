@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useTranslations } from 'use-intl';
+import { userMessage } from '@/shared/api/errors';
 import { buttonVariants, Button, ConfirmDialog, StatusPill, useToast } from '@/shared/ui';
-import { useDisconnectStripe } from '../../api/mutations';
-import type { PaymentsSettings } from '../../api/schemas';
-import type { PaymentsFormInput } from '../../schemas/paymentsForm';
+import { useDisconnectStripe } from '@/features/settings/api/mutations';
+import type { PaymentsSettings } from '@/features/settings/api/schemas';
+import type { PaymentsFormInput } from '@/features/settings/schemas/paymentsForm';
 import { SwitchField } from '../common/fields';
 import { SettingsCard } from '../common/SettingsCard';
 
@@ -12,6 +13,7 @@ const Toggle = SwitchField<PaymentsFormInput>;
 /** The Stripe account behind cards, TWINT and wallets, and the shop-wide test mode. */
 export function StripeCard({ stripe }: { stripe: PaymentsSettings['stripe'] }) {
   const t = useTranslations('settings.payments.stripe');
+  const tErrors = useTranslations('errors');
   const toast = useToast();
   const disconnect = useDisconnectStripe();
   const [confirming, setConfirming] = useState(false);
@@ -68,6 +70,9 @@ export function StripeCard({ stripe }: { stripe: PaymentsSettings['stripe'] }) {
             onSuccess: () => {
               setConfirming(false);
               toast(t('disconnected'));
+            },
+            onError: (error) => {
+              toast(userMessage(error, tErrors));
             },
           });
         }}

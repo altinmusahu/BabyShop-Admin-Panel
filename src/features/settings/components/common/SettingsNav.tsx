@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router';
 import { useTranslations } from 'use-intl';
 import { cn } from '@/shared/lib/cn';
-import { settingsPages } from '../../lib/sections';
+import { settingsPages } from '@/features/settings/lib/sections';
 
 /**
  * The sections of "Paramètres": a card with a line under each title on desktops, a row of pills
@@ -15,7 +15,7 @@ export function SettingsNav() {
       aria-label={t('navLabel')}
       className="min-w-0 rounded-card bg-white ring-2 ring-line ring-inset lg:sticky lg:top-6 lg:p-4"
     >
-      <p className="eyebrow hidden px-4 pt-2 pb-3 text-encre/65 lg:block">{t('title')}</p>
+      <p className="hidden px-4 pt-2 pb-3 eyebrow text-encre/65 lg:block">{t('title')}</p>
       <ul className="flex gap-1.5 overflow-x-auto p-2 lg:flex-col lg:overflow-visible lg:p-0">
         {settingsPages.map((page) => (
           <li key={page.key} className="shrink-0">

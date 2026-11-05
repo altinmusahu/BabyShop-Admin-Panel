@@ -31,7 +31,8 @@ export const settingsQueries = {
   team: () =>
     queryOptions({
       queryKey: queryKeys.team(),
-      queryFn: ({ signal }) => read(teamSchema, () => pendingApi.GET('/api/admin/team', { signal })),
+      queryFn: ({ signal }) =>
+        read(teamSchema, () => pendingApi.GET('/api/admin/team', { signal })),
     }),
 
   /** The latest entries of the activity log, for "Équipe & sécurité". */

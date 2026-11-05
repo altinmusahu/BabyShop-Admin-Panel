@@ -2,8 +2,8 @@ import { useId } from 'react';
 import { useController } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
 import { ToggleChip } from '@/shared/ui';
-import { shopLanguages } from '../../api/schemas';
-import type { ShopFormInput } from '../../schemas/shopForm';
+import { shopLanguages } from '@/features/settings/api/schemas';
+import type { ShopFormInput } from '@/features/settings/schemas/shopForm';
 import { SelectField, SwitchField } from '../common/fields';
 import { Rows, SettingsCard } from '../common/SettingsCard';
 
@@ -23,9 +23,7 @@ export function LanguagesCard() {
     const active = field.value.includes(language);
     // Kept in the shop's order (fr, de, en, it), whatever order they were turned on.
     field.onChange(
-      shopLanguages.filter((value) =>
-        value === language ? !active : field.value.includes(value),
-      ),
+      shopLanguages.filter((value) => (value === language ? !active : field.value.includes(value))),
     );
   };
 

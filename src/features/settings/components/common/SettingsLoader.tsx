@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { ErrorNotice, Skeleton } from '@/shared/ui';
-import { settingsQueries } from '../../api/queries';
-import type { SectionSettings, SettingsSection } from '../../api/schemas';
-import { pageOfSection } from '../../lib/sections';
+import { settingsQueries } from '@/features/settings/api/queries';
+import type { SectionSettings, SettingsSection } from '@/features/settings/api/schemas';
+import { pageOfSection } from '@/features/settings/lib/sections';
 import { SettingsShell } from './SettingsShell';
 
 type SettingsLoaderProps<S extends SettingsSection> = {

@@ -109,4 +109,6 @@ mock('DELETE', '/api/admin/team/{id}', ({ path }) => {
   return undefined;
 });
 
-mock('POST', '/api/admin/team/{id}/invitation', ({ path }) => (find(path.id) ? undefined : notFound()));
+mock('POST', '/api/admin/team/{id}/invitation', ({ path }) =>
+  find(path.id) ? undefined : notFound(),
+);

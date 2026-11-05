@@ -243,7 +243,11 @@ export const integrationKeys = [
   'Api',
 ] as const;
 export const integrationStatuses = ['Connected', 'ToConnect', 'ToChoose', 'Inactive'] as const;
-export const inactiveAccountRules = ['Anonymize2Years', 'Anonymize3Years', 'Anonymize5Years'] as const;
+export const inactiveAccountRules = [
+  'Anonymize2Years',
+  'Anonymize3Years',
+  'Anonymize5Years',
+] as const;
 
 export const integrationsSettingsSchema = z.object({
   /** Read-only. */

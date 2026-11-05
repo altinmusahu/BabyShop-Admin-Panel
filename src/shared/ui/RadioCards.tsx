@@ -16,7 +16,14 @@ type RadioCardsProps = {
 };
 
 /** One choice among a few, each a card with a line of explanation ("Ouverte", "Maintenance"). */
-export function RadioCards({ label, value, onValueChange, options, ref, className }: RadioCardsProps) {
+export function RadioCards({
+  label,
+  value,
+  onValueChange,
+  options,
+  ref,
+  className,
+}: RadioCardsProps) {
   return (
     <RadioGroup.Root
       aria-label={label}

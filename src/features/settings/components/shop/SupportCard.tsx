@@ -1,5 +1,5 @@
 import { useTranslations } from 'use-intl';
-import type { ShopFormInput } from '../../schemas/shopForm';
+import type { ShopFormInput } from '@/features/settings/schemas/shopForm';
 import { TextField } from '../common/fields';
 import { SettingsCard } from '../common/SettingsCard';
 

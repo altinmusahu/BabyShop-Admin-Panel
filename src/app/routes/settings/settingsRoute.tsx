@@ -13,8 +13,7 @@ const page = (path: string, component: PageComponent): RouteObject => ({
 export const settingsRoute: RouteObject = {
   path: 'parametres',
   children: [
-    { index: true, loader: () => redirect('/parametres/boutique') },
-    page('boutique', 'ShopSettings'),
+    { index: true, loader: () => redirect('/parametres/paiements') },
     page('paiements', 'PaymentsSettings'),
     page('livraison', 'ShippingSettings'),
     page('tva', 'VatSettings'),

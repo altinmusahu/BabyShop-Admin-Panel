@@ -1,8 +1,6 @@
 import type { SettingsSection } from '../api/schemas';
 
-/** The sub-pages of "Paramètres", in the design's order, with their address under /parametres. */
 export const settingsPages = [
-  { key: 'shop', path: 'boutique' },
   { key: 'payments', path: 'paiements' },
   { key: 'shipping', path: 'livraison' },
   { key: 'vat', path: 'tva' },
@@ -19,7 +17,6 @@ export const settingsPath = (key: SettingsPageKey) =>
 
 /** The page that shows each API section. */
 export const pageOfSection: Record<SettingsSection, SettingsPageKey> = {
-  shop: 'shop',
   payments: 'payments',
   shipping: 'shipping',
   vat: 'vat',

@@ -273,7 +273,7 @@ export const integrationsSettingsSchema = z.object({
 
 /** Each section's schema, by the `{section}` of `/api/admin/settings/{section}`. */
 export const sectionSchemas = {
-  shop: shopSettingsSchema,
+  // shop: shopSettingsSchema,
   payments: paymentsSettingsSchema,
   shipping: shippingSettingsSchema,
   vat: vatSettingsSchema,
@@ -286,7 +286,7 @@ export const sectionSchemas = {
 export type SettingsSection = keyof typeof sectionSchemas;
 export type SectionSettings<S extends SettingsSection> = z.output<(typeof sectionSchemas)[S]>;
 
-export type ShopSettings = SectionSettings<'shop'>;
+// export type ShopSettings = SectionSettings<'shop'>;
 export type PaymentsSettings = SectionSettings<'payments'>;
 export type ShippingSettings = SectionSettings<'shipping'>;
 export type VatSettings = SectionSettings<'vat'>;

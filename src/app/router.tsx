@@ -109,7 +109,22 @@ export const router = createBrowserRouter([
                 },
               },
               ...comingSoonRoutes.staff,
-              { loader: requireAdmin, children: [settingsRoute] },
+              {
+                path: 'fournisseurs',
+                lazy: {
+                  Component: async () => (await import('@/features/suppliers')).SuppliersPage,
+                },
+              },
+              {
+                loader: requireAdmin,
+                children: [
+                  settingsRoute,
+                  {
+                    path: 'utilisateurs',
+                    lazy: { Component: async () => (await import('@/features/users')).UsersPage },
+                  },
+                ],
+              },
               { path: '*', Component: NotFoundPage },
             ],
           },

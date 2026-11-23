@@ -93,6 +93,10 @@ export const queryKeys = {
   orderById: (orderId: string) => ['orders', 'by-id', orderId] as const,
 
   customers: (query: CustomersQuery) => ['customers', 'list', query] as const,
+  /** Prefix: every page of the users list. */
+  allUsers: () => ['session', 'users'] as const,
+  users: (page: number) => ['session', 'users', page] as const,
+  suppliers: () => ['session', 'suppliers'] as const,
 
   /** Prefix: every settings section. */
   allSettings: () => ['settings'] as const,

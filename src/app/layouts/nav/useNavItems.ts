@@ -11,6 +11,8 @@ export type NavKey =
   | 'brands'
   | 'ages'
   | 'stock'
+  | 'supplier'
+  | 'users'
   | 'customers'
   | 'birthLists'
   | 'promoCodes'
@@ -48,7 +50,9 @@ export function useNavItems(): NavItem[] {
       ],
     },
     { key: 'stock', to: '/stock', badge: counts.data?.stockAlerts ?? 0 },
+    { key: 'supplier', to: '/fournisseurs', badge: 0 },
     { key: 'customers', to: '/clients', badge: 0 },
+    { key: 'users', to: '/utilisateurs', badge: 0, adminOnly: true },
     { key: 'birthLists', to: '/listes-de-naissance', badge: 0 },
     { key: 'promoCodes', to: '/codes-promo', badge: 0 },
     { key: 'returns', to: '/retours', badge: counts.data?.returnsToHandle ?? 0 },

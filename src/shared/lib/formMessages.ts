@@ -24,6 +24,8 @@ export const formMessageKeys = [
   'ide',
   'postalCode',
   'iban',
+  'countryCode',
+  'currencyCode',
 ] as const;
 export type FormMessageKey = (typeof formMessageKeys)[number];
 

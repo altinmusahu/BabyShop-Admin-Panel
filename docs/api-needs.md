@@ -48,6 +48,10 @@ the cookie (`credentials: 'include'`). For that to work the API needs:
 
 - `GET /api/admin/search?q=` → orders, customers and products in one search (the dashboard search box only jumps to an order number or searches customers until then).
 
+## Supplier administrators
+
+The Supplier screen uses the existing `GET /api/suppliers` and `POST /api/suppliers`. Users lists accounts through `GET /api/users`. "Ajouter un utilisateur" calls `POST /api/users/create-user` (Admin), which creates a Staff account, tied to a supplier when `supplierId` is set. The panel sends the initial password `FirstnameLastname` (spaces removed) and `marketingConsent: false`. The route is shipped in the backend but not yet in `schema.d.ts`, so it is typed in `pending.ts` until the next `pnpm api:gen`.
+
 ## Stock
 
 The Stock screen (`/stock`) uses the shipped `GET /api/stock?language&view=tous|bas|epuises&q&sort=product|available|reorder-asc|desc&page&pageSize` for the list, and per variant `/api/variants/{variantId}/stock`, `/stock/adjustments` and `/stock/movements` behind its "Ajuster" button. Nothing missing.

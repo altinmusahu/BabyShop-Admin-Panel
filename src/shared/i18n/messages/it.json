@@ -27,6 +27,8 @@
     "notFoundBody": "Il link potrebbe essere vecchio. Ritrova la strada dal menu."
   },
   "forms": {
+    "countryCode": "Inserisci un codice paese di due lettere, ad esempio CH.",
+    "currencyCode": "Inserisci un codice valuta di tre lettere, ad esempio CHF.",
     "required": "Questo campo è obbligatorio.",
     "email": "Inserisci un indirizzo e-mail valido.",
     "amount": "Inserisci un importo, per esempio 24.90.",
@@ -56,6 +58,8 @@
     "it": "Italiano"
   },
   "nav": {
+    "supplier": "Fornitore",
+    "users": "Utenti",
     "label": "Navigazione principale",
     "home": "babyin admin, panoramica",
     "admin": "Admin",
@@ -78,6 +82,8 @@
     "journal": "Journal",
     "settings": "Impostazioni",
     "badge": {
+      "supplier": "{count}",
+      "users": "{count}",
       "dashboard": "{count}",
       "orders": "{count, plural, one {# ordine da preparare} other {# ordini da preparare}}",
       "products": "{count}",
@@ -611,6 +617,58 @@
       "deactivateInstead": "Disattiva invece la marca",
       "deactivated": "Marca «{name}» disattivata."
     }
+  },
+  "suppliers": {
+    "requiredFields": "Il nome del fornitore, il codice paese, la valuta e il termine di pagamento sono obbligatori.",
+    "contactName": "Nome del referente (facoltativo)",
+    "phoneNumber": "Numero di telefono (facoltativo)",
+    "website": "Sito web (facoltativo)",
+    "vatNumber": "Partita IVA (facoltativa)",
+    "street": "Via e numero civico (facoltativi)",
+    "postalCode": "Codice postale (facoltativo)",
+    "city": "Città (facoltativa)",
+    "defaultLeadTimeDays": "Tempo di consegna abituale (giorni) (facoltativo)",
+    "notes": "Note (facoltative)",
+    "title": "Fornitori",
+    "add": "Aggiungi fornitore",
+    "name": "Nome del fornitore",
+    "emailOptional": "Email di contatto (facoltativa)",
+    "countryCode": "Codice paese",
+    "currency": "Valuta",
+    "paymentTermsDays": "Termine di pagamento (giorni)",
+    "create": "Crea fornitore",
+    "created": "Fornitore creato.",
+    "empty": "Nessun fornitore presente."
+  },
+  "users": {
+    "title": "Utenti",
+    "empty": "Nessun utente in questa pagina.",
+    "roles": {
+      "Customer": "Cliente",
+      "Staff": "Personale",
+      "Admin": "Amministratore"
+    },
+    "add": "Aggiungi un utente",
+    "description": "L’account entra a far parte del team del negozio.",
+    "firstName": "Nome",
+    "lastName": "Cognome",
+    "email": "E-mail",
+    "phoneNumber": "Telefono (facoltativo)",
+    "language": "Lingua",
+    "languages": {
+      "fr": "Francese",
+      "de": "Tedesco",
+      "en": "Inglese",
+      "it": "Italiano"
+    },
+    "supplier": "Fornitore (facoltativo)",
+    "noSupplier": "Nessun fornitore",
+    "supplierHint": "Sono proposti solo i fornitori attivi.",
+    "createSupplier": "Vedi i fornitori",
+    "passwordRule": "La password iniziale sarà il nome seguito dal cognome, senza spazi.",
+    "passwordPreview": "Password iniziale: {password}",
+    "create": "Crea utente",
+    "created": "Utente creato. Password iniziale: {password}"
   },
   "customers": {
     "title": "Clienti",

@@ -27,6 +27,8 @@
     "notFoundBody": "Der Link ist vielleicht veraltet. Finden Sie Ihren Weg über das Menü."
   },
   "forms": {
+    "countryCode": "Geben Sie einen zweistelligen Ländercode ein, zum Beispiel CH.",
+    "currencyCode": "Geben Sie einen dreistelligen Währungscode ein, zum Beispiel CHF.",
     "required": "Dieses Feld ist erforderlich.",
     "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
     "amount": "Geben Sie einen Betrag ein, zum Beispiel 24.90.",
@@ -56,6 +58,8 @@
     "it": "Italienisch"
   },
   "nav": {
+    "supplier": "Lieferant",
+    "users": "Benutzer",
     "label": "Hauptnavigation",
     "home": "babyin Admin, Übersicht",
     "admin": "Admin",
@@ -78,6 +82,8 @@
     "journal": "Journal",
     "settings": "Einstellungen",
     "badge": {
+      "supplier": "{count}",
+      "users": "{count}",
       "dashboard": "{count}",
       "orders": "{count, plural, one {# Bestellung vorzubereiten} other {# Bestellungen vorzubereiten}}",
       "products": "{count}",
@@ -611,6 +617,58 @@
       "deactivateInstead": "Marke stattdessen deaktivieren",
       "deactivated": "Marke «{name}» deaktiviert."
     }
+  },
+  "suppliers": {
+    "requiredFields": "Lieferantenname, Ländercode, Währung und Zahlungsfrist sind Pflichtfelder.",
+    "contactName": "Kontaktperson (optional)",
+    "phoneNumber": "Telefonnummer (optional)",
+    "website": "Website (optional)",
+    "vatNumber": "Mehrwertsteuernummer (optional)",
+    "street": "Strasse und Hausnummer (optional)",
+    "postalCode": "Postleitzahl (optional)",
+    "city": "Ort (optional)",
+    "defaultLeadTimeDays": "Übliche Lieferzeit (Tage) (optional)",
+    "notes": "Notizen (optional)",
+    "title": "Lieferanten",
+    "add": "Lieferant hinzufügen",
+    "name": "Name des Lieferanten",
+    "emailOptional": "Kontakt-E-Mail (optional)",
+    "countryCode": "Ländercode",
+    "currency": "Währung",
+    "paymentTermsDays": "Zahlungsfrist (Tage)",
+    "create": "Lieferant erstellen",
+    "created": "Lieferant erstellt.",
+    "empty": "Noch keine Lieferanten vorhanden."
+  },
+  "users": {
+    "title": "Benutzer",
+    "empty": "Keine Benutzer auf dieser Seite.",
+    "roles": {
+      "Customer": "Kunde",
+      "Staff": "Mitarbeiter",
+      "Admin": "Administrator"
+    },
+    "add": "Benutzer hinzufügen",
+    "description": "Das Konto wird Teil des Shop-Teams.",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "email": "E-Mail",
+    "phoneNumber": "Telefon (optional)",
+    "language": "Sprache",
+    "languages": {
+      "fr": "Französisch",
+      "de": "Deutsch",
+      "en": "Englisch",
+      "it": "Italienisch"
+    },
+    "supplier": "Lieferant (optional)",
+    "noSupplier": "Kein Lieferant",
+    "supplierHint": "Nur aktive Lieferanten werden angezeigt.",
+    "createSupplier": "Lieferanten anzeigen",
+    "passwordRule": "Das Startpasswort ist der Vorname gefolgt vom Nachnamen, ohne Leerzeichen.",
+    "passwordPreview": "Startpasswort: {password}",
+    "create": "Benutzer erstellen",
+    "created": "Benutzer erstellt. Startpasswort: {password}"
   },
   "customers": {
     "title": "Kundschaft",

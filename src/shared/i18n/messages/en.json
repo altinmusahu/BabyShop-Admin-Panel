@@ -27,6 +27,8 @@
     "notFoundBody": "The link may be out of date. Find your way from the menu."
   },
   "forms": {
+    "countryCode": "Use a two-letter country code, such as CH.",
+    "currencyCode": "Use a three-letter currency code, such as CHF.",
     "required": "This field is required.",
     "email": "Enter a valid email address.",
     "amount": "Enter an amount, for example 24.90.",
@@ -56,6 +58,8 @@
     "it": "Italian"
   },
   "nav": {
+    "supplier": "Supplier",
+    "users": "Users",
     "label": "Main navigation",
     "home": "babyin admin, dashboard",
     "admin": "Admin",
@@ -78,6 +82,8 @@
     "journal": "Journal",
     "settings": "Settings",
     "badge": {
+      "supplier": "{count}",
+      "users": "{count}",
       "dashboard": "{count}",
       "orders": "{count, plural, one {# order to prepare} other {# orders to prepare}}",
       "products": "{count}",
@@ -611,6 +617,58 @@
       "deactivateInstead": "Deactivate the brand instead",
       "deactivated": "Brand “{name}” deactivated."
     }
+  },
+  "suppliers": {
+    "requiredFields": "Supplier name, country code, currency and payment terms are required.",
+    "contactName": "Contact name (Optional)",
+    "phoneNumber": "Phone number (Optional)",
+    "website": "Website (Optional)",
+    "vatNumber": "VAT number (Optional)",
+    "street": "Street address (Optional)",
+    "postalCode": "Postal code (Optional)",
+    "city": "City (Optional)",
+    "defaultLeadTimeDays": "Default lead time (days) (Optional)",
+    "notes": "Notes (Optional)",
+    "title": "Suppliers",
+    "add": "Add supplier",
+    "name": "Supplier name",
+    "emailOptional": "Contact email (Optional)",
+    "countryCode": "Country code",
+    "currency": "Currency",
+    "paymentTermsDays": "Payment terms (days)",
+    "create": "Create supplier",
+    "created": "Supplier created.",
+    "empty": "No suppliers yet."
+  },
+  "users": {
+    "title": "Users",
+    "empty": "No users on this page.",
+    "roles": {
+      "Customer": "Customer",
+      "Staff": "Staff",
+      "Admin": "Administrator"
+    },
+    "add": "Add a user",
+    "description": "The account joins the shop team.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phoneNumber": "Phone (optional)",
+    "language": "Language",
+    "languages": {
+      "fr": "French",
+      "de": "German",
+      "en": "English",
+      "it": "Italian"
+    },
+    "supplier": "Supplier (optional)",
+    "noSupplier": "No supplier",
+    "supplierHint": "Only active suppliers are listed.",
+    "createSupplier": "View suppliers",
+    "passwordRule": "The initial password will be the first name followed by the last name, without spaces.",
+    "passwordPreview": "Initial password: {password}",
+    "create": "Create user",
+    "created": "User created. Initial password: {password}"
   },
   "customers": {
     "title": "Customers",

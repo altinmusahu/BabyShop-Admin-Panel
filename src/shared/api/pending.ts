@@ -7,6 +7,7 @@
 type Json<T> = { content: { 'application/json': T } };
 type Ok = { 200: { headers: Record<string, unknown>; content: { 'application/json': unknown } } };
 type NoContent = { 204: { headers: Record<string, unknown>; content?: never } };
+type Created = { 201: { headers: Record<string, unknown>; content: { 'application/json': unknown } } };
 type Params<Q, P> = [P] extends [undefined] ? { query?: Q } : { query?: Q; path: P };
 
 /** A GET with query `Q` and path parameters `P` (`undefined` when there are none). */
@@ -62,6 +63,26 @@ export type PendingPaths = {
   '/api/admin/settings/shipping/la-poste/connect': Send<'post', undefined>;
   /** Turns on an app of "Applications connectées" (newsletter, Google Shopping…). */
   '/api/admin/integrations/{key}/connect': Send<'post', undefined, { key: string }>;
+
+  /**
+   * Shipped in the backend (`UsersController`), not yet in `schema.d.ts`: creates a Staff account,
+   * tied to a supplier when `supplierId` is set. Move to `api` after the next `pnpm api:gen`.
+   */
+  '/api/users/create-user': Send<
+    'post',
+    {
+      email: string;
+      password: string;
+      firstName: string;
+      lastName: string;
+      phoneNumber: string | null;
+      preferredLanguage: string;
+      marketingConsent: boolean;
+      supplierId: string | null;
+    },
+    undefined,
+    Created
+  >;
 
   /** Members of the back office with their role, 2FA and last sign-in. */
   '/api/admin/team': Get;

@@ -13,6 +13,7 @@ export function UsersPage() {
   const t = useTranslations('users');
   const [{ page }, , hrefFor] = useSearchState(pageParams);
   const users = useQuery(userList(page));
+  const filteredUsers = users.data?.items.filter(v => v.role === 'Admin' || v.role === 'Staff') ?? [];
   const [adding, setAdding] = useState(false);
   return (
     <div className="flex flex-col gap-6">
@@ -38,7 +39,7 @@ export function UsersPage() {
           <p>{t('empty')}</p>
         ) : (
           <ul className="divide-y divide-line">
-            {users.data.items.map((user) => (
+            {filteredUsers.map((user) => (
               <li key={user.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <div>
                   <p className="font-bold">

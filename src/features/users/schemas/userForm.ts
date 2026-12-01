@@ -18,8 +18,3 @@ export const userForm = z.object({
 
 export type UserInput = z.input<typeof userForm>;
 export type UserValues = z.output<typeof userForm>;
-
-/** The first password of an account created here: first name then last name, without spaces. */
-export function initialPassword(firstName: string, lastName: string): string {
-  return `${firstName}${lastName}`.replace(/\s+/g, '');
-}

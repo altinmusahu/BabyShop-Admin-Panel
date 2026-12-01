@@ -21,8 +21,8 @@
     "suspended": "Dieses Konto ist gesperrt. Bitten Sie eine Administratorin oder einen Administrator, es wieder freizuschalten.",
     "retry": "Erneut versuchen",
     "backToDashboard": "Zurück zur Übersicht",
-    "forbiddenTitle": "Nur für Administratoren",
-    "forbiddenBody": "Diese Seite ist Administrator-Konten vorbehalten. Fragen Sie bei Bedarf einen Administrator.",
+    "forbiddenTitle": "Kein Zugriff",
+    "forbiddenBody": "Ihr Konto hat keinen Zugriff auf diese Seite. Wenden Sie sich an einen Administrator, wenn Sie ihn benötigen.",
     "notFoundTitle": "Diese Seite gibt es nicht",
     "notFoundBody": "Der Link ist vielleicht veraltet. Finden Sie Ihren Weg über das Menü."
   },
@@ -49,7 +49,9 @@
     "dateOrder": "Das Enddatum muss nach dem Startdatum liegen.",
     "ide": "Format CHE-123.456.789, zum Beispiel CHE-123.456.789 MWST.",
     "postalCode": "Vier Ziffern, zum Beispiel 8001.",
-    "iban": "Geben Sie eine Schweizer IBAN ein, zum Beispiel CH93 0076 2011 6238 5295 7."
+    "iban": "Geben Sie eine Schweizer IBAN ein, zum Beispiel CH93 0076 2011 6238 5295 7.",
+    "passwordLength": "Verwenden Sie mindestens 8 Zeichen.",
+    "passwordMatch": "Die beiden Passwörter stimmen nicht überein."
   },
   "languages": {
     "fr": "Französisch",
@@ -105,8 +107,10 @@
     "logout": "Abmelden",
     "role": {
       "Staff": "Team",
-      "Admin": "Administrator"
-    }
+      "Admin": "Administrator",
+      "Supplier": "Lieferant"
+    },
+    "logoutFailed": "Die Abmeldung hat nicht funktioniert, Sie sind noch angemeldet."
   },
   "auth": {
     "admin": "Admin",
@@ -115,7 +119,13 @@
     "email": "E-Mail",
     "password": "Passwort",
     "submit": "Anmelden",
-    "noAccess": "Dies ist ein Kundenkonto. Das Backoffice ist dem babyin Team vorbehalten: Melden Sie sich mit Ihrem Team-Konto an."
+    "noAccess": "Dies ist ein Kundenkonto. Das Backoffice ist dem babyin Team vorbehalten: Melden Sie sich mit Ihrem Team-Konto an.",
+    "setPasswordTitle": "Passwort festlegen",
+    "setPasswordIntro": "Sie melden sich zum ersten Mal im Backoffice an. Legen Sie das Passwort für das Konto {email} fest.",
+    "newPassword": "Neues Passwort",
+    "newPasswordHint": "Mindestens 8 Zeichen.",
+    "confirmPassword": "Passwort bestätigen",
+    "setPasswordSubmit": "Speichern und anmelden"
   },
   "dashboard": {
     "title": "Übersicht",
@@ -665,10 +675,9 @@
     "noSupplier": "Kein Lieferant",
     "supplierHint": "Nur aktive Lieferanten werden angezeigt.",
     "createSupplier": "Lieferanten anzeigen",
-    "passwordRule": "Das Startpasswort ist der Vorname gefolgt vom Nachnamen, ohne Leerzeichen.",
-    "passwordPreview": "Startpasswort: {password}",
+    "passwordRule": "Die Person legt ihr Passwort bei der ersten Anmeldung im Backoffice mit dieser E-Mail selbst fest.",
     "create": "Benutzer erstellen",
-    "created": "Benutzer erstellt. Startpasswort: {password}"
+    "created": "Benutzer erstellt. Das Passwort wird bei der ersten Anmeldung festgelegt."
   },
   "customers": {
     "title": "Kundschaft",

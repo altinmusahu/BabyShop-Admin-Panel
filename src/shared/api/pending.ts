@@ -31,8 +31,17 @@ type Section = { section: string };
 type SettingsBody = Record<string, unknown>;
 
 export type PendingPaths = {
-  /** Clears the `access_token` cookie. */
+  /**
+   * Shipped in the backend (`AuthController`), not yet in `schema.d.ts`: clears the
+   * `access_token` cookie. Move to `api` after the next `pnpm api:gen`.
+   */
   '/api/auth/logout': Send<'post', undefined>;
+  /**
+   * Shipped in the backend (`AuthController`), not yet in `schema.d.ts`: the first sign-in of an
+   * account created without a password. Sets the password, then the `access_token` cookie.
+   * Move to `api` after the next `pnpm api:gen`.
+   */
+  '/api/auth/signup_and_login': Send<'post', { userId: string; password: string }, undefined, Ok>;
 
   /** Badges of the navigation: orders to prepare, stock alerts, returns to handle. */
   '/api/admin/counts': Get;
@@ -40,6 +49,12 @@ export type PendingPaths = {
   '/api/admin/dashboard': Get<Language>;
   /** Variants at or under their reorder level, with the customers waiting for them. */
   '/api/admin/stock/low': Get<Language>;
+
+  /**
+   * Shipped in the backend (`OrdersController`), not yet in `schema.d.ts`: how many orders are
+   * `Placed` (waiting to be prepared), as a bare number. Move to `api` after the next `pnpm api:gen`.
+   */
+  '/api/orders/get-number-order': Get;
 
   /** Orders of one tab (a-preparer, expediees, livrees, retours, toutes), with customer and delivery. */
   '/api/admin/orders': Get<Language & Paging & { view: string }>;

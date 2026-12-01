@@ -1,65 +1,24 @@
-const STORAGE_KEY = 'babyin.admin.session';
-
 export type StaffRole = 'Staff' | 'Admin';
-
-/**
- * Who is signed in, as `/api/auth/login_admin` answers it. Not a credential: the JWT is an
- * HttpOnly `access_token` cookie set by the API, which scripts cannot read. Customers never get a
- * session here.
- */
-export type Session = { userId: string; role: StaffRole };
 
 export function isStaffRole(value: unknown): value is StaffRole {
   return value === 'Staff' || value === 'Admin';
 }
 
-function isSession(value: unknown): value is Session {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'userId' in value &&
-    'role' in value &&
-    typeof value.userId === 'string' &&
-    isStaffRole(value.role)
-  );
-}
-
-/** Storage can be unavailable (private mode, blocked site data): never let that throw. */
-function safely<T>(run: () => T, fallback: T): T {
-  try {
-    return run();
-  } catch {
-    return fallback;
-  }
-}
-
-function read(): Session | null {
-  return safely(() => {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const value: unknown = JSON.parse(raw);
-    return isSession(value) ? value : null;
-  }, null);
-}
-
-let current = read();
+/**
+ * Nothing about the session is stored in the browser: the API's HttpOnly `access_token` cookie
+ * is the only truth, and `GET /api/users/me` says who it belongs to. This flag only remembers
+ * that the API answered 401 (cookie missing or expired), so open pages go back to sign-in; it
+ * clears as soon as `/api/users/me` answers again.
+ */
+let signedOut = false;
 const listeners = new Set<() => void>();
 
-/**
- * The signed-in staff member, for the guards and the navigation. Kept in sessionStorage: it ends
- * with the tab, so a shared shop computer is not left signed in. The cookie decides what the API
- * accepts; a 401 from the API ends this session too.
- */
-export const sessionStore = {
-  get: (): Session | null => current,
+export const signedOutStore = {
+  get: (): boolean => signedOut,
 
-  set: (session: Session | null) => {
-    if (session === current) return;
-    current = session;
-    safely(() => {
-      if (session) window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-      else window.sessionStorage.removeItem(STORAGE_KEY);
-    }, undefined);
+  set: (value: boolean) => {
+    if (value === signedOut) return;
+    signedOut = value;
     for (const listener of listeners) listener();
   },
 
@@ -68,5 +27,18 @@ export const sessionStore = {
     return () => {
       listeners.delete(listener);
     };
+  },
+};
+
+/**
+ * The supplier a signed-in supplier account works for (`null` for the shop team). Set by the
+ * session check before any page renders; the API client adds it to the lists it scopes.
+ */
+let supplierScope: string | null = null;
+
+export const supplierScopeStore = {
+  get: (): string | null => supplierScope,
+  set: (supplierId: string | null) => {
+    supplierScope = supplierId;
   },
 };

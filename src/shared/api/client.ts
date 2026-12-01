@@ -4,7 +4,7 @@ import { toApiError } from './errors';
 import { mockMiddleware } from './mocks';
 import type { PendingPaths } from './pending';
 import type { paths } from './schema';
-import { sessionStore } from './session';
+import { signedOutStore, supplierScopeStore } from './session';
 
 const options: ClientOptions = {
   // Always same origin: `/api` goes through the Vite proxy in development and through `server.mjs`
@@ -16,18 +16,48 @@ const options: ClientOptions = {
 };
 
 /**
- * Sends the interface language with every call, so ProblemDetails come back in it. A 401 means the
- * cookie is missing or expired: end the session, the guard redirects.
+ * The lists, counts and figures a supplier account sees for its own supplier only: the panel adds
+ * `?supplierId=` to them. The API must check it against the token (see docs/api-needs.md):
+ * this parameter alone keeps nothing private.
+ */
+const SUPPLIER_SCOPED = new Set([
+  '/api/admin/dashboard',
+  '/api/admin/counts',
+  '/api/admin/stock/low',
+  '/api/orders/get-total-by-day',
+  '/api/orders/get-number-order',
+  '/api/admin/orders',
+  '/api/admin/orders/tabs',
+  '/api/orders/all_orders',
+  '/api/products',
+  '/api/stock',
+  '/api/returns/all_returns',
+  '/api/users',
+]);
+
+function withSupplierScope(request: Request): Request {
+  const supplierId = supplierScopeStore.get();
+  if (!supplierId || request.method !== 'GET') return request;
+  const url = new URL(request.url);
+  if (!SUPPLIER_SCOPED.has(url.pathname.replace(/\/$/, ''))) return request;
+  url.searchParams.set('supplierId', supplierId);
+  return new Request(url, request);
+}
+
+/**
+ * Sends the interface language with every call, so ProblemDetails come back in it, and the
+ * supplier on the lists it scopes. A 401 means the cookie is missing or expired: open pages go
+ * back to sign-in.
  */
 const session: Middleware = {
   onRequest({ request }) {
     if (document.documentElement.lang) {
       request.headers.set('Accept-Language', document.documentElement.lang);
     }
-    return request;
+    return withSupplierScope(request);
   },
   onResponse({ response }) {
-    if (response.status === 401) sessionStore.set(null);
+    if (response.status === 401) signedOutStore.set(true);
     return response;
   },
 };

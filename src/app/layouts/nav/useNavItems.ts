@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useSession } from '@/features/auth';
+import { useSession, type Audience } from '@/features/auth';
 import { dashboardQueries } from '@/features/dashboard';
 import { useOrdersToPrepare } from '@/features/orders';
 
@@ -29,36 +29,66 @@ export type NavItem = {
   children?: NavItem[];
 };
 
-/** The sidebar, in the design's order, with live badges. Admin-only entries are left out for staff. */
+type NavEntry = Omit<NavItem, 'children'> & {
+  /** Who sees it; the routes refuse the same audiences (see router.tsx). */
+  for: readonly Audience[];
+  children?: NavEntry[];
+};
+
+const EVERYONE = ['admin', 'staff', 'supplier'] as const;
+const SHOP_TEAM = ['admin', 'staff'] as const;
+
+/** Only the entries the session's audience may open; a section without children loses its list. */
+function visibleTo(audience: Audience, entries: NavEntry[]): NavItem[] {
+  return entries
+    .filter((entry) => entry.for.includes(audience))
+    .map((entry) => {
+      const item: NavItem = { key: entry.key, to: entry.to, badge: entry.badge };
+      if (entry.end) item.end = true;
+      const visible = entry.children ? visibleTo(audience, entry.children) : [];
+      if (visible.length > 0) item.children = visible;
+      return item;
+    });
+}
+
+/**
+ * The sidebar, in the design's order, with live badges. A supplier's account sees its own
+ * dashboard, orders, products, stock, returns and users; staff see everything but users and
+ * settings.
+ */
 export function useNavItems(): NavItem[] {
   const session = useSession();
   const toPrepare = useOrdersToPrepare();
   const counts = useQuery(dashboardQueries.counts());
-  const isAdmin = session?.role === 'Admin';
+  if (!session) return [];
 
-  const items: (NavItem & { adminOnly?: boolean })[] = [
-    { key: 'dashboard', to: '/', badge: 0, end: true },
-    { key: 'orders', to: '/commandes', badge: toPrepare },
+  return visibleTo(session.audience, [
+    { key: 'dashboard', to: '/', badge: 0, end: true, for: EVERYONE },
+    { key: 'orders', to: '/commandes', badge: toPrepare, for: EVERYONE },
     {
       key: 'products',
       to: '/produits',
       badge: 0,
+      for: EVERYONE,
       children: [
-        { key: 'categories', to: '/produits/categories', badge: 0 },
-        { key: 'brands', to: '/produits/marques', badge: 0 },
-        { key: 'ages', to: '/produits/ages', badge: 0 },
+        { key: 'categories', to: '/produits/categories', badge: 0, for: SHOP_TEAM },
+        { key: 'brands', to: '/produits/marques', badge: 0, for: SHOP_TEAM },
+        { key: 'ages', to: '/produits/ages', badge: 0, for: SHOP_TEAM },
       ],
     },
-    { key: 'stock', to: '/stock', badge: counts.data?.stockAlerts ?? 0 },
-    { key: 'supplier', to: '/fournisseurs', badge: 0 },
-    { key: 'customers', to: '/clients', badge: 0 },
-    { key: 'users', to: '/utilisateurs', badge: 0, adminOnly: true },
-    { key: 'birthLists', to: '/listes-de-naissance', badge: 0 },
-    { key: 'promoCodes', to: '/codes-promo', badge: 0 },
-    { key: 'returns', to: '/retours', badge: counts.data?.returnsToHandle ?? 0 },
-    { key: 'journal', to: '/journal', badge: 0 },
-    { key: 'settings', to: '/parametres', badge: 0, adminOnly: true },
-  ];
-
-  return items.filter((item) => !item.adminOnly || isAdmin);
+    { key: 'stock', to: '/stock', badge: counts.data?.stockAlerts ?? 0, for: EVERYONE },
+    { key: 'supplier', to: '/fournisseurs', badge: 0, for: SHOP_TEAM },
+    { key: 'customers', to: '/clients', badge: 0, for: SHOP_TEAM },
+    { key: 'users', to: '/utilisateurs', badge: 0, for: ['admin', 'supplier'] },
+    { key: 'birthLists', to: '/listes-de-naissance', badge: 0, for: SHOP_TEAM },
+    { key: 'promoCodes', to: '/codes-promo', badge: 0, for: SHOP_TEAM },
+    {
+      key: 'returns',
+      to: '/retours',
+      badge: counts.data?.returnsToHandle ?? 0,
+      for: EVERYONE,
+    },
+    { key: 'journal', to: '/journal', badge: 0, for: SHOP_TEAM },
+    { key: 'settings', to: '/parametres', badge: 0, for: ['admin'] },
+  ]);
 }

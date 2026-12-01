@@ -8,10 +8,12 @@ import {
   orderDetailSchema,
   orderPageSchema,
   orderTabsSchema,
+  ordersToPrepareSchema,
   type OrderView,
 } from './schemas';
 
 export const ORDERS_PAGE_SIZE = 20;
+const MINUTE_MS = 60_000;
 
 type OrdersListQuery = { view: OrderView; page: number; pageSize?: number; locale: Locale };
 
@@ -55,6 +57,18 @@ export const ordersQueries = {
       queryKey: queryKeys.orderTabs(),
       queryFn: ({ signal }) =>
         read(orderTabsSchema, () => pendingApi.GET('/api/admin/orders/tabs', { signal })),
+    }),
+
+  /** How many orders wait to be prepared (`Placed`), for the navigation badge. */
+  toPrepare: () =>
+    queryOptions({
+      queryKey: queryKeys.ordersToPrepare(),
+      queryFn: ({ signal }) =>
+        read(ordersToPrepareSchema, () =>
+          pendingApi.GET('/api/orders/get-number-order', { signal }),
+        ),
+      // New orders come in all day: refresh while the back office stays open.
+      refetchInterval: 5 * MINUTE_MS,
     }),
 
   detail: (orderId: string, locale: Locale) =>

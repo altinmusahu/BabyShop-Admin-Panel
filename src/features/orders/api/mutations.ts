@@ -19,6 +19,7 @@ export function useMarkShipped() {
       Promise.all([
         queryClient.invalidateQueries({ queryKey: queryKeys.orderLists() }),
         queryClient.invalidateQueries({ queryKey: queryKeys.orderTabs() }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.ordersToPrepare() }),
         queryClient.invalidateQueries({ queryKey: queryKeys.orderDetail(orderId) }),
         queryClient.invalidateQueries({ queryKey: queryKeys.dashboards() }),
       ]),

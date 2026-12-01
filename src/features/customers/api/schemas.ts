@@ -28,6 +28,7 @@ export const customerSchema = z.object({
   createdAt: z.string(),
   lastLoginAt: z.string().nullable(),
   orderCount: z.number().int(),
+  supplierName: z.string().nullable(),
 });
 
 export const customerPageSchema = z.object({

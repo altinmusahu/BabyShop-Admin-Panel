@@ -44,9 +44,13 @@ src/
 
 ## Behaviour
 
-- Staff and Admin only. A customer token is refused and not stored. The JWT is the API's HttpOnly `access_token` cookie (`credentials: 'include'`); `{ userId, role }` in sessionStorage. 401 →
-  signed out. `requireStaff` on the layout (`/connexion?retour=`), `requireAdmin` on admin screens;
-  hide navigation the role cannot use.
+- Staff and Admin only. A customer token is refused. The JWT is the API's HttpOnly `access_token`
+  cookie (`credentials: 'include'`) and the only session: nothing is stored in the browser, the
+  guards ask `/api/users/me` who it belongs to. 401 → signed out. `requireStaff` on the layout
+  (`/connexion?retour=`), `requireAudience('admin' | 'staff' | 'supplier')` on restricted screens;
+  hide navigation the audience cannot use.
+- A supplier's account (Staff with `supplierId`) sees its own data only: the API client adds
+  `?supplierId=` to the lists in `SUPPLIER_SCOPED`, and the API checks it against the token.
 - Lists keep tab, search, sort and page in the URL (`useSearchState`); the data source sorts
   (`manualSorting`), never a single page in the browser.
 - Forms: inline errors, focus the first invalid field, confirm destructive actions, toast on success.

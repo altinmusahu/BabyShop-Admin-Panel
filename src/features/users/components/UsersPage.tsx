@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslations } from 'use-intl';
+import { useSession } from '@/features/auth';
 import { z } from 'zod';
 import { useSearchState } from '@/shared/lib/useSearchState';
 import { Button, Card, ErrorNotice, PageHeader, Pagination, PlusIcon, Skeleton } from '@/shared/ui';
@@ -13,21 +14,26 @@ export function UsersPage() {
   const t = useTranslations('users');
   const [{ page }, , hrefFor] = useSearchState(pageParams);
   const users = useQuery(userList(page));
-  const filteredUsers = users.data?.items.filter(v => v.role === 'Admin' || v.role === 'Staff') ?? [];
+  const filteredUsers =
+    users.data?.items.filter((v) => v.role === 'Admin' || v.role === 'Staff') ?? [];
   const [adding, setAdding] = useState(false);
+  // Creating accounts is for admins (`/api/users/create-user`); a supplier only sees its own.
+  const canAdd = useSession()?.role === 'Admin';
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title={t('title')}
         actions={
-          <Button
-            onClick={() => {
-              setAdding(true);
-            }}
-          >
-            <PlusIcon />
-            {t('add')}
-          </Button>
+          canAdd && (
+            <Button
+              onClick={() => {
+                setAdding(true);
+              }}
+            >
+              <PlusIcon />
+              {t('add')}
+            </Button>
+          )
         }
       />
       <Card>
@@ -47,7 +53,7 @@ export function UsersPage() {
                   </p>
                   <p>{user.email}</p>
                 </div>
-                <span>{t(`roles.${user.role}`)}</span>
+                <span>{t(`roles.${user.role}`)} {user.supplierName}</span>
               </li>
             ))}
           </ul>

@@ -1,10 +1,13 @@
 import { useNavigate, useSearchParams } from 'react-router';
 import { useTranslations } from 'use-intl';
-import { LoginForm } from '@/features/auth';
+import { SignIn } from '@/features/auth';
 import { Card, Logo } from '@/shared/ui';
 import { safeReturnPath } from '@/app/layouts/guards';
 
-/** `/connexion`: staff sign in, then go back to the page that sent them here. */
+/**
+ * `/connexion`: staff sign in (choosing their password the first time), then go back to the page
+ * that sent them here.
+ */
 export function LoginPage() {
   const t = useTranslations('auth');
   const navigate = useNavigate();
@@ -19,11 +22,7 @@ export function LoginPage() {
             {t('admin')}
           </span>
         </div>
-        <div className="flex flex-col gap-2">
-          <h1 className="text-title font-semibold">{t('title')}</h1>
-          <p className="text-body text-encre/80">{t('intro')}</p>
-        </div>
-        <LoginForm
+        <SignIn
           onSignedIn={() => {
             void navigate(safeReturnPath(params.get('retour')), { replace: true });
           }}

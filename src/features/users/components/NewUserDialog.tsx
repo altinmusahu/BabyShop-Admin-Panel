@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { ComponentProps } from 'react';
-import { Controller, useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { useTranslations } from 'use-intl';
 import { locales } from '@/shared/i18n/config';
 import {
@@ -15,13 +15,7 @@ import {
   useToast,
 } from '@/shared/ui';
 import { useCreateUser } from '../api/mutations';
-import {
-  initialPassword,
-  noSupplier,
-  userForm,
-  type UserInput,
-  type UserValues,
-} from '../schemas/userForm';
+import { noSupplier, userForm, type UserInput, type UserValues } from '../schemas/userForm';
 import { SupplierSelect } from './SupplierSelect';
 
 type TextField = 'firstName' | 'lastName' | 'email' | 'phoneNumber';
@@ -43,13 +37,11 @@ export function NewUserDialog({ onClose }: { onClose: () => void }) {
     },
   });
   const errors = form.formState.errors;
-  const [firstName, lastName] = useWatch({ control: form.control, name: ['firstName', 'lastName'] });
-  const password = initialPassword(firstName, lastName);
 
   const submit = form.handleSubmit((values) => {
     create.mutate(values, {
       onSuccess: () => {
-        toast(t('created', { password: initialPassword(values.firstName, values.lastName) }));
+        toast(t('created'));
         onClose();
       },
     });
@@ -104,7 +96,7 @@ export function NewUserDialog({ onClose }: { onClose: () => void }) {
               )}
             />
           </div>
-          <p>{password ? t('passwordPreview', { password }) : t('passwordRule')}</p>
+          <p>{t('passwordRule')}</p>
           {create.isError && <ErrorNotice error={create.error} />}
           <div className="flex justify-end gap-3">
             <DialogClose asChild>

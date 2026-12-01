@@ -2,7 +2,10 @@ import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
 import { useTranslations } from 'use-intl';
 import { buttonVariants, EmptyState, ErrorNotice } from '@/shared/ui';
 
-/** A page that failed, inside the layout: not found, admins only, or a load that went wrong. */
+/**
+ * A page that failed, inside the layout: not found, not for this account (admins only, or a shop
+ * screen for a supplier), or a load that went wrong.
+ */
 export function RouteError() {
   const t = useTranslations('errors');
   const error = useRouteError();

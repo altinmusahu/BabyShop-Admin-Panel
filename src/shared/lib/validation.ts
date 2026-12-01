@@ -9,6 +9,14 @@ const message = (key: FormMessageKey) => ({ error: key });
 
 export const requiredText = () => z.string().trim().min(1, message('required'));
 
+/** A password someone chooses: kept as typed (no trim), 8 to 128 characters. */
+export const newPassword = () =>
+  z
+    .string()
+    .min(1, message('required'))
+    .min(8, message('passwordLength'))
+    .max(128, message('tooLong'));
+
 /** Free text that may stay empty. */
 export const optionalText = () => z.string().trim();
 

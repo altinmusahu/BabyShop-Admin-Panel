@@ -2,14 +2,20 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useRevalidator } from 'react-router';
 import { useLocale, useTranslations } from 'use-intl';
 import { authQueries, useLogout, useSession } from '@/features/auth';
+import { userMessage } from '@/shared/api/errors';
 import { locales, isLocale } from '@/shared/i18n/config';
 import { localeStore } from '@/shared/i18n/locale';
-import { Button, Field, Select } from '@/shared/ui';
+import { Button, Field, Select, useToast } from '@/shared/ui';
 
-/** Who is signed in, the interface language, and signing out. */
+/**
+ * Who is signed in, the interface language, and signing out. If the API cannot sign out, the
+ * cookie is still valid: the person stays signed in and is told so.
+ */
 export function UserMenu() {
   const t = useTranslations('user');
   const tLanguages = useTranslations('languages');
+  const tErrors = useTranslations('errors');
+  const toast = useToast();
   const locale = useLocale();
   const session = useSession();
   const me = useQuery(authQueries.me());
@@ -24,7 +30,11 @@ export function UserMenu() {
           <span className="font-bold">
             {me.data.firstName} {me.data.lastName}
           </span>
-          {session && <span className="text-small text-encre/75">{t(`role.${session.role}`)}</span>}
+          {session && (
+            <span className="text-small text-encre/75">
+              {t(`role.${session.audience === 'supplier' ? 'Supplier' : session.role}`)}
+            </span>
+          )}
         </p>
       )}
       <Field label={t('language')}>
@@ -46,7 +56,12 @@ export function UserMenu() {
         size="sm"
         loading={logout.isPending}
         onClick={() => {
-          void logout.mutateAsync().then(() => navigate('/connexion', { replace: true }));
+          logout.mutate(undefined, {
+            onSuccess: () => void navigate('/connexion', { replace: true }),
+            onError: (error) => {
+              toast(`${t('logoutFailed')} ${userMessage(error, tErrors)}`);
+            },
+          });
         }}
       >
         {t('logout')}

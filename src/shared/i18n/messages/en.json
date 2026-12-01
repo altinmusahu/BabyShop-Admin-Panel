@@ -21,8 +21,8 @@
     "suspended": "This account is suspended. Ask an administrator to reactivate it.",
     "retry": "Try again",
     "backToDashboard": "Back to the dashboard",
-    "forbiddenTitle": "Administrators only",
-    "forbiddenBody": "This page is for administrator accounts. Ask an administrator if you need it.",
+    "forbiddenTitle": "No access",
+    "forbiddenBody": "Your account cannot open this page. Ask an administrator if you need it.",
     "notFoundTitle": "This page doesn’t exist",
     "notFoundBody": "The link may be out of date. Find your way from the menu."
   },
@@ -49,7 +49,9 @@
     "dateOrder": "The end date must come after the start date.",
     "ide": "Use the format CHE-123.456.789, for example CHE-123.456.789 VAT.",
     "postalCode": "Four digits, for example 1003.",
-    "iban": "Enter a Swiss IBAN, for example CH93 0076 2011 6238 5295 7."
+    "iban": "Enter a Swiss IBAN, for example CH93 0076 2011 6238 5295 7.",
+    "passwordLength": "Use at least 8 characters.",
+    "passwordMatch": "The two passwords do not match."
   },
   "languages": {
     "fr": "French",
@@ -105,8 +107,10 @@
     "logout": "Sign out",
     "role": {
       "Staff": "Team",
-      "Admin": "Administrator"
-    }
+      "Admin": "Administrator",
+      "Supplier": "Supplier"
+    },
+    "logoutFailed": "Signing out did not work, you are still signed in."
   },
   "auth": {
     "admin": "Admin",
@@ -115,7 +119,13 @@
     "email": "Email",
     "password": "Password",
     "submit": "Sign in",
-    "noAccess": "This is a customer account. The back office is for the babyin team: sign in with your team account."
+    "noAccess": "This is a customer account. The back office is for the babyin team: sign in with your team account.",
+    "setPasswordTitle": "Choose your password",
+    "setPasswordIntro": "This is your first sign-in to the back office. Choose the password for the account {email}.",
+    "newPassword": "New password",
+    "newPasswordHint": "At least 8 characters.",
+    "confirmPassword": "Confirm the password",
+    "setPasswordSubmit": "Save and sign in"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -665,10 +675,9 @@
     "noSupplier": "No supplier",
     "supplierHint": "Only active suppliers are listed.",
     "createSupplier": "View suppliers",
-    "passwordRule": "The initial password will be the first name followed by the last name, without spaces.",
-    "passwordPreview": "Initial password: {password}",
+    "passwordRule": "They choose their own password the first time they sign in to the back office with this e-mail.",
     "create": "Create user",
-    "created": "User created. Initial password: {password}"
+    "created": "User created. The password is chosen at the first sign-in."
   },
   "customers": {
     "title": "Customers",

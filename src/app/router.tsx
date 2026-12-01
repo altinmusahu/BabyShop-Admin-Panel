@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router';
 import { AdminLayout } from './layouts/AdminLayout';
 import { AppCrash, AppLoading } from './layouts/AppShellStates';
-import { guestsOnly, requireAdmin, requireStaff } from './layouts/guards';
+import { guestsOnly, requireAudience, requireStaff } from './layouts/guards';
 import { RootLayout } from './layouts/RootLayout';
 import { rootLoader, rootShouldRevalidate } from './layouts/rootLoader';
 import { comingSoonRoutes } from './routes/comingSoonRoutes';
@@ -52,25 +52,6 @@ export const router = createBrowserRouter([
                 },
               },
               {
-                path: 'produits/categories',
-                lazy: {
-                  Component: async () =>
-                    (await import('./routes/products/CategoriesPage')).CategoriesPage,
-                },
-              },
-              {
-                path: 'produits/marques',
-                lazy: {
-                  Component: async () => (await import('./routes/products/BrandsPage')).BrandsPage,
-                },
-              },
-              {
-                path: 'produits/ages',
-                lazy: {
-                  Component: async () => (await import('./routes/products/AgesPage')).AgesPage,
-                },
-              },
-              {
                 path: 'produits/nouveau',
                 lazy: {
                   Component: async () =>
@@ -85,21 +66,9 @@ export const router = createBrowserRouter([
                 },
               },
               {
-                path: 'clients',
-                lazy: {
-                  Component: async () => (await import('./routes/CustomersPage')).CustomersPage,
-                },
-              },
-              {
                 path: 'stock',
                 lazy: {
                   Component: async () => (await import('./routes/StockPage')).StockPage,
-                },
-              },
-              {
-                path: 'codes-promo',
-                lazy: {
-                  Component: async () => (await import('./routes/PromoCodesPage')).PromoCodesPage,
                 },
               },
               {
@@ -108,23 +77,63 @@ export const router = createBrowserRouter([
                   Component: async () => (await import('./routes/ReturnsPage')).ReturnsPage,
                 },
               },
-              ...comingSoonRoutes.staff,
               {
-                path: 'fournisseurs',
-                lazy: {
-                  Component: async () => (await import('@/features/suppliers')).SuppliersPage,
-                },
+                // The shop team's screens: not for a supplier's account.
+                loader: requireAudience('admin', 'staff'),
+                children: [
+                  {
+                    path: 'produits/categories',
+                    lazy: {
+                      Component: async () =>
+                        (await import('./routes/products/CategoriesPage')).CategoriesPage,
+                    },
+                  },
+                  {
+                    path: 'produits/marques',
+                    lazy: {
+                      Component: async () =>
+                        (await import('./routes/products/BrandsPage')).BrandsPage,
+                    },
+                  },
+                  {
+                    path: 'produits/ages',
+                    lazy: {
+                      Component: async () => (await import('./routes/products/AgesPage')).AgesPage,
+                    },
+                  },
+                  {
+                    path: 'clients',
+                    lazy: {
+                      Component: async () => (await import('./routes/CustomersPage')).CustomersPage,
+                    },
+                  },
+                  {
+                    path: 'codes-promo',
+                    lazy: {
+                      Component: async () =>
+                        (await import('./routes/PromoCodesPage')).PromoCodesPage,
+                    },
+                  },
+                  {
+                    path: 'fournisseurs',
+                    lazy: {
+                      Component: async () => (await import('@/features/suppliers')).SuppliersPage,
+                    },
+                  },
+                  ...comingSoonRoutes.staff,
+                ],
               },
               {
-                loader: requireAdmin,
+                // Admins see every account; a supplier sees its own supplier's.
+                loader: requireAudience('admin', 'supplier'),
                 children: [
-                  settingsRoute,
                   {
                     path: 'utilisateurs',
                     lazy: { Component: async () => (await import('@/features/users')).UsersPage },
                   },
                 ],
               },
+              { loader: requireAudience('admin'), children: [settingsRoute] },
               { path: '*', Component: NotFoundPage },
             ],
           },

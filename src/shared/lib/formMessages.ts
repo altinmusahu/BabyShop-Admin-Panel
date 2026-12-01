@@ -26,6 +26,8 @@ export const formMessageKeys = [
   'iban',
   'countryCode',
   'currencyCode',
+  'passwordLength',
+  'passwordMatch',
 ] as const;
 export type FormMessageKey = (typeof formMessageKeys)[number];
 

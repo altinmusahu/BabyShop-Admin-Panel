@@ -13,10 +13,12 @@ const LOGIN_ERRORS = { 401: 'invalidCredentials', 403: 'suspended' } as const;
 type LoginFormProps = {
   /** Where to go once signed in (the page that sent the person here). */
   onSignedIn: () => void;
+  /** The account has no password yet: the person chooses one first. */
+  onMustSetPassword: (userId: string, email: string) => void;
 };
 
 /** E-mail and password. Errors show under each field; the first invalid one gets focus. */
-export function LoginForm({ onSignedIn }: LoginFormProps) {
+export function LoginForm({ onSignedIn, onMustSetPassword }: LoginFormProps) {
   const t = useTranslations('auth');
   const tErrors = useTranslations('errors');
   const login = useLogin();
@@ -31,7 +33,9 @@ export function LoginForm({ onSignedIn }: LoginFormProps) {
     setNoAccess(false);
     login.mutate(values, {
       onSuccess: (outcome) => {
-        if (outcome === 'signedIn') onSignedIn();
+        if (outcome.status === 'signedIn') onSignedIn();
+        else if (outcome.status === 'mustSetPassword')
+          onMustSetPassword(outcome.userId, values.email);
         else setNoAccess(true);
       },
     });

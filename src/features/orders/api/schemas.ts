@@ -37,6 +37,9 @@ export const orderPageSchema = z.object({
 });
 
 /** How many orders each tab holds; `null` where the count is not worth showing (Livrées, Toutes). */
+/** `/api/orders/get-number-order`: how many orders are `Placed`, as a bare number. */
+export const ordersToPrepareSchema = z.number().int().nonnegative();
+
 export const orderTabsSchema = z.array(
   z.object({ view: z.enum(orderViews), count: z.number().int().nullable() }),
 );

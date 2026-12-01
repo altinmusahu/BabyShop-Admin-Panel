@@ -54,6 +54,8 @@ export const queryKeys = {
   orderLists: () => ['orders', 'list'] as const,
   orders: (query: OrdersQuery) => ['orders', 'list', query] as const,
   orderTabs: () => ['orders', 'tabs'] as const,
+  /** `/api/orders/get-number-order`: the orders badge of the navigation. */
+  ordersToPrepare: () => ['orders', 'to-prepare'] as const,
   /** Every order, by status and creation day (`/api/orders/all_orders`). */
   allOrders: (query: AllOrdersQuery) => ['orders', 'all', query] as const,
   /** Prefix: the order in every language. */

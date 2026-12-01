@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'use-intl';
-import { authQueries } from '@/features/auth';
+import { authQueries, useSession } from '@/features/auth';
 import { DashboardFigures } from '@/features/dashboard';
 import { ToPrepareCard } from '@/features/orders';
 import { env } from '@/shared/config/env';
@@ -13,6 +13,8 @@ export function DashboardPage() {
   const t = useTranslations('dashboard');
   const locale = useLocale();
   const me = useQuery(authQueries.me());
+  // The search falls back to the customers list, which a supplier's account does not have.
+  const canSearch = useSession()?.audience !== 'supplier';
 
   return (
     <div className="flex flex-col gap-8">
@@ -27,7 +29,7 @@ export function DashboardPage() {
         }
         actions={
           <>
-            <GlobalSearch />
+            {canSearch && <GlobalSearch />}
             <a
               href={env.VITE_SHOP_URL}
               target="_blank"
